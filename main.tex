@@ -15,7 +15,7 @@
 \usetikzlibrary{arrows.meta}
 \usepackage{fullpage}
 
-\title{Title of the paper}
+\title{The hard--edge Pearcey process with inliers}
 \author{Jeffrey Kuan}
 
 \begin{document}
@@ -34,16 +34,27 @@ Text of the introduction, with a citation \cite{Key}.
 
 \subsection*{AI Transparency Statement}
 
-\section{Background and Definitions}
+\section{Definitions and Background}
 
-A formula in the text, $a^2+b^2=c^2$, and a displayed one:
-\begin{equation*}
-\sum_{k=1}^{n} k = \frac{n(n+1)}{2}.
-\end{equation*}
+\subsection{Nonintersecting Squared Bessel Paths}
+Fix $\alpha>-1$. Define
+\[
+p_t^{\alpha}(x,y) = \frac{1}{2\pi}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} I_{\alpha}\left( \frac{\sqrt{xy}}{t} \right),
+\]
+which is the transition density of the squared Bessel process. Here, $I_{\alpha}$ is the modified Bessel function of the first kind, defined by 
+\[
+I_{\alpha}(z) = \sum_{k=0}^{\infty} \frac{(z/2)^{2k+\alpha}}}{k! \Gamma(k+\alpha+1)}
+\]
+Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. In \cite{Delvaux-Vet\H{o}, RMTA}, they prove that this process is determinantal with correlation kernel given by the double contour integral
+\begin{multline*}\label{doubleintegral:confluent:a0}
+K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
+- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p_{t-1}(w,y)
+p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
+\frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
+\end{multline*}
+where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi}|w|^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
 
-\begin{lemma}
-Statement of a lemma.
-\end{lemma}
+
 
 \section{Results and Proofs}
 
