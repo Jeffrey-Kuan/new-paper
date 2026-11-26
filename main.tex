@@ -62,7 +62,15 @@ The authors of \cite{} take a scaling limit where all the starting points are $0
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
-respectively. (Note to self to email them about this)
+respectively. (Note to self to email them about this). Then the kernel converges to: 
+  \begin{equation}\label{rescaledKPea}\begin{aligned}
+  \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
+  =&-p_{\frac{t-s}2}(x,y)\id_{t>s}\\
+  &-\left(\frac yx\right)^{\alpha/2}\frac1{4q\sqrt n\pi\ii}\int_\Gamma\d z\int_{-\infty}^0\d w\left(\frac wz\right)^{\alpha/2}
+  \exp\left(\frac{w+\frac{2qy}{(1+q)^2\sqrt n}}{\frac{2q}{1+q}-\frac{2qt}{(1+q)^2\sqrt n}}-\frac{\frac{2qx}{(1+q)^2\sqrt n}+z}{\frac{2q}{1+q}-\frac{2qs}{(1+q)^2\sqrt n}}\right)\\
+  &\quad\times I_\alpha\left(-2\sqrt{w\frac y{2q\sqrt n}}(1+\Or(n^{-1/2}))\right)I_\alpha\left(2\sqrt{\frac x{2q\sqrt n}z}(1+\Or(n^{-1/2}))\right)\\
+  &\quad\times\exp\left(\frac{z-w}2\right)\left(\frac{1-\frac w{2qn}}{1-\frac z{2qn}}\right)^n\frac1{z-w}+\Or(n^{-1/2}).
+  \end{aligned}\end{equation}
 
 
 \section{Results and Proofs}
