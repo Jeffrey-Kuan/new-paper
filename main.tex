@@ -43,7 +43,7 @@ Text of the introduction, with a citation \cite{Key}.
 \subsection{Nonintersecting Squared Bessel Paths}
 Fix $\alpha>-1$. Define
 \[
-p_t^{\alpha}(x,y) = \frac{1}{2\pi}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} I_{\alpha}\left( \frac{\sqrt{xy}}{t} \right),
+p_t^{\alpha}(x,y) = \frac{1}{2t}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} I_{\alpha}\left( \frac{\sqrt{xy}}{t} \right),
 \]
 which is the transition density of the squared Bessel process. Here, $I_{\alpha}$ is the modified Bessel function of the first kind, defined by 
 \[
@@ -59,10 +59,10 @@ p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi}|w|^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
 
 The authors of \cite{} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
-\begin{equation}\label{spacetimescale}
-\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac1{2q}yn^{-1/2}
+\begin{equation}\label{spacetimescale} 
+\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
-respectively.
+respectively. (Note to self to email them about this)
 
 
 \section{Results and Proofs}
