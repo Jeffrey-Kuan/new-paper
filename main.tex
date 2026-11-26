@@ -14,7 +14,7 @@
 % Arrow tips such as Triangle, for pictures.
 \usetikzlibrary{arrows.meta}
 \usepackage{fullpage}
-
+\usepackage{bbm}
 \newcommand{\id}{\mathbbm 1}
 \newcommand{\ii}{\mathbf{i}}
 \DeclareMathOperator{\Pea}{P}
@@ -58,6 +58,11 @@ p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \end{multline*}
 where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi}|w|^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
 
+The authors of \cite{} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
+\begin{equation}\label{spacetimescale}
+\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac1{2q}yn^{-1/2}
+\end{equation}
+respectively.
 
 
 \section{Results and Proofs}
