@@ -81,17 +81,15 @@ respectively. (Note to self to email them about this). Then the rescaled kernel 
 \subsection{Wishart Matrices}
 For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alpha$,  and let $G$ be an $N\times M$ matrix with i.i.d. standard complex Gaussian entries, with $\mathbb{E}\xmabs{G_{jk}}^2=1$. Let $\Zeta$ be a fixed $N\times M$ matrix with singular values $\zeta_1,\ldots,\zeta_N$, and define $Y=\Zeta+\sigma G$. The eigenvalues $x_1,\ldots,x_N$ of the product $ Y \Yct$ have joint density
 \[
-\frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2})\right]_{j,k=1}^N
+\frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
 \]
 where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ can is still valid in the usual confluent limit. The formula goes back to \cite{?,?}
 
 
 \subsection{Interacting Particle Systems }
-Fix $a,b>-1$. Define the Jacobi polynomials by 
-\[
-J(x) = ... 
-
-\]
+Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomials, and they are are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
+ $$\int_{-1}^{1}J^{(a,b)}_m(x),J^{(a,b)}_n(x),(1-x)^{a}(1+x)^{b},dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
+  
 \section{Results and Proofs}
 
 \begin{theorem}
