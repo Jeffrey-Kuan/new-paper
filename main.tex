@@ -89,8 +89,28 @@ where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determi
 \subsection{Interacting Particle Systems }
 Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
  $$\int_{-1}^{1}J^{(a,b)}_m(x),J^{(a,b)}_n(x),(1-x)^{a}(1+x)^{b},dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
-The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$.
-  
+ 
+The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$. Let $z_1^{(k)} < \ldots < z_{\lfloor \frac{k+1}{2} \rfloor}^{(k)}$ denote the locations of the particles on the k--th horizontal level. The particles on adjacent levels interlace. For $m \geq 1$, levels $2m-1$ and $2m$ both have $m$ particles, and
+  $$
+  z^{(2m-1)}_1 \leq z^{(2m)}_1 < z^{(2m-1)}_2 \leq z^{(2m)}_2 < \cdots < z^{(2m-1)}_m \leq z^{(2m)}_m ,
+  $$
+  while level $2m+1$ has $m+1$ particles, and
+  $$
+  z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
+  $$
+
+ On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two coefficients appear with the roles of left and right exchanged.   We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $R_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  $$
+  R_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
+  L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
+  $$
+  and for even $k$
+  $$
+  R_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
+  L_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)},
+  $$
+  with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $R_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
+
 \section{Results and Proofs}
 
 \begin{theorem}
