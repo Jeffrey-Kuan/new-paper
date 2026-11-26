@@ -20,6 +20,10 @@
 \newcommand{\Or}{\mathcal O}
 \DeclareMathOperator{\Pea}{P}
 
+
+\xmnewsymbol[Y-conjugate-transpose]{\Yct}{Y^*}
+
+
 \title{The hard--edge Pearcey process with inliers}
 \author{Jeffrey Kuan}
 
@@ -63,7 +67,7 @@ The authors of \cite{} take a scaling limit where all the starting points are $0
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
-respectively. (Note to self to email them about this). Then the kernel converges to: 
+respectively. (Note to self to email them about this). Then the rescaled kernel converges to: 
   \begin{equation*}\label{rescaledKPea}\begin{aligned}
   \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
   =&-p_{\frac{t-s}2}(x,y)\id_{t>s}\\
@@ -73,6 +77,12 @@ respectively. (Note to self to email them about this). Then the kernel converges
   &\quad\times\exp\left(\frac{z-w}2\right)\left(\frac{1-\frac w{2qn}}{1-\frac z{2qn}}\right)^n\frac1{z-w}+\Or(n^{-1/2}).
   \end{aligned}\end{equation*}
 
+
+\subsection{Wishart Matrices}
+For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alpha$,  and let $G$ be an $N\times M$ matrix with i.i.d. standard complex Gaussian entries, with $\mathbb{E}\xmabs{G_{jk}}^2=1$. Let $A$ be a fixed $N\times M$ matrix with singular values $a_1,\ldots,a_N$, and define $Y=A+\sigma G$. The eigenvalues $x_1,\ldlots,x_N$ of the product $ Y \Yct$ 
+
+
+\subsection{Interacting Particle Systems }
 
 \section{Results and Proofs}
 
