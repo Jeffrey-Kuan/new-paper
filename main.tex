@@ -510,14 +510,12 @@ We first determine saddle points. This step is essentially identical to the prev
 
 
 
-\begin{lemma}\label{lem:MH}
- [Mehler--Heine]
- Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
- $$
- \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) = \Big(\frac{\omega}{2}\Big)^{-b/2} \mathcal{J}_b\big(\nu\sqrt{2\omega}\big) ,
- $$
- where $\mathcal{J}_b$ denotes the Bessel function of the first kind.
- \end{lemma}
+  \begin{lemma}[Mehler--Heine]\label{lem:MH}
+  Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
+  $$
+  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) .
+  $$
+  \end{lemma}
   
  This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
  $$
