@@ -1,0 +1,86 @@
+# TeX Live packages that GitHub installs to compile the documents here.
+#
+# GitHub keeps a copy of this installation between compiles, so it is not
+# downloaded every time: a compile starts in seconds instead of a minute or
+# two. The copy is brought up to date with TeX Live once a day.
+#
+# If a document uses a LaTeX package that is not here, the compile installs
+# it by itself and goes on (a few seconds more), and says so in a warning.
+# To make it permanent, add its name on a line of its own below. The next
+# compile then rebuilds the copy once (a few minutes), and is fast again.
+#
+# One name per line; everything after # is a comment.
+
+# The programs
+latex-bin
+latexmk
+# Makes bitmap fonts from Metafont sources (the bbm font of \mathbbm)
+metafont
+mfware
+
+# Found by compiling main.tex with TeX Live's own files (2026-11-28)
+amscls
+amsfonts
+amsmath
+bbm
+bbm-macros
+bigintcalc
+bitset
+bookmark
+cancel
+cm
+colortbl
+comment
+enumitem
+environ
+epstopdf-pkg
+etoolbox
+fancyvrb
+forloop
+gettitlestring
+graphics
+graphics-cfg
+graphics-def
+grfext
+hycolor
+hyperref
+ifmtarg
+iftex
+infwarerr
+intcalc
+kvdefinekeys
+kvoptions
+kvsetkeys
+l3kernel
+latex
+latex-lab
+latexconfig
+listings
+lm
+ltxcmds
+lua-uni-algos
+lualibs
+luamml
+luaotfload
+mptopdf
+multido
+pdfescape
+pdftex
+pdftexcmds
+pgf
+pgfplots
+preprint
+refcount
+stringenc
+tagpdf
+tex-ini-files
+titlesec
+titling
+tools
+trimspaces
+unicode-data
+url
+xcolor
+xifthen
+ximera
+xkeyval

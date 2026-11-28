@@ -49,6 +49,7 @@ jobs:
           fetch-depth: 0
 
       - name: Find the documents to compile
+        id: find
         env:
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
@@ -107,36 +108,42 @@ jobs:
           with open("_ci/docs.txt", "w") as out:
               out.writelines(d + "\n" for d in chosen)
           EOF
+          echo "count=$(wc -l < _ci/docs.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      # TeX Live with the packages listed in .github/tl_packages. GitHub
+      # keeps a copy of that installation between runs, so it is not
+      # downloaded every time; a package missing from the list is installed
+      # when needed (see .github/compile.sh). Skipped when there is nothing
+      # to compile.
+      - name: Install TeX Live (from GitHub's copy when there is one)
+        if: steps.find.outputs.count != '0'
+        uses: zauguin/install-texlive@v4.5.1
+        with:
+          package_file: .github/tl_packages
 
       - name: Compile
         run: |
           [ -s _ci/docs.txt ] || { echo "Nothing to compile."; exit 0; }
-          docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest bash -c '
-            tex --version | head -1
-            # Style files kept in the folder "styles" are found from anywhere.
-            export TEXINPUTS="/work/styles//:"
-            while IFS= read -r FILE; do
-              base="${FILE%.tex}"
-              echo "::group::Compile $FILE"
-              ok=yes
-              latexmk -r latexmkrc -cd -interaction=nonstopmode -file-line-error "$FILE" || ok=no
-              echo "::endgroup::"
-              # The PDF and the log go under the document own path, so the
-              # download says which document it is.
-              mkdir -p "out/$(dirname "$FILE")"
-              [ -f "$base.pdf" ] && cp "$base.pdf" "out/$base.pdf"
-              [ -f "$base.log" ] && cp "$base.log" "out/$base.log"
-              if [ "$ok" = yes ] && [ -f "$base.pdf" ]; then
-                echo "$FILE" >> _ci/built.txt
-              else
-                echo "$FILE" >> _ci/failed.txt
-                echo "::error::LaTeX reported errors in $FILE"
-                grep -A3 -E "^!|:[0-9]+: " "$base.log" | head -60 || true
-              fi
-            done < _ci/docs.txt
-          '
-          # The compile ran as root inside the container.
-          sudo chown -R "$(id -u):$(id -g)" .
+          lualatex --version | head -1
+          while IFS= read -r FILE; do
+            base="${FILE%.tex}"
+            echo "::group::Compile $FILE"
+            ok=yes
+            bash .github/compile.sh "$FILE" || ok=no
+            echo "::endgroup::"
+            # The PDF and the log go under the document's own path, so the
+            # download says which document it is.
+            mkdir -p "out/$(dirname "$FILE")"
+            [ -f "$base.pdf" ] && cp "$base.pdf" "out/$base.pdf"
+            [ -f "$base.log" ] && cp "$base.log" "out/$base.log"
+            if [ "$ok" = yes ] && [ -f "$base.pdf" ]; then
+              echo "$FILE" >> _ci/built.txt
+            else
+              echo "$FILE" >> _ci/failed.txt
+              echo "::error::LaTeX reported errors in $FILE"
+              grep -A3 -E "^!|:[0-9]+: " "$base.log" | head -60 || true
+            fi
+          done < _ci/docs.txt
 
       - name: Attach the PDFs and logs to this run
         if: always() && hashFiles('_ci/docs.txt') != ''

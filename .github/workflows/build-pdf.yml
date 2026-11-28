@@ -8,7 +8,10 @@
 # The PDF is attached to the run as a download named "pdf". Nothing is
 # published: the repository is private, and so is the download.
 #
-# The compile uses the newest TeX Live, the same as the Codespace.
+# The compile uses the newest TeX Live, with the packages listed in
+# .github/tl_packages. GitHub keeps a copy of that installation between
+# compiles; a package missing from the list is installed when needed (see
+# .github/compile.sh).
 
 name: Build PDF
 
@@ -26,11 +29,14 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: texlive/texlive:latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install TeX Live (from GitHub's copy when there is one)
+        uses: zauguin/install-texlive@v4.5.1
+        with:
+          package_file: .github/tl_packages
 
       - name: Compile
         env:
@@ -38,11 +44,9 @@ jobs:
         run: |
           case "$FILE" in *.tex) ;; *) echo "::error::Not a .tex file: $FILE"; exit 1 ;; esac
           test -f "$FILE" || { echo "::error::No such file in the repository: $FILE"; exit 1; }
-          tex --version | head -1
-          # Style files kept in the folder "styles" are found from anywhere.
-          export TEXINPUTS="$PWD/styles//:"
+          lualatex --version | head -1
           status=0
-          latexmk -r latexmkrc -cd -interaction=nonstopmode -file-line-error "$FILE" || status=$?
+          bash .github/compile.sh "$FILE" || status=$?
           # Keep the PDF and the log under the document's own path, so the
           # download says which document it is.
           base="${FILE%.tex}"
