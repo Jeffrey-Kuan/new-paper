@@ -62,7 +62,26 @@ p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline*}
 where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi}|w|^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
-
+  \begin{image}
+  \begin{tikzpicture}
+    \draw[->] (-4.2,0) -- (6.2,0);
+    \draw[->] (0,-1.5) -- (0,1.5);
+    \node[below left] at (0,0) {$0$};
+    \draw[very thick,-{Stealth[length=3mm]}] (-4,0) -- (-1.8,0);
+    \draw[very thick] (-1.8,0) -- (0,0);
+    \node[above] at (-2,0.05) {$w$};
+    \foreach \b in {1.4,2.0,2.5,4.0,4.6} \fill (\b,0) circle (1.6pt);
+    \node[below] at (1.4,-0.05) {$b_1$};
+    \node[below] at (3.25,-0.05) {$\cdots$};
+    \node[below] at (4.6,-0.05) {$b_n$};
+    \draw[very thick] (3,0) ellipse [x radius=2.3, y radius=1.1];
+    \draw[very thick,-{Stealth[length=3mm]}] (5.3,0) arc [start angle=0, end angle=95, x radius=2.3, y radius=1.1];
+    \node[above right] at (4.7,0.8) {$\Gamma_z$};
+  \end{tikzpicture}
+  \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The points b sub 1 through b sub n lie on the positive real axis. The
+  z-contour Gamma sub z is a closed loop around all of the points b sub 1 through b sub n, traversed counterclockwise. It lies in the right half-plane and does not meet the w-contour.}
+  \end{image}
+  
 The authors of \cite{} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
@@ -153,7 +172,23 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
-
+  \begin{image}
+  \begin{tikzpicture}[scale=1.3]
+    \draw[->] (-3.6,0) -- (2.4,0);
+    \draw[->] (0,-1.3) -- (0,1.3);
+    \draw[very thick] (-1,0) -- (1,0);
+    \node[below] at (0.9,-0.02) {$1$};
+    \node[above] at (0.5,0.02) {$x$};
+    \draw[very thick] (0,0) ellipse [x radius=1.6, y radius=0.9];
+    \draw[very thick,-{Stealth[length=3mm]}] (1.6,0) arc [start angle=0, end angle=100, x radius=1.6, y radius=0.9];
+    \node[above right] at (1.05,0.65) {$u$};
+    \foreach \e in {-2.2,-2.65,-3.2} \node at (\e,0) {$\times$};
+    \node[below] at (-2.7,-0.12) {$\eta_1,\ldots,\eta_r$};
+  \end{tikzpicture}
+  \xmalt{The complex plane. The x-integral runs over the interval from minus 1 to 1 on the real axis. The u-contour is a closed loop around the whole interval from minus 1 to 1, traversed
+  counterclockwise. The points eta sub 1 through eta sub r are marked on the real axis to the left of minus 1, outside the loop.}
+  \end{image}
+  
 \section{Results and Proofs}
 
 
@@ -176,7 +211,25 @@ We will first define the new kernel.
   \end{multline}
   where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.
 \end{definition}
-
+  \begin{image}
+  \begin{tikzpicture}
+    \draw[->] (-3.6,0) -- (3.4,0);
+    \draw[->] (0,-2.2) -- (0,2.2);
+    \node[below left] at (0,0) {$0$};
+    \draw[very thick,-{Stealth[length=3mm]}] (-3.4,0) -- (-1.6,0);
+    \draw[very thick] (-1.6,0) -- (0,0);
+    \node[above] at (-1.8,0.05) {$w$};
+    \draw[very thick,-{Stealth[length=3mm]}] (0.7,-2) -- (0.7,0.9);
+    \draw[very thick] (0.7,0.9) -- (0.7,2);
+    \node[right] at (0.7,1.6) {$\delta+i\mathbb{R}$};
+    \node[below right] at (0.62,-0.02) {$\delta$};
+    \node at (2,0) {$\times$};
+    \node[below] at (2,-0.12) {$\gamma'$};
+  \end{tikzpicture}
+  \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The z-contour is the vertical line through the point delta on the
+  positive real axis, traversed upward. The pole gamma prime is marked on the positive real axis, to the right of the vertical line, so that delta is at least 0 and less than gamma prime.}
+  \end{image}
+  
 The main results are that this kernel arises in the limit for both the nonintersecting squared Bessel paths with inliers, and for the Jacobi growth process for certain initial conditions. 
 
   \begin{theorem}\label{thm:paths}
@@ -220,11 +273,11 @@ The main results are that this kernel arises in the limit for both the noninters
 \end{theorem}
 
 
-  This theorem will be proved in section \ref{Pf-Jacob}
+This theorem will be proved in section \ref{Pf-Jacob}
 
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
-\subsection{Proof of Theorem \ref{thm:Jacobi}}label{Pf-Jacob}
+\subsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
 
 %% A picture goes in the "image" environment, with a description in words
 %% (\xmalt) for readers who use a screen reader. The description must say
