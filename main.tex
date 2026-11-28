@@ -196,12 +196,32 @@ The main results are that this kernel arises in the limit for both the noninters
   This theorem will be proved in section \ref{Pf-Sections}
 
 \begin{theorem}\label{thm:Jacobi}
-Statement of the theorem.
+  Fix $a,b>-1$, an integer $r \geq 0$ and $g>0$. For each $N$, start the Jacobi growth process from the initial condition with inliers at
+  $$
+  \eta_1 = \cdots = \eta_r = -1 - \frac{g}{\sqrt{N}} ,
+  $$
+  and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)$ is the
+  probability that none of the distinct sites $(z_1,k_1),\ldots,(z_m,k_m)$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity
+  and
+  $$
+  \lim_{N \to \infty} \frac{r_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
+  $$
+  Assume that for every pair $i \neq j$, either $\sigma_i \neq \sigma_j$, or $k_i = k_j$ for all $N$. Then
+  $$
+  \lim_{N \to \infty} N^{m/4} \, \rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)
+  = \det\Big[ 2\sqrt{\nu_i \nu_j} \cdot L^{b,r,g/2}\big(\sigma_i,\nu_i^2 ; \sigma_j,\nu_j^2\big) \Big]_{i,j=1}^m .
+  $$
+  In particular, the limit does not depend on $a$.
+
+  For $r=0$ this is Theorem 2.3 of Cerenzia–Kuan.
 \end{theorem}
+
+
+  This theorem will be proved in section \ref{Pf-Jacob}
 
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
-\subsection{Proof of Theorem \ref{thm:Jacobi}}
+\subsection{Proof of Theorem \ref{thm:Jacobi}}label{Pf-Jacob}
 
 %% A picture goes in the "image" environment, with a description in words
 %% (\xmalt) for readers who use a screen reader. The description must say
