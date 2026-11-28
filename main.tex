@@ -281,6 +281,12 @@ This theorem will be proved in section \ref{Pf-Jacob}
 
 We first determine saddle points. This step is essentially identical to the previous paper [?], but we restate it for completeness. 
 
+ The inlier product is rational, not exponential, so does not affect the saddle point. The powers $(1-x)^{h_k}$ and $(1-u)^{-h_{k'}}$ in the kernel are just as large as the exponential, so the phase combines them. When $T=N/2$, there is an exact identity:
+  $$
+  e^{T(x-u)},\frac{(1-x)^{h_k}}{(1-u)^{h_{k'}}} = e^{N(A(x)-A(u))}\cdot\frac{(1-x)^{h_k-N}}{(1-u)^{h_{k'}-N}}, \qquad A(z)=\frac z2+\log(1-z),
+  $$
+  using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The saddle points are plotted in Figure ??
+  
   \begin{image}
   \begin{tikzpicture}[scale=0.75,
       levelcurve/.style={blue!60!black, thin},
