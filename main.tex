@@ -516,13 +516,54 @@ To analyze the ``non--exponential'' terms, we we use a lemma concerning the asym
   \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) .
   $$
   \end{lemma}
-  
  This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
  $$
 J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
  $$
  by passing to the limit term by term.
-  
+
+We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$, with the norm in $L^2\big([-1,1],w_k(x)\,dx\big)$. Write the two
+  points as $(z_i,k_i)$ and $(z_j,k_j)$, so that unsubscripted $z$ and $w$ are integration variables, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$. Near the saddle point we change
+  variables to
+  $$
+  x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} .
+  $$
+  Then $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The part of the $u$--contour near $-1$, which crosses the real axis to the left of $-1$ going downward, corresponds to the line
+  $\delta+\ii\mathbb{R}$ in the $z$--plane traversed upward.
+
+  \begin{lemma}\label{lem:nonexp}
+  Fix $w\leq 0$ and $z\in\delta+\ii\mathbb{R}$. As $N\to\infty$:
+  \begin{enumerate}
+  \item $\displaystyle \frac{x-\eta_\ell}{u-\eta_\ell}=\frac{w-g/2}{z-g/2}$ exactly, for every $N$;
+  \item $\displaystyle \frac{(1-x)^{h_{k_i}-N}}{(1-u)^{h_{k_j}-N}}=2^{h_{k_i}-h_{k_j}}\,e^{\sigma_i w-\sigma_j z}\,\big(1+o(1)\big)$;
+  \item $\displaystyle N\big(A(x)-A(u)\big)=-\frac{w^2}{2}+\frac{z^2}{2}+O(N^{-1/2})$;
+  \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,|w|^b\,\big(1+o(1)\big)$;
+  \item $\displaystyle \big\|J^{(a_{k_i},b)}_{z_i}\big\|^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
+  \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\widetilde{I}_b(\nu_i^2 w)+o(1)\Big)$, and likewise
+  $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
+  \item $\displaystyle \frac{dx\,du}{x-u}=-\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
+  \end{enumerate}
+  \end{lemma}
+
+  \begin{proof}
+  Item 1 holds because $x-\eta_\ell=(g-2w)/\sqrt{N}$ and $u-\eta_\ell=(g-2z)/\sqrt{N}$. For item 2, $1-x=2(1+w/\sqrt{N})$ and $(h_{k_i}-N)\log(1+w/\sqrt{N})=\sigma_i w+o(1)$, and the same
+  holds for $u$. For item 3, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}-\frac{\epsilon^3}{24}-\cdots$ with $\epsilon=-2w/\sqrt{N}$, and $A(-1)$ cancels between $x$ and $u$. Item 4 holds
+  because $1+x=2|w|/\sqrt{N}$. Item 5 follows from
+  $$
+  \big\|J^{(a,b)}_n\big\|^2=\frac{2^{a+b+1}}{2n+a+b+1}\cdot\frac{\Gamma(n+a+1)\Gamma(n+b+1)}{\Gamma(n+1)\Gamma(n+a+b+1)}\sim\frac{2^{a+b}}{n}.
+  $$
+  Item 6 is Lemma \ref{lem:MH} with $\omega=-2w$, combined with item 5. Item 7 is direct.
+  \end{proof}
+
+  Multiplying the factors in Lemma \ref{lem:nonexp}, the powers of $N$ combine to $N^{b/2+1/4}\cdot N^{-b/2}\cdot N^{-1/2}=N^{-1/4}$, and the powers of $2$ combine to $2\cdot
+  2^{h_{k_i}-h_{k_j}+(a_{k_i}-a_{k_j})/2}$. Hence the neighbourhood of $-1$ contributes
+  $$
+  -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}|w|^b\,\widetilde{I}_b(\nu_i^2 w)\,\widetilde{I}_b(\nu_j^2
+  z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
+  $$
+  to the double integral in $K_\psi\big((z_i,k_i),(z_j,k_j)\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
+  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The minus sign cancels against the minus sign in the hole kernel
+  $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
   
   
 \begin{thebibliography}{99}
