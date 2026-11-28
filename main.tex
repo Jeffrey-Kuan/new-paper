@@ -162,6 +162,18 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
   
+    Fix a level $k$ and write $m=h_k$ and $w_k(x)=(1-x)^{a_k}(1+x)^b$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
+  $$
+  H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\widetilde{J}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
+  $$
+  which is positive \cite[Section 4]{CK}. For a function $\varphi$ on $[-1,1]$, define the matrix $T^{\varphi}_k$, indexed by configurations of $m$ particles on level $k$, by
+  $$
+  T^{\varphi}_k(z,z')=\frac{H_k(z')}{H_k(z)}\,\det\Big[\int_{-1}^{1}\varphi(x)\,\widetilde{J}^{(k)}_{z_i}(x)\,\widetilde{J}^{(k)}_{z'_j}(x)\,w_k(x)\,dx\Big]_{i,j=1}^m .
+  $$
+  This is the matrix $T^{\varphi}_n$ of \cite[Section 5]{CK}, written with orthonormal polynomials. Its row sums are $\varphi(1)^m$, and
+  $T^{\varphi_1}_kT^{\varphi_2}_k=T^{\varphi_1\varphi_2}_k$ \cite[Proposition 5.1]{CK}. For $\varphi(x)=e^{t(x-1)}$ it is the transition matrix of level $k$ of the Jacobi growth process at
+  time $t$, when that level is observed alone.
+  
   \begin{proposition}\label{prop:jacobikernel}
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
@@ -284,19 +296,132 @@ The main results are that this kernel arises in the limit for both the noninters
 
 This theorem will be proved in section \ref{Pf-Jacob}
 
-There is also a natural description of the inliners: 
+There is also a natural description of the inliers: 
 
   \begin{proposition}\label{prop:bernoulli}
   Let $0<\theta\le\frac12$.
   \begin{enumerate}
   \item For every level $k$, $T^{(\theta)}_k$ is a stochastic matrix, and $T^{(\theta)}_k(\mu,\lambda)>0$ only if, when the particles of level $k$ are listed in increasing order, each of
   them moves by at most one site.
-  \item On level $1$, the particle at $z$ moves to $z+1$ with probability $\theta R_1(z)$, to $z-1$ with probability $\theta L_1(z)$, and otherwise stays.
   \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration
   by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
   a probability measure, and every particle is at most $r$ sites to the right of its densely packed position.
   \end{enumerate}
   \end{proposition}
+  
+    For a level $k$ and $z\in\mathbb{Z}_{\geq0}$ let $A_k(z)$ be the coefficient of $J^{(a_k,b)}_z$ in $xJ^{(a_k,b)}_z(x)$, that is,
+  $$
+  A_k(z)=\frac{b^2-a_k^2}{(2z+a_k+b)(2z+a_k+b+2)}\quad(z\geq1),\qquad A_k(0)=\frac{b-a_k}{a_k+b+2},
+  $$
+  and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with
+  diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-1$; for instance
+  $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
+
+  \begin{proposition}\label{prop:bernoullirule}
+  Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. The levels
+  are updated in the order $k=1,2,3,\ldots$; when level $k$ is updated, the new configuration of level $k-1$ is already known.
+  \begin{enumerate}
+  \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $|z'_i-z_i|\le1$ for all $i$, assign the weight
+  $$
+  W_k(z,z')=\prod_{i\,:\,z'_i\neq z_i}\theta\,V_k(z_i,z'_i)\ \cdot\ \prod_{\text{runs}}D_k(z,\ell),
+  $$
+  where $V_k(z,z+1)=R_k(z)$, $V_k(z,z-1)=L_k(z)$, and the second product is over the maximal runs $z_i,z_i+1,\ldots,z_i+\ell-1$ of particles on consecutive sites that all stay ($z'=z$ on the
+  run). All other configurations get weight $0$.
+  \item The new configuration of level $k$ is chosen among the configurations $z'$ interlacing with the new configuration of level $k-1$, with probability proportional to $W_k(z,z')$. (On
+  level $1$ there is no condition and the weights sum to $1$.)
+  \end{enumerate}
+  All the weights are nonnegative.
+  \end{proposition}
+
+  In words: each particle steps to the right or to the left with weights $\theta R_k(z)$ and $\theta L_k(z)$ and stays with weight $s_k(z)$; neighbouring particles that both stay are weighted by a determinant, which removes the possibility that they exchange places; steps that would break the interlacing with the already updated level below are excluded, and the remaining possibilities are renormalized. In particular a particle that must move in order to keep the interlacing moves with probability one, and on level $1$ the particle moves to $z+1$ with probability $\theta R_1(z)$ and to $z-1$ with probability $\theta L_1(z)$.
+  
+  
+  \begin{image}
+  \begin{tikzpicture}[
+      x=1.05cm, y=1.1cm,
+      site/.style={circle, fill=gray!45, inner sep=0pt, minimum size=2.5pt},
+      old/.style={circle, fill=black, inner sep=0pt, minimum size=7pt},
+      new/.style={circle, draw=black, thick, fill=white, inner sep=0pt, minimum size=7pt},
+      move/.style={-{Stealth[length=2.2mm]}, thick},
+      lab/.style={font=\footnotesize}]
+    % ---------------- Panel A: the weights of one particle, and of two neighbours ----------------
+    \begin{scope}[shift={(0,4.3)}]
+      \node[lab, anchor=west] at (-0.6,1.55) {(a) weights on level $k$};
+      \foreach \x in {0,...,4} \node[site] at (\x,0) {};
+      \node[old] (p) at (2,0) {};
+      \node[lab, below] at (2,-0.12) {$z$};
+      \draw[move] (p) to[bend left=50] node[lab, above right=-1pt] {$\theta R_k(z)$} (3,0);
+      \draw[move] (p) to[bend right=50] node[lab, above left=-1pt] {$\theta L_k(z)$} (1,0);
+      \path (p) edge[move, loop above, min distance=9mm, in=60, out=120] node[lab, above] {$s_k(z)$} (p);
+      % two neighbours that both stay
+      \foreach \x in {5.5,6.5,7.5,8.5} \node[site] at (\x,0) {};
+      \node[old] (q1) at (6.5,0) {};
+      \node[old] (q2) at (7.5,0) {};
+      \node[lab, below] at (6.5,-0.32) {$z$};
+      \node[lab, below] at (7.5,-0.32) {$z+1$};
+      \draw[move, densely dashed, gray] (q1) to[bend left=50] (q2);
+      \draw[move, densely dashed, gray] (q2) to[bend left=50] (q1);
+      \node[lab, align=center] at (7,1.05) {both stay:\\ $s_k(z)\,s_k(z{+}1)-\theta R_k(z)\cdot\theta L_k(z{+}1)$};
+    \end{scope}
+    % ---------------- Panel B: a step with a blocked move and two neighbours ----------------
+    \begin{scope}[shift={(0,0)}]
+      \node[lab, anchor=west] at (-0.6,3.05) {(b) block};
+      \draw[very thick] (-0.45,-0.4) -- (-0.45,2.4);
+      \foreach \y in {0,1,2} \foreach \x in {0,...,4} \node[site] at (\x,\y) {};
+      \foreach \y/\k in {0/1,1/2,2/3} \node[lab, anchor=east] at (-0.55,\y) {level \k};
+      % level 1: 1 -> 2
+      \node[old] (a1) at (1,0) {};
+      \node[new] (a1n) at (2,0.0) {};
+      \draw[move] (a1) to[bend left=50] node[lab, above=1pt] {$\theta R_1(1)$} (a1n);
+      % level 2: at 2, left move blocked
+      \node[old] (b1) at (2,1) {};
+      \draw[move, gray] (b1) to[bend right=50] (1,1);
+      \node[text=red!70!black] at (1.5,1.33) {$\boldsymbol{\times}$};
+      \node[lab, anchor=west, align=left] at (2.2,1.25) {stays or moves right,\\ proportional to $s_2(2)$, $\theta R_2(2)$};
+      % level 3: at 2 and 3
+      \node[old] at (2,2) {};
+      \node[old] at (3,2) {};
+    \end{scope}
+    \node[lab, align=left, anchor=north west] at (-0.9,-0.6) {level 3, if level 2 stays at $2$:\\
+        $(2,3)$: $s_3(2)s_3(3)-\theta^2R_3(2)L_3(3)$\\
+        $(1,3)$: $\theta L_3(2)\,s_3(3)$\\
+        $(2,4)$: $s_3(2)\,\theta R_3(3)$\\
+        $(1,4)$: $\theta L_3(2)\,\theta R_3(3)$\\
+        probabilities proportional to these};
+    % ---------------- Panel C: a step with pushes ----------------
+    \begin{scope}[shift={(7.4,0)}]
+      \node[lab, anchor=west] at (-0.6,3.05) {(c) push};
+      \draw[very thick] (-0.45,-0.4) -- (-0.45,2.4);
+      \foreach \y in {0,1,2} \foreach \x in {0,...,4} \node[site] at (\x,\y) {};
+      % level 1: 2 -> 3
+      \node[old] (c1) at (2,0) {};
+      \node[new] (c1n) at (3,0) {};
+      \draw[move] (c1) to[bend left=50] node[lab, above=1pt] {$\theta R_1(2)$} (c1n);
+      % level 2: 2 -> 3 forced
+      \node[old] (c2) at (2,1) {};
+      \node[new] (c2n) at (3,1) {};
+      \draw[move] (c2) to[bend left=50] node[lab, above=1pt] {prob.\ $1$} (c2n);
+      % level 3: upper 3 -> 4 forced
+      \node[old] at (2,2) {};
+      \node[old] (c3) at (3,2) {};
+      \node[new] (c3n) at (4,2) {};
+      \draw[move] (c3) to[bend left=50] node[lab, above=1pt] {prob.\ $1$} (c3n);
+    \end{scope}
+    \node[lab, align=left, anchor=north west] at (6.6,-0.6) {level 3, lower particle at $2$:\\
+        to $1$, $2$, $3$ with probabilities\\
+        proportional to $\theta L_3(2)$, $s_3(2)$, $\theta R_3(2)$};
+  \end{tikzpicture}
+  \xmalt{Three panels illustrating one inlier step of the Jacobi growth process. Panel a shows the weights on level k. A particle at site z has weight theta times R sub k of z for a step to
+  the right, theta times L sub k of z for a step to the left, and s sub k of z for staying. Two particles at neighbouring sites z and z plus 1 that both stay have weight s sub k of z times s
+  sub k of z plus 1, minus theta R sub k of z times theta L sub k of z plus 1; the subtracted term is the weight of the two particles exchanging places, drawn as two dashed crossing arrows.
+  Panel b, block: the wall is on the left and levels 1, 2, 3 are drawn from bottom to top. The level 1 particle moves from site 1 to site 2 with probability theta R sub 1 of 1. The level 2
+  particle at site 2 cannot move left, because it must stay at or to the right of the new level 1 particle; its left move is crossed out, and it stays or moves right, with probabilities
+  proportional to s sub 2 of 2 and theta R sub 2 of 2. If it stays at 2, the level 3 particles at sites 2 and 3 have four possible new positions: 2 and 3 with weight s sub 3 of 2 times s sub
+  3 of 3 minus theta squared R sub 3 of 2 times L sub 3 of 3; 1 and 3 with weight theta L sub 3 of 2 times s sub 3 of 3; 2 and 4 with weight s sub 3 of 2 times theta R sub 3 of 3; 1 and 4
+  with weight theta L sub 3 of 2 times theta R sub 3 of 3; one is chosen with probability proportional to its weight. Panel c, push: the level 1 particle moves from site 2 to site 3 with
+  probability theta R sub 1 of 2. The level 2 particle at site 2 must then move to site 3, with probability 1. On level 3 the upper particle at site 3 must then move to site 4, and the lower
+  particle at site 2 moves to 1, stays at 2 or moves to 3 with probabilities proportional to theta L sub 3 of 2, s sub 3 of 2 and theta R sub 3 of 2.}
+  \end{image}
   
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
@@ -307,7 +432,7 @@ There is also a natural description of the inliners:
   
 
 
-\subsub section{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
+\subsubsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
   
 We first determine saddle points. This step is essentially identical to the previous paper [?], but we restate it for completeness. 
 
@@ -378,10 +503,16 @@ We first determine saddle points. This step is essentially identical to the prev
 
 \begin{thebibliography}{99}
 
-\bibitem{Key} A. Author, Title, Journal, Volume (Year), pages.
+  \bibitem{CK} M. Cerenzia and J. Kuan, Hard--edge asymptotics of the Jacobi growth process, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), 2329--2355. arXiv:1608.06384.
+
 
   \bibitem{ForresterLiu} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys.
   (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
+  
+  \bibitem{GantmacherKrein} F. R. Gantmacher and M. G. Krein, Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems, revised edition, AMS Chelsea Publishing, 2002.
+
+
+
 
 \end{thebibliography}
 
