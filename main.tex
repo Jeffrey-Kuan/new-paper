@@ -431,7 +431,86 @@ In words: each particle steps to the right or to the left with weights $\theta R
   
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
-\subsection{Proof of Theorem \ref{thm:Jacobi} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
+  As in the proof of Theorem \ref{thm:Jacobi}, the large factors combine into a single phase. With $b_j=2qn$, the $w$--dependent factors in \eqref{rescaledKPea} satisfy
+  $e^{w/(2q)}\big(1-\frac{w}{2qn}\big)^n=e^{nf_0(w/(2qn))}$, where $f_0(\zeta)=\zeta+\log(1-\zeta)$, and similarly for $z$ with $e^{-nf_0(z/(2qn))}$. The function $f_0$ has a double zero at
+  $\zeta=0$, with $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, and a logarithmic singularity at the endpoint $\zeta=1$. The inlier endpoints $c=\gamma\sqrt{n}$ sit at
+  $\zeta=\frac{\gamma}{2q\sqrt n}$, which tends to the saddle point. The saddle point is plotted in Figure ??.
+
+    \begin{image}
+    \begin{tikzpicture}[x=2.3cm, y=2.3cm,
+        levelcurve/.style={blue!60!black, thin},
+        contour/.style={very thick, black}]
+      % Left panel: the sign of Re f_0(zeta), f_0(zeta) = zeta + log(1-zeta), zeta = w/(2qn).
+      \begin{scope}
+        \clip (-1.25,-1.25) rectangle (1.55,1.25);
+        \fill[blue!20] (-1.25,-1.25) rectangle (1.55,1.25);
+        \fill[white] plot[smooth] coordinates {(0.000,0.000) (0.005,0.005) (0.020,0.020) (0.045,0.044) (0.079,0.075) (0.122,0.112) (0.173,0.154) (0.232,0.197) (0.297,0.240) (0.367,0.282)
+  (0.442,0.319) (0.519,0.351) (0.599,0.376) (0.679,0.393) (0.759,0.401) (0.837,0.401) (0.911,0.392) (0.982,0.374) (1.047,0.348) (1.105,0.314) (1.156,0.273) (1.199,0.226) (1.234,0.174)
+  (1.258,0.118) (1.273,0.060) (1.278,0.000) (1.273,-0.060) (1.258,-0.118) (1.234,-0.174) (1.199,-0.226) (1.156,-0.273) (1.105,-0.314) (1.047,-0.348) (0.982,-0.374) (0.911,-0.392)
+  (0.837,-0.401) (0.759,-0.401) (0.679,-0.393) (0.599,-0.376) (0.519,-0.351) (0.442,-0.319) (0.367,-0.282) (0.297,-0.240) (0.232,-0.197) (0.173,-0.154) (0.122,-0.112) (0.079,-0.075)
+  (0.045,-0.044) (0.020,-0.020) (0.005,-0.005) (0.000,-0.000)} -- cycle;
+        \fill[white] plot[smooth] coordinates {(0.000,0.000) (-0.096,0.102) (-0.192,0.218) (-0.288,0.347) (-0.385,0.491) (-0.481,0.650) (-0.577,0.827) (-0.673,1.021) (-0.769,1.236)
+  (-0.865,1.472) (-0.962,1.730) (-1.058,2.015) (-1.154,2.326) (-1.250,2.668)} -- (-1.25,2.7) -- (-1.25,-2.7) -- plot[smooth] coordinates {(-1.250,-2.668) (-1.154,-2.326) (-1.058,-2.015)
+  (-0.962,-1.730) (-0.865,-1.472) (-0.769,-1.236) (-0.673,-1.021) (-0.577,-0.827) (-0.481,-0.650) (-0.385,-0.491) (-0.288,-0.347) (-0.192,-0.218) (-0.096,-0.102) (0.000,-0.000)} -- cycle;
+        \draw[levelcurve] plot[smooth cycle] coordinates {(0.000,0.000) (0.005,0.005) (0.020,0.020) (0.045,0.044) (0.079,0.075) (0.122,0.112) (0.173,0.154) (0.232,0.197) (0.297,0.240)
+  (0.367,0.282) (0.442,0.319) (0.519,0.351) (0.599,0.376) (0.679,0.393) (0.759,0.401) (0.837,0.401) (0.911,0.392) (0.982,0.374) (1.047,0.348) (1.105,0.314) (1.156,0.273) (1.199,0.226)
+  (1.234,0.174) (1.258,0.118) (1.273,0.060) (1.278,0.000) (1.273,-0.060) (1.258,-0.118) (1.234,-0.174) (1.199,-0.226) (1.156,-0.273) (1.105,-0.314) (1.047,-0.348) (0.982,-0.374)
+  (0.911,-0.392) (0.837,-0.401) (0.759,-0.401) (0.679,-0.393) (0.599,-0.376) (0.519,-0.351) (0.442,-0.319) (0.367,-0.282) (0.297,-0.240) (0.232,-0.197) (0.173,-0.154) (0.122,-0.112)
+  (0.079,-0.075) (0.045,-0.044) (0.020,-0.020) (0.005,-0.005) (0.000,-0.000)};
+        \draw[levelcurve] plot[smooth] coordinates {(0.000,0.000) (-0.096,0.102) (-0.192,0.218) (-0.288,0.347) (-0.385,0.491) (-0.481,0.650) (-0.577,0.827) (-0.673,1.021) (-0.769,1.236)
+  (-0.865,1.472) (-0.962,1.730) (-1.058,2.015) (-1.154,2.326) (-1.250,2.668)};
+        \draw[levelcurve] plot[smooth] coordinates {(0.000,-0.000) (-0.096,-0.102) (-0.192,-0.218) (-0.288,-0.347) (-0.385,-0.491) (-0.481,-0.650) (-0.577,-0.827) (-0.673,-1.021)
+  (-0.769,-1.236) (-0.865,-1.472) (-0.962,-1.730) (-1.058,-2.015) (-1.154,-2.326) (-1.250,-2.668)};
+        \draw[gray] (-1.25,0) -- (1.55,0);
+        \fill (0,0) circle (1pt);
+        \fill (1,0) circle (0.7pt);
+        \node at (-0.1,-0.17) {$0$};
+        \node[below] at (1,-0.02) {$1$};
+      \end{scope}
+      \draw (-1.25,-1.25) rectangle (1.55,1.25);
+      % Right panel: the contours.
+      \begin{scope}[shift={(3.1,0)}]
+        \clip (-1.25,-1.25) rectangle (1.55,1.25);
+        \draw[levelcurve] plot[smooth cycle] coordinates {(0.000,0.000) (0.005,0.005) (0.020,0.020) (0.045,0.044) (0.079,0.075) (0.122,0.112) (0.173,0.154) (0.232,0.197) (0.297,0.240)
+  (0.367,0.282) (0.442,0.319) (0.519,0.351) (0.599,0.376) (0.679,0.393) (0.759,0.401) (0.837,0.401) (0.911,0.392) (0.982,0.374) (1.047,0.348) (1.105,0.314) (1.156,0.273) (1.199,0.226)
+  (1.234,0.174) (1.258,0.118) (1.273,0.060) (1.278,0.000) (1.273,-0.060) (1.258,-0.118) (1.234,-0.174) (1.199,-0.226) (1.156,-0.273) (1.105,-0.314) (1.047,-0.348) (0.982,-0.374)
+  (0.911,-0.392) (0.837,-0.401) (0.759,-0.401) (0.679,-0.393) (0.599,-0.376) (0.519,-0.351) (0.442,-0.319) (0.367,-0.282) (0.297,-0.240) (0.232,-0.197) (0.173,-0.154) (0.122,-0.112)
+  (0.079,-0.075) (0.045,-0.044) (0.020,-0.020) (0.005,-0.005) (0.000,-0.000)};
+        \draw[levelcurve] plot[smooth] coordinates {(0.000,0.000) (-0.096,0.102) (-0.192,0.218) (-0.288,0.347) (-0.385,0.491) (-0.481,0.650) (-0.577,0.827) (-0.673,1.021) (-0.769,1.236)
+  (-0.865,1.472) (-0.962,1.730) (-1.058,2.015) (-1.154,2.326) (-1.250,2.668)};
+        \draw[levelcurve] plot[smooth] coordinates {(0.000,-0.000) (-0.096,-0.102) (-0.192,-0.218) (-0.288,-0.347) (-0.385,-0.491) (-0.481,-0.650) (-0.577,-0.827) (-0.673,-1.021)
+  (-0.769,-1.236) (-0.865,-1.472) (-0.962,-1.730) (-1.058,-2.015) (-1.154,-2.326) (-1.250,-2.668)};
+        \draw[gray] (-1.25,0) -- (1.55,0);
+        \draw[contour,-{Stealth[length=2.5mm]}] (-1.25,0) -- (-0.6,0);
+        \draw[contour] (-0.6,0) -- (0,0);
+        \node[above] at (-0.6,0.03) {$w$};
+        \draw[contour,-{Stealth[length=2.5mm]}] (0,0) -- (0.2655,-0.625);
+        \draw[contour] (0.2655,-0.625) -- (0.531,-1.25);
+        \draw[contour,-{Stealth[length=2.5mm]}] (0.531,1.25) -- (0.2655,0.625);
+        \draw[contour] (0.2655,0.625) -- (0,0);
+        \node[right] at (0.33,0.85) {$z$};
+        \node[font=\scriptsize] at (0.17,0) {$\times$};
+        \draw[thin] (0.17,-0.03) -- (0.62,-0.3);
+        \node[right, font=\small] at (0.6,-0.3) {$\frac{\gamma}{2q\sqrt{n}}$};
+        \node at (-0.1,-0.17) {$0$};
+        \fill (0,0) circle (1pt);
+        \fill (1,0) circle (1pt);
+        \node[below] at (1,-0.02) {$1$};
+      \end{scope}
+      \draw (1.85,-1.25) rectangle (4.65,1.25);
+    \end{tikzpicture}
+    \xmalt{Two panels showing the complex plane in the variable zeta, equal to w over 2 q n, near the critical point 0 of the function f sub 0 of zeta equal to zeta plus the logarithm of 1
+  minus zeta. Left panel: the region where the real part of f sub 0 is positive is shaded, and the region where it is negative is white. The curve where it equals zero crosses itself at 0,
+  in an X with arms at 45 degrees. Its right half closes up into a loop around the interval from 0 to about 1.28 on the real axis; the inside of this loop is white. Its left half consists of
+  two branches going to infinity up and to the left and down and to the left; the region between them, containing the negative real axis, is white. Everything above and below the X is
+  shaded. The point 1, which corresponds to the endpoint 2 q n of the paths and where f sub 0 has a logarithmic singularity, lies inside the white loop. Right panel: the same curves, without
+  shading, and the contours. The w-contour is the negative real axis, traversed from minus infinity to 0, inside the white region. The z-contour consists of two rays from 0 going into the
+  shaded region above and below, at an angle of about 67 degrees from the positive real axis; the upper ray is traversed inward and the lower ray outward, so that together they go around the
+  point 1 counterclockwise. The point gamma over 2 q root n, corresponding to the inlier endpoint, is marked on the positive real axis just to the right of 0, between the two rays, so it is
+  enclosed by the z-contour.}
+    \end{image}
+
+\subsection{Proof of Proposition \ref{thm:Jacobi} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
 
 \subsubsection{Proof of Proposition \ref{prop:bernoulli}}
 
