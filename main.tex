@@ -573,7 +573,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
 
 
 
-\subsection{Proof of Proposition \ref{thm:Jacobi} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
+\subsection{Proof of Propositions \ref{prop:bernoulli},\ref{prop:bernoullirule} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
 
 \subsubsection{Proof of Proposition \ref{prop:bernoulli}}
 
@@ -611,6 +611,47 @@ In words: each particle steps to the right or to the left with weights $\theta R
   a probability measure. In one step, the new configuration of level $k$ is chosen with probability proportional to $T^{(\theta_\ell)}_k(z,z')$ times factors from the levels below, so by
   item 1 each particle moves by at most one site. After $r$ steps, each particle is at most $r$ sites from its densely packed position. Since $z^{(k)}_i\geq i-1$ for every configuration and
   $z^{(k)}_i=i-1$ in the densely packed configuration, the displacement is to the right.
+
+
+\subsubsection{Proof of Proposition \ref{prop:bernoullirule}}
+
+  Fix a level $k$, and let $M$ be the tridiagonal matrix from the proof of Proposition \ref{prop:bernoulli}, so that $M(y,y)=s_k(y)$ and $M(y,y+1)=M(y+1,y)=\theta\beta_k(y)$ with
+  $\beta_k(y)=\int_{-1}^{1}x\,\widetilde{J}^{(k)}_y(x)\,\widetilde{J}^{(k)}_{y+1}(x)\,w_k(x)\,dx>0$. The product of the two off--diagonal entries of a tridiagonal matrix does not change
+  under conjugation by a diagonal matrix, and $R_k(y)L_k(y+1)=\beta_k(y)^2$. Define $\lambda_k(0)=1$ and $\lambda_k(y+1)=\lambda_k(y)\,\beta_k(y)/R_k(y)$. Then the matrix
+  $\widehat{M}(y,y')=\lambda_k(y)M(y,y')/\lambda_k(y')$ has
+  $$
+  \widehat{M}(y,y)=s_k(y),\qquad \widehat{M}(y,y+1)=\theta R_k(y),\qquad \widehat{M}(y+1,y)=\theta L_k(y+1),
+  $$
+  and for $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$,
+  $$
+  T^{(\theta)}_k(z,z')=\frac{\Phi_k(z')}{\Phi_k(z)}\det\big[\widehat{M}(z_i,z'_j)\big]_{i,j=1}^m,\qquad \Phi_k(z)=H_k(z)\prod_{i=1}^m\lambda_k(z_i).
+  $$
+
+  \emph{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $|z'_i-z_i|\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
+  $1\le i<m$. If $z'_{i+1}\geq z_i+2$, then for $i'\le i<j$ we have $z'_j\geq z'_{i+1}\geq z_i+2\geq z_{i'}+2$, so $N(i',j)=0$. If $z'_i\le z_{i+1}-2$, then for $j\le i<i'$ we have $z'_j\le
+  z'_i\le z_{i+1}-2\le z_{i'}-2$, so $N(i',j)=0$. In either case $N$ is block triangular for the partition $\{1,\ldots,i\}\cup\{i+1,\ldots,m\}$. In the remaining case $z'_{i+1}\le z_i+1$ and
+  $z'_i\geq z_{i+1}-1$, and then
+  $$
+  z_{i+1}\le z'_i+1\le z'_{i+1}\le z_i+1\le z_{i+1},
+  $$
+  so $z_{i+1}=z_i+1$, $z'_i=z_i$ and $z'_{i+1}=z_{i+1}$: particles $i$ and $i+1$ are on neighbouring sites and both stay. Applying the block triangular factorization at every other $i$,
+  $\det N$ is the product of the determinants of the diagonal blocks. These blocks are the maximal runs of staying particles on consecutive sites, with determinant $D_k(z,\ell)$, and single
+  particles that move, with determinant $\widehat{M}(z_i,z'_i)=\theta V_k(z_i,z'_i)$. Hence $\det N=W_k(z,z')$.
+
+  \emph{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$,
+  since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
+
+  \emph{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
+  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the
+  form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the
+  probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+
+  On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have
+  $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are
+  $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
+  \end{proof}
+
+
 
 \subsubsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
   
