@@ -308,8 +308,7 @@ There is also a natural description of the inliers:
   \begin{proposition}\label{prop:bernoulli}
   Let $0<\theta\le\frac12$.
   \begin{enumerate}
-  \item For every level $k$, $T^{(\theta)}_k$ is a stochastic matrix, and $T^{(\theta)}_k(\mu,\lambda)>0$ only if, when the particles of level $k$ are listed in increasing order, each of
-  them moves by at most one site.
+  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $|z'_i-z_i|\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.
   \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration
   by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
   a probability measure, and every particle is at most $r$ sites to the right of its densely packed position.
@@ -437,7 +436,39 @@ In words: each particle steps to the right or to the left with weights $\theta R
 \subsubsection{Proof of Proposition \ref{prop:bernoulli}}
 
   
+  Fix a level $k$, write $m=h_k$, and let $M$ be the matrix indexed by $\mathbb{Z}_{\geq0}$ with entries
+  $$
+  M(y,y')=\int_{-1}^{1}\varphi_\theta(x)\,\widetilde{J}^{(k)}_{y}(x)\,\widetilde{J}^{(k)}_{y'}(x)\,w_k(x)\,dx ,
+  $$
+  so that $T^{(\theta)}_k(z,z')=\frac{H_k(z')}{H_k(z)}\det\big[M(z_i,z'_j)\big]_{i,j=1}^m$.
 
+  \emph{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
+  $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $|y-y'|\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
+  x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in(-1,1)$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
+  the leading coefficients of the $\widetilde J^{(k)}_y$ are positive.
+
+  \emph{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
+  $$
+  \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\Big|\sum_y c_y\widetilde{J}^{(k)}_y(x)\Big|^2w_k(x)\,dx\geq0,
+  $$
+  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $[-1,1]$. Hence every principal minor of $M$ is nonnegative. A tridiagonal matrix with nonnegative entries whose principal minors are
+  nonnegative is totally nonnegative \cite{GantmacherKrein}, so $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is
+  nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
+
+  \emph{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
+  $[M(z_i,z'_j)]$ then has a zero block in rows $1,\ldots,p$ and columns $p,\ldots,m$. Since $p+(m-p+1)>m$, its determinant vanishes. The case $z'_p\leq z_p-2$ is the same with rows
+  $p,\ldots,m$ and columns $1,\ldots,p$. This proves item 1.
+
+  \emph{Item 2.} Since $\eta_\ell<-1$, we have $\theta_\ell=\frac{1}{1-\eta_\ell}\in(0,\frac12)$, and
+  $$
+  \frac{x-\eta_\ell}{1-\eta_\ell}=1+\frac{x-1}{1-\eta_\ell}=\varphi_{\theta_\ell}(x),\qquad\text{so}\qquad \psi_0=\prod_{\ell=1}^{r}\varphi_{\theta_\ell}.
+  $$
+  By item 1, each matrix $T^{(\theta_\ell)}_k$ is stochastic with nonnegative entries, so the Markov chain of \cite[Section 5]{CK} with function $\varphi_{\theta_\ell}$ is defined. One step
+  of it maps $P^{\psi}$ to $P^{\psi\varphi_{\theta_\ell}}$ \cite[Section 5]{CK}. Starting from the densely packed configuration, which is $P^{1}$, the $r$ steps produce
+  $P^{\varphi_{\theta_1}\cdots\varphi_{\theta_r}}=P^{\psi_0}$, in any order since the product is commutative. Each step maps probability measures to probability measures, so $P^{\psi_0}$ is
+  a probability measure. In one step, the new configuration of level $k$ is chosen with probability proportional to $T^{(\theta_\ell)}_k(z,z')$ times factors from the levels below, so by
+  item 1 each particle moves by at most one site. After $r$ steps, each particle is at most $r$ sites from its densely packed position. Since $z^{(k)}_i\geq i-1$ for every configuration and
+  $z^{(k)}_i=i-1$ in the densely packed configuration, the displacement is to the right.
 
 \subsubsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
   
