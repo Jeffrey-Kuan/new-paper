@@ -541,31 +541,28 @@ In words: each particle steps to the right or to the left with weights $\theta R
   %\end{enumerate}
  % Here items 2, 3 and 4 together are the exponential factor $e^{(w+y)/(2(1-t))-(x+z)/(2(1-s))+(z-w)/2}$ in the new variables: since $\frac{1}{2\kappa}=\frac{1+q}{2q}$ and $(1+q)\sqrt n\,(1-d_2)=\tau_2$, its $w$--part is $\sqrt n\,w+\frac{\tau_2w}{d_2}+\frac{Y}{(1+q)\sqrt n\,d_2}$, and similarly for $z$. Item 6 collects the constants: the Jacobian and $\frac{1}{w-z}$ give $c_n\cdot 2q\sqrt n=(2\kappa)^2$, the prefactors give $(2\kappa d_1)^{-1-\alpha}(2\kappa d_2)^{-1-\alpha}$, and $y^\alpha|w|^\alpha$ gives $(2\kappa)^{2\alpha}Y^\alpha|w|^\alpha$; all powers of $2\kappa$ cancel. Items 1 and 6 are exact for every $n$.
 
-  \begin{lemma}\label{lem:nonexppaths}
-  For fixed $w<0$ and $z\in\mathbb{C}\setminus\{\gamma'\}$, as $n\to\infty$:
-  \begin{enumerate}[label=\arabic*.]
-  \item $\displaystyle e^{nf_0(w/\sqrt n)-nf_0(z/\sqrt n)}\to e^{-w^2/2+z^2/2}$ and $\displaystyle\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}\to1$;
-  \item $d_1,d_2\to1$, so $e^{\tau_2w/d_2-\tau_1z/d_1}\to e^{\tau_2w-\tau_1z}$, and the factor in item 4 tends to $1$;
-  \item $\displaystyle\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\to\widetilde{I}_\alpha(Yw)$ and $\displaystyle\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)\to\widetilde{I}_\alpha(Xz)$,
-  and $d_1^{-1-\alpha}d_2^{-1-\alpha}\to1$.
-  \end{enumerate}
-  Hence
-  $$
-  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
-  $$
-  \end{lemma}
+%  \begin{lemma}\label{lem:nonexppaths}
+ % For fixed $w<0$ and $z\in\mathbb{C}\setminus\{\gamma'\}$, as $n\to\infty$:
+ % \begin{enumerate}[label=\arabic*.]
+ % \item $\displaystyle e^{nf_0(w/\sqrt n)-nf_0(z/\sqrt n)}\to e^{-w^2/2+z^2/2}$ and $\displaystyle\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}\to1$;
+ % \item $d_1,d_2\to1$, so $e^{\tau_2w/d_2-\tau_1z/d_1}\to e^{\tau_2w-\tau_1z}$, and the factor in item 4 tends to $1$;
+ % \item $\displaystyle\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\to\widetilde{I}_\alpha(Yw)$ and $\displaystyle\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)\to\widetilde{I}_\alpha(Xz)$, and $d_1^{-1-\alpha}d_2^{-1-\alpha}\to1$.
+%  \end{enumerate}
+%  Hence
+%  $$
+%  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
+%  $$
+%  \end{lemma}
 
-  \begin{proof}
-  For item 1, $nf_0(\zeta/\sqrt n)=-\frac{\zeta^2}{2}+O(n^{-1/2})$ for fixed $\zeta$, since $f_0(\zeta)=-\frac{\zeta^2}{2}-\frac{\zeta^3}{3}-\cdots$. Item 2 holds because
-  $1-d_i=O(n^{-1/2})$. Item 3 holds because $\widetilde{I}_\alpha$ is entire.
-  \end{proof}
+%  \begin{proof}
+%  For item 1, $nf_0(\zeta/\sqrt n)=-\frac{\zeta^2}{2}+O(n^{-1/2})$ for fixed $\zeta$, since $f_0(\zeta)=-\frac{\zeta^2}{2}-\frac{\zeta^3}{3}-\cdots$. Item 2 holds because  $1-d_i=O(n^{-1/2})$. Item 3 holds because $\widetilde{I}_\alpha$ is entire.
+ % \end{proof}
 
-  On the rays of Figure ??, the upper ray is traversed inward and the lower ray outward, so the $z$--contour runs downward through $0$. By Cauchy's theorem the limiting rays can be replaced
-  by $-\ii\mathbb{R}$, and then by $\delta+\ii\mathbb{R}$ traversed upward, for $0\le\delta<\gamma'$. Reversing the orientation and writing $\frac{1}{w-z}=-\frac{1}{z-w}$ turns
-  $$
-  -\frac{1}{2\pi\ii}\int_{-\infty}^0dw\int\frac{G_\infty(w,z)}{w-z}\,dz
-  $$
-  into the double integral in \eqref{eq:inlierkernel} with $\gamma'=\gamma/(2q)$. Together with the transition density term, this gives Theorem \ref{thm:paths}.
+ % On the rays of Figure ??, the upper ray is traversed inward and the lower ray outward, so the $z$--contour runs downward through $0$. By Cauchy's theorem the limiting rays can be replaced by $-\ii\mathbb{R}$, and then by $\delta+\ii\mathbb{R}$ traversed upward, for $0\le\delta<\gamma'$. Reversing the orientation and writing $\frac{1}{w-z}=-\frac{1}{z-w}$ turns
+  %$$
+  %-\frac{1}{2\pi\ii}\int_{-\infty}^0dw\int\frac{G_\infty(w,z)}{w-z}\,dz
+  %$$
+  %into the double integral in \eqref{eq:inlierkernel} with $\gamma'=\gamma/(2q)$. Together with the transition density term, this gives Theorem \ref{thm:paths}.
 
 
 
