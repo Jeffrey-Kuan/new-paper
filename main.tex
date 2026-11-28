@@ -279,16 +279,66 @@ This theorem will be proved in section \ref{Pf-Jacob}
 
 \subsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
 
-%% A picture goes in the "image" environment, with a description in words
-%% (\xmalt) for readers who use a screen reader. The description must say
-%% everything the picture says. Remove the %% signs to use it.
-%%
-%% \begin{image}
-%% \begin{tikzpicture}
-%%   \draw[-{Triangle[open]}] (0,0) -- (2,0);
-%% \end{tikzpicture}
-%% \xmalt{An arrow pointing to the right.}
-%% \end{image}
+We first determine saddle points. This step is essentially identical to the previous paper [?], but we restate it for completeness. 
+
+  \begin{image}
+  \begin{tikzpicture}[scale=0.75,
+      levelcurve/.style={blue!60!black, thin},
+      contour/.style={very thick, black}]
+    % Left panel: the sign of Re(A(z)-A(-1)), A(z) = z/2 + log(1-z).
+    \begin{scope}
+      \clip (-3.5,-3) rectangle (2.6,3);
+      \fill[blue!20] (-3.5,-3) rectangle (2.6,3);
+      \fill[white] plot[smooth] coordinates {(-1.00,0.00) (-0.97,0.03) (-0.89,0.11) (-0.76,0.22) (-0.58,0.37) (-0.36,0.51) (-0.12,0.64) (0.14,0.74) (0.41,0.79) (0.67,0.80) (0.92,0.76)
+  (1.13,0.67) (1.31,0.55) (1.45,0.38) (1.53,0.20) (1.56,0.00) (1.53,-0.20) (1.45,-0.38) (1.31,-0.55) (1.13,-0.67) (0.92,-0.76) (0.67,-0.80) (0.41,-0.79) (0.14,-0.74) (-0.12,-0.64)
+  (-0.36,-0.51) (-0.58,-0.37) (-0.76,-0.22) (-0.89,-0.11) (-0.97,-0.03) (-1.00,-0.00)} -- cycle;
+      \fill[white] plot[smooth] coordinates {(-1.00,0.00) (-1.27,0.30) (-1.55,0.66) (-1.83,1.07) (-2.10,1.55) (-2.38,2.10) (-2.65,2.74) (-2.93,3.47) (-3.20,4.30)} -- (-3.5,5) -- (-3.5,-5) --
+  plot[smooth] coordinates {(-3.20,-4.30) (-2.93,-3.47) (-2.65,-2.74) (-2.38,-2.10) (-2.10,-1.55) (-1.83,-1.07) (-1.55,-0.66) (-1.27,-0.30) (-1.00,-0.00)} -- cycle;
+      \draw[levelcurve] plot[smooth cycle] coordinates {(-1.00,0.00) (-0.97,0.03) (-0.89,0.11) (-0.76,0.22) (-0.58,0.37) (-0.36,0.51) (-0.12,0.64) (0.14,0.74) (0.41,0.79) (0.67,0.80)
+  (0.92,0.76) (1.13,0.67) (1.31,0.55) (1.45,0.38) (1.53,0.20) (1.56,0.00) (1.53,-0.20) (1.45,-0.38) (1.31,-0.55) (1.13,-0.67) (0.92,-0.76) (0.67,-0.80) (0.41,-0.79) (0.14,-0.74)
+  (-0.12,-0.64) (-0.36,-0.51) (-0.58,-0.37) (-0.76,-0.22) (-0.89,-0.11) (-0.97,-0.03) (-1.00,-0.00)};
+      \draw[levelcurve] plot[smooth] coordinates {(-1.00,0.00) (-1.27,0.30) (-1.55,0.66) (-1.83,1.07) (-2.10,1.55) (-2.38,2.10) (-2.65,2.74) (-2.93,3.47) (-3.20,4.30)};
+      \draw[levelcurve] plot[smooth] coordinates {(-1.00,-0.00) (-1.27,-0.30) (-1.55,-0.66) (-1.83,-1.07) (-2.10,-1.55) (-2.38,-2.10) (-2.65,-2.74) (-2.93,-3.47) (-3.20,-4.30)};
+      \draw[gray] (-3.5,0) -- (2.6,0);
+      \fill (-1,0) circle (2.2pt);
+      \fill (1,0) circle (1.6pt);
+      \node at (-1.1,-0.45) {$-1$};
+      \node[below] at (1,-0.05) {$1$};
+    \end{scope}
+    \draw (-3.5,-3) rectangle (2.6,3);
+    % Right panel: the contours.
+    \begin{scope}[xshift=7cm]
+      \clip (-3.5,-3) rectangle (2.6,3);
+      \draw[levelcurve] plot[smooth cycle] coordinates {(-1.00,0.00) (-0.97,0.03) (-0.89,0.11) (-0.76,0.22) (-0.58,0.37) (-0.36,0.51) (-0.12,0.64) (0.14,0.74) (0.41,0.79) (0.67,0.80)
+  (0.92,0.76) (1.13,0.67) (1.31,0.55) (1.45,0.38) (1.53,0.20) (1.56,0.00) (1.53,-0.20) (1.45,-0.38) (1.31,-0.55) (1.13,-0.67) (0.92,-0.76) (0.67,-0.80) (0.41,-0.79) (0.14,-0.74)
+  (-0.12,-0.64) (-0.36,-0.51) (-0.58,-0.37) (-0.76,-0.22) (-0.89,-0.11) (-0.97,-0.03) (-1.00,-0.00)};
+      \draw[levelcurve] plot[smooth] coordinates {(-1.00,0.00) (-1.27,0.30) (-1.55,0.66) (-1.83,1.07) (-2.10,1.55) (-2.38,2.10) (-2.65,2.74) (-2.93,3.47) (-3.20,4.30)};
+      \draw[levelcurve] plot[smooth] coordinates {(-1.00,-0.00) (-1.27,-0.30) (-1.55,-0.66) (-1.83,-1.07) (-2.10,-1.55) (-2.38,-2.10) (-2.65,-2.74) (-2.93,-3.47) (-3.20,-4.30)};
+      \draw[gray] (-3.5,0) -- (2.6,0);
+      \draw[contour] (-1,0) -- (1,0);
+      \node[above] at (0.3,0.05) {$x$};
+      \draw[contour,-{Stealth[length=2.5mm]}] (-1.12,0) -- (-0.494,-1.473);
+      \draw[contour] (-0.494,-1.473) -- (0.154,-3);
+      \draw[contour,-{Stealth[length=2.5mm]}] (0.154,3) -- (-0.494,1.473);
+      \draw[contour] (-0.494,1.473) -- (-1.12,0);
+      \node[right] at (-0.35,2.1) {$u$};
+      \foreach \e in {-1.8,-2.3,-2.8} \node at (\e,0) {$\times$};
+      \node at (-2.3,-0.45) {$\eta_\ell$};
+      \fill (-1,0) circle (2.2pt);
+      \fill (1,0) circle (1.6pt);
+      \node[below] at (1,-0.05) {$1$};
+    \end{scope}
+    \draw (3.5,-3) rectangle (9.6,3);
+  \end{tikzpicture}
+  \xmalt{Two panels showing the complex plane near the critical point minus 1 of the function A(z) equal to z over 2 plus the logarithm of 1 minus z. Left panel: the region where the real
+  part of A(z) minus A(minus 1) is positive is shaded, and the region where it is negative is white. The curve where it equals zero crosses itself at minus 1, in an X with arms at 45
+  degrees. Its right half closes up into a loop around the interval from minus 1 to about 1.56 on the real axis; the inside of this loop is white. Its left half consists of two branches
+  going to infinity up and to the left and down and to the left; the region between them, containing the negative real axis to the left of minus 1, is white. Everything above and below the X
+  is shaded. The point 1, where A has a logarithmic singularity, lies inside the white loop. Right panel: the same curves, without shading, and the contours. The x-contour is the interval
+  from minus 1 to 1 on the real axis, inside the white loop. The u-contour consists of two rays starting just to the left of minus 1 and going into the shaded region above and below, at an
+  angle of about 67 degrees from the positive real axis; the lower ray is traversed outward and the upper ray inward, so that together they go around the interval counterclockwise. The
+  points eta sub l, the zeros of psi, are marked on the real axis to the left of the starting point of the rays, in the white region, outside the u-contour.}
+  \end{image}
 
 \begin{thebibliography}{99}
 
