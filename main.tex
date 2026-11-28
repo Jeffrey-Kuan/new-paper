@@ -54,6 +54,9 @@ which is the transition density of the squared Bessel process. Here, $I_{\alpha}
 \[
 I_{\alpha}(z) = \sum_{k=0}^{\infty} \frac{(z/2)^{2k+\alpha}}{k! \Gamma(k+\alpha+1)}
 \]
+We will also define the usual Bessel function $\mathcal{J}_\alpha$  of the first kind: $$\mathcal{J}_\alpha(2\sqrt{v})=v^{\alpha/2}\,\widetilde{I}_\alpha(-v)$$ for $v>0$.
+  
+  
 Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. In \cite{Delvaux-Vet\H{o}, RMTA}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline*}\label{doubleintegral:confluent:a0}
 K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
@@ -118,7 +121,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
   $$
 
- On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two coefficients appear with the roles of left and right exchanged.   We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
   h_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
@@ -501,6 +504,25 @@ We first determine saddle points. This step is essentially identical to the prev
   points eta sub l, the zeros of psi, are marked on the real axis to the left of the starting point of the rays, in the white region, outside the u-contour.}
   \end{image}
 
+
+
+  \begin{lemma}[Mehler--Heine]\label{lem:MH}
+  Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
+  $$
+  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) =
+  \Big(\frac{\omega}{2}\Big)^{-b/2} \mathcal{J}_b\big(\nu\sqrt{2\omega}\big) ,
+  $$
+  where $\mathcal{J}_b$ denotes the Bessel function of the first kind.
+  \end{lemma}
+  This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the
+  endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
+  $$
+  J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
+  $$
+  by passing to the limit term by term.
+  
+  
+  
 \begin{thebibliography}{99}
 
   \bibitem{CK} M. Cerenzia and J. Kuan, Hard--edge asymptotics of the Jacobi growth process, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), 2329--2355. arXiv:1608.06384.
@@ -510,6 +532,8 @@ We first determine saddle points. This step is essentially identical to the prev
   (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
   
   \bibitem{GantmacherKrein} F. R. Gantmacher and M. G. Krein, Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems, revised edition, AMS Chelsea Publishing, 2002.
+
+  \bibitem{Szego} G. Szeg\H{o}, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
 
 
