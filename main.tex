@@ -125,7 +125,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
   $$
 
-  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  %On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
   h_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
@@ -510,20 +510,20 @@ We first determine saddle points. This step is essentially identical to the prev
 
 
 
-  \begin{lemma}\label{lem:MH}
-  [Mehler--Heine]
-  Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
-  $$
-  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) = \Big(\frac{\omega}{2}\Big)^{-b/2} \mathcal{J}_b\big(\nu\sqrt{2\omega}\big) ,
-  $$
-  where $\mathcal{J}_b$ denotes the Bessel function of the first kind.
-  \end{lemma}
+%  \begin{lemma}\label{lem:MH}
+ % [Mehler--Heine]
+ % Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
+ % $$
+ % \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) = \Big(\frac{\omega}{2}\Big)^{-b/2} \mathcal{J}_b\big(\nu\sqrt{2\omega}\big) ,
+ % $$
+ % where $\mathcal{J}_b$ denotes the Bessel function of the first kind.
+ % \end{lemma}
   
-  This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
-  $$
-  J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
-  $$
-  by passing to the limit term by term.
+ % This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
+ % $$
+ % J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
+ % $$
+ % by passing to the limit term by term.
   
   
   
