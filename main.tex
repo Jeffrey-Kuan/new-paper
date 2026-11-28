@@ -111,6 +111,45 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   $$
   with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $R_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
 
+The transition matrices of this process can be written in terms of a determinant; for some initial conditions, the entire process is additionally a determinantal point process. 
+
+For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (25)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on
+  the first $k$ levels, for every $k$. It is determined by two properties:
+  \begin{itemize}
+  \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (20)]{CK};
+  \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
+  \end{itemize}
+  These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi
+  growth process acts on these measures in a simple way: if the initial condition has distribution $P^{\psi}$, then at time $T$ the configuration has distribution $P^{\psi \cdot \psi_T}$,
+  where $\psi_T(x)=e^{T(x-1)}$ \cite[equation (26)]{CK}.
+
+  \begin{definition}
+  Fix an integer $r\geq 0$ and $\eta_1,\ldots,\eta_r < -1$. The \textit{initial condition with inliers at $\eta_1,\ldots,\eta_r$} is the random configuration with distribution $P^{\psi_0}$,
+  where
+  $$
+  \psi_0(x) = \prod_{\ell=1}^{r} \frac{x-\eta_\ell}{1-\eta_\ell} .
+  $$
+  \end{definition}
+
+  By \cite[Proposition 5.1]{CK}, $P^{\psi_0}$ is a probability measure. For $r=0$ this is the densely packed initial condition. For $r \geq 1$ the initial condition is random, and on every
+  level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem ?? shows that when $\eta_\ell$
+  approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
+
+  For a time $T \geq 0$, let $\psi = \psi_0 \cdot \psi_T$, that is,
+  $$
+  \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
+  $$
+
+  \begin{proposition}\label{prop:jacobikernel}
+  Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
+  $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
+  \begin{multline*}
+  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{r_k +
+  a_k}(1+x)^b}{(1-u)^{r_{k'}} (x-u)} \\
+  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{r_k - r_{k'} + a_k}(1+x)^b \, dx ,
+  \end{multline*}
+  where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
+  \end{proposition}
 
 \section{Results and Proofs}
 
