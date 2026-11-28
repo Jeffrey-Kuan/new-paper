@@ -99,20 +99,22 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
   $$
 
- On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two coefficients appear with the roles of left and right exchanged.   We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $R_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+ On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two coefficients appear with the roles of left and right exchanged.   We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
-  R_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
+  h_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
   $$
   and for even $k$
   $$
-  R_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
+  h_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
   L_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)},
   $$
-  with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $R_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
+  with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $h_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
 
 The transition matrices of this process can be written in terms of a determinant; for some initial conditions, the entire process is additionally a determinantal point process. 
 
+
+  
 For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (25)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on
   the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
@@ -139,14 +141,15 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   $$
   \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
-
+  Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
+  
   \begin{proposition}\label{prop:jacobikernel}
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
   \begin{multline*}
-  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{r_k +
+  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k +
   a_k}(1+x)^b}{(1-u)^{r_{k'}} (x-u)} \\
-  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{r_k - r_{k'} + a_k}(1+x)^b \, dx ,
+  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - r_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
