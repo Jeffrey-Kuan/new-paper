@@ -636,13 +636,12 @@ In words: each particle steps to the right or to the left with weights $\theta R
 
   \emph{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
   of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the
-  form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the
-  probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+  form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
 
   On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have
   $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are
   $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
-  \end{proof}
+
 
 
 
