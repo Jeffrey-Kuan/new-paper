@@ -140,7 +140,7 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
 
 \subsection*{AI Transparency Statement}
 
-The research ideas for this paper were developed with the aid of Claude Fable 5.1 and 5.2. The author then rewrote the paper with their writing style, although Claude was still used for some LaTeX, such as in TikZ and drafting alternative text. In order to help convince the reader that I am not mindlessly posting AI slop, I have included several pop music references that are somewhat unique to my own personality. The eventual journal submission will not contain these references, since journals are more professional than, for example, Vanity Fair. 
+The research ideas for this paper were developed with the aid of Claude Fable 5.1 , 5.2, and Opus 5.5. The author then rewrote the paper with their writing style, although Claude was still used for some LaTeX, such as in TikZ and drafting alternative text. In order to help convince the reader that I am not mindlessly posting AI slop, I have included several pop music references that are somewhat unique to my own personality. The eventual journal submission will not contain these references, since journals are more professional than, for example, Vanity Fair. 
 
 \subsection*{Acknowledgements}
 
@@ -172,7 +172,7 @@ K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
 p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
-where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
+where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
   \begin{image}
   \begin{tikzpicture}
     \draw[->] (-4.2,0) -- (6.2,0);
@@ -238,7 +238,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   R_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
   L_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)},
   $$
- with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $h_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
+ with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $R_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
 
 The transition matrices of this process can be written in terms of a determinant; for some initial conditions, the entire process is additionally a determinantal point process. 
 
@@ -270,7 +270,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
   Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big([-1,1],w_k(x)\,dx\big)$.
 
-    Fix a level $k$ and write $m=h_k$ and $w_k(x)=(1-x)^{a_k}(1+x)^b$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
+    Fix a level $k$ and write $m=h_k$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
   $$
   H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\widetilde{J}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
   $$
@@ -621,7 +621,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   $$
   For $t<1$ and $w<0$, with the branches of \cite{DV},
   $$
- p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
+ p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  \qquad p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
   The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $(-\infty,0)$ with $f_0(0)=0$, so $f_0(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\mathrm{Re}\,f_0>0$ except near $\zeta=0$. Hence $e^{nf_0(w/(2qn))-nf_0(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $nf_0(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. Since $\zeta=w/(2qn)$, this justifies the change of variables
   $$
@@ -820,7 +820,7 @@ $$
 in which $N\big(A(x)-A(u)\big)\to-\frac{w^2}{2}+\frac{z^2}{2}$. Here and below, $w$ and $z$ without subscripts are integration variables, and sites are written with subscripts. The interval $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The rays start at $u=-1-\frac{2\delta}{\sqrt N}$ with $0<\delta<\frac g2$, so that the points $\eta_\ell=-1-\frac{g}{\sqrt N}$ stay outside the contour; near $-1$ the $u$--contour corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane, traversed upward.
 
 
-To analyze the ``non--exponential'' terms, we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $z=-1$:
+To analyze the ``non--exponential'' terms, we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $x=u=-1$:
   \begin{lemma}[Mehler--Heine]\label{lem:MH}
   Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
   $$
@@ -921,8 +921,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
 
   \bibitem{DF} P. Desrosiers and P.~J. Forrester, A note on biorthogonal ensembles, J. Approx. Theory 152 (2008), 167--187. arXiv:math-ph/0608052.
 
-  \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys.
-  (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
+  \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys. (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
 
   \bibitem{GantmacherKrein} F. R. Gantmacher and M. G. Krein, Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems, revised edition, AMS Chelsea Publishing, 2002.
   
