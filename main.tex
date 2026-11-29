@@ -34,7 +34,7 @@
 I like Taylor Swift.
 \end{abstract}
 
-\maketitle
+\arXmaketitle
 
 \section{Introduction}
 
@@ -126,7 +126,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
   $$
 
-  %On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
   h_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
@@ -136,7 +136,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   h_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
   L_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)},
   $$
-  with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $h_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
+ with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $h_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
 
 The transition matrices of this process can be written in terms of a determinant; for some initial conditions, the entire process is additionally a determinantal point process. 
 
@@ -283,7 +283,6 @@ The main results are that this kernel arises in the limit for both the noninters
   \lim_{n \to \infty} c_n \, K_n^{\Pea}\left( \frac{1}{1+q} + \frac{q \tau_1}{(1+q)^2\sqrt{n}}, c_n X ; \frac{1}{1+q} + \frac{q\tau_2}{(1+q)^2\sqrt{n}}, c_n Y \right)
   = L^{\alpha,r,\gamma/(2q)}(\tau_1,X;\tau_2,Y) .
   $$
-  The convergence is uniform for $X,Y$ in compact subsets of $(0,\infty)$.
   \end{theorem}
   
 
