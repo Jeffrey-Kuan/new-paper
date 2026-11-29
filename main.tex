@@ -27,7 +27,7 @@
 \xmnewsymbol[Y-conjugate-transpose]{\Yct}{Y^*}
 
 
-\title{The multi--time hard--edge Pearcey process with inliers}
+\title{The multi--time hard--edge Pearcey kernel with inliers}
 \author{Jeffrey Kuan}
 
 \begin{document}
@@ -166,12 +166,12 @@ for $v>0$.
   
   
 Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
-\begin{multline*}\label{doubleintegral:confluent:a0}
+\begin{multline}\label{doubleintegral:confluent:a0}
 K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
 - \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p_{t-1}(w,y)
 p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
-\end{multline*}
+\end{multline}
 where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
   \begin{image}
   \begin{tikzpicture}
@@ -196,15 +196,15 @@ The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the st
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
-respectively. Then the rescaled kernel converges to: 
-  \begin{equation*}\label{rescaledKPea}\begin{aligned}
+respectively. Then the rescaled kernel becomes
+  \begin{equation}\label{rescaledKPea}\begin{aligned}
   \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
   =&-p_{\frac{t-s}2}(x,y)\id_{t>s}\\
   &-\left(\frac yx\right)^{\alpha/2}\frac1{4q\sqrt n\pi\ii}\int_\Gamma\d z\int_{-\infty}^0\d w\left(\frac wz\right)^{\alpha/2}
   \exp\left(\frac{w+\frac{2qy}{(1+q)^2\sqrt n}}{\frac{2q}{1+q}-\frac{2qt}{(1+q)^2\sqrt n}}-\frac{\frac{2qx}{(1+q)^2\sqrt n}+z}{\frac{2q}{1+q}-\frac{2qs}{(1+q)^2\sqrt n}}\right)\\
   &\quad\times I_\alpha\left(-2\sqrt{w\frac y{2q\sqrt n}}(1+\Or(n^{-1/2}))\right)I_\alpha\left(2\sqrt{\frac x{2q\sqrt n}z}(1+\Or(n^{-1/2}))\right)\\
   &\quad\times\exp\left(\frac{z-w}2\right)\left(\frac{1-\frac w{2qn}}{1-\frac z{2qn}}\right)^n\frac1{z-w}+\Or(n^{-1/2}).
-  \end{aligned}\end{equation*}
+  \end{aligned}\end{equation}
 
 
 \subsection{Wishart Matrices}\label{WM}
@@ -268,7 +268,8 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
-  
+  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big([-1,1],w_k(x)\,dx\big)$.
+
     Fix a level $k$ and write $m=h_k$ and $w_k(x)=(1-x)^{a_k}(1+x)^b$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
   $$
   H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\widetilde{J}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
@@ -338,8 +339,7 @@ We will first define the new kernel.
   \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
   \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w} ,
   \end{multline}
-  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in \cite[Theorem 1.3, case $r=0$]{FL}, as the limit of a non--central
-  Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
+  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in a special case of \cite[Theorem 1.3]{FL}, as the limit of a non--central Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
 \end{definition}
   \begin{image}
   \begin{tikzpicture}
@@ -710,8 +710,11 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
 \subsubsection{Proof of Proposition \ref{prop:bernoullirule}}
 
   Fix a level $k$, and let $M$ be the tridiagonal matrix from the proof of Proposition \ref{prop:bernoulli}, so that $M(y,y)=s_k(y)$ and $M(y,y+1)=M(y+1,y)=\theta\beta_k(y)$ with
-  $\beta_k(y)=\int_{-1}^{1}x\,\widetilde{J}^{(k)}_y(x)\,\widetilde{J}^{(k)}_{y+1}(x)\,w_k(x)\,dx>0$. The product of the two off--diagonal entries of a tridiagonal matrix does not change
-  under conjugation by a diagonal matrix, and $R_k(y)L_k(y+1)=\beta_k(y)^2$. Define $\lambda_k(0)=1$ and $\lambda_k(y+1)=\lambda_k(y)\,\beta_k(y)/R_k(y)$. Then the matrix
+  $\beta_k(y)=\int_{-1}^{1}x\,\widetilde{J}^{(k)}_y(x)\,\widetilde{J}^{(k)}_{y+1}(x)\,w_k(x)\,dx>0$. The product of the two off--diagonal entries of a tridiagonal matrix does not change under conjugation by a diagonal matrix, and $R_k(y)L_k(y+1)=\beta_k(y)^2$. For odd $k$ this holds because $R_k$ and $L_k$ are the recurrence coefficients of $J^{(a,b)}_y/J^{(a,b)}_y(1)$, which is a rescaling of $\widetilde{J}^{(k)}_y$. For even $k$, the recurrence coefficients of $J^{(a+1,b)}_y/J^{(a+1,b)}_y(1)$ are given by the odd--level formulas with $a$ replaced by $a+1$, and a direct computation shows that their product equals $R_k(y)L_k(y+1)$.
+
+
+  
+  Define $\lambda_k(0)=1$ and $\lambda_k(y+1)=\lambda_k(y)\,\beta_k(y)/R_k(y)$. Then the matrix
   $\widehat{M}(y,y')=\lambda_k(y)M(y,y')/\lambda_k(y')$ has
   $$
   \widehat{M}(y,y)=s_k(y),\qquad \widehat{M}(y,y+1)=\theta R_k(y),\qquad \widehat{M}(y+1,y)=\theta L_k(y+1),
@@ -735,7 +738,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
   \underline{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
-  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
 
   On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
 
