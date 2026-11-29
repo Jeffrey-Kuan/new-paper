@@ -41,7 +41,7 @@ We define a new correlation kernel, which is the multi--time kernel for the hard
 \section{Introduction}
 Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. These are visualized in Figure \ref{1}.
 
-\begin{figure}[H]
+\begin{figure}[h!]
 \begin{image}
 \begin{tikzpicture}[x=0.92cm,y=0.92cm,
     axis/.style={-{Stealth[length=2.2mm]}, thick},
@@ -111,7 +111,7 @@ With those two approaches, one would expect that a multi--time hard--edge Pearce
 
 The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
-\begin{figure}[H]
+\begin{figure}[h!]
 \begin{image}
 \begin{tikzpicture}[
     x=1cm, y=1cm,
@@ -181,7 +181,7 @@ p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \end{multline}
 where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
 
-\begin{figure}
+\begin{figure}[h!]
   \begin{image}
   \begin{tikzpicture}
     \draw[->] (-4.2,0) -- (6.2,0);
@@ -352,6 +352,8 @@ We will first define the new kernel.
   \end{multline}
   where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in a special case of \cite[Theorem 1.3]{FL}, as the limit of a non--central Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
 \end{definition}
+
+\begin{figure}[h!]
   \begin{image}
   \begin{tikzpicture}
     \draw[->] (-3.6,0) -- (3.4,0);
@@ -370,6 +372,9 @@ We will first define the new kernel.
   \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The z-contour is the vertical line through the point delta on the
   positive real axis, traversed upward. The pole gamma prime is marked on the positive real axis, to the right of the vertical line, so that delta is at least 0 and less than gamma prime.}
   \end{image}
+  \caption{Contour integrals.}
+  \label{Fig5}
+\end{figure}
   
 The main results are that this kernel arises in the limit for both the nonintersecting squared Bessel paths with inliers, and for the Jacobi growth process for certain initial conditions. 
 
@@ -452,7 +457,7 @@ There is also a natural description of the inliers:
 
 In words: each particle steps to the right or to the left with weights $\theta R_k(z)$ and $\theta L_k(z)$ and stays with weight $s_k(z)$; neighbouring particles that both stay are weighted by a determinant, which removes the possibility that they exchange places; steps that would break the interlacing with the already updated level below are excluded, and the remaining possibilities are renormalized. In particular a particle that must move in order to keep the interlacing moves with probability one, and on level $1$ the particle moves to $z+1$ with probability $\theta R_1(z)$ and to $z-1$ with probability $\theta L_1(z)$.
   
-  
+\begin{figure}[h!]  
   \begin{image}
   \begin{tikzpicture}[
       x=1.05cm, y=1.1cm,
@@ -539,6 +544,9 @@ In words: each particle steps to the right or to the left with weights $\theta R
   probability theta R sub 1 of 2. The level 2 particle at site 2 must then move to site 3, with probability 1. On level 3 the upper particle at site 3 must then move to site 4, and the lower
   particle at site 2 moves to 1, stays at 2 or moves to 3 with probabilities proportional to theta L sub 3 of 2, s sub 3 of 2 and theta R sub 3 of 2.}
   \end{image}
+  \caption{Jump rates of the Jacobi growth process with Bernoulli jump rates.}
+  \label{Fig9}
+ \end{figure}
   
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
@@ -547,6 +555,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
   $\zeta=0$, with $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, and a logarithmic singularity at the endpoint $\zeta=1$. The inlier endpoints $c=\gamma\sqrt{n}$ sit at
   $\zeta=\frac{\gamma}{2q\sqrt n}$, which tends to the saddle point. The saddle point is plotted in Figure ??.
 
+\begin{figure}[h!]
     \begin{image}
     \begin{tikzpicture}[x=2.3cm, y=2.3cm,
         levelcurve/.style={blue!60!black, thin},
@@ -620,6 +629,9 @@ In words: each particle steps to the right or to the left with weights $\theta R
   point 1 counterclockwise. The point gamma over 2 q root n, corresponding to the inlier endpoint, is marked on the positive real axis just to the right of 0, between the two rays, so it is
   enclosed by the z-contour.}
     \end{image}
+    \caption{The zoomed in contours.}
+    \label{Zoomedin}
+    \end{figure}
     
     
 We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}_{ct}(cx,cy)=p^{\alpha}_t(x,y)$. Write $s_n,t_n$ for the two times in Theorem \ref{thm:paths}. Since $t_n-s_n=c_n\cdot\frac{\tau_2-\tau_1}{2}$,
