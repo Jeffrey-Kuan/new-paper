@@ -39,7 +39,7 @@ We define a new correlation kernel, which is the multi--time kernel for the hard
 \arXmaketitle
 
 \section{Introduction}
-Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed initial conditions; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. 
+Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. 
 
 \begin{image}
 \begin{tikzpicture}[x=0.92cm,y=0.92cm,
@@ -217,7 +217,7 @@ where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determi
 
 \subsection{Interacting Particle Systems }
 Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
- $$\int_{-1}^{1}J^{(a,b)}_m(x),J^{(a,b)}_n(x),(1-x)^{a}(1+x)^{b},dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
+ $$\int_{-1}^{1}J^{(a,b)}_m(x)J^{(a,b)}_n(x)(1-x)^{a}(1+x)^{b}dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
  
 The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$. Let $z_1^{(k)} < \ldots < z_{\lfloor \frac{k+1}{2} \rfloor}^{(k)}$ denote the locations of the particles on the k--th horizontal level. The particles on adjacent levels interlace. For $m \geq 1$, levels $2m-1$ and $2m$ both have $m$ particles, and
   $$
@@ -228,7 +228,7 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
   z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
   $$
 
-  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $R_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
   R_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
@@ -379,7 +379,7 @@ The main results are that this kernel arises in the limit for both the noninters
   \end{theorem}
   
 
-For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to \cite[Theorem 1.3]{FL} with $r=0$, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section \ref{WM}; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
+For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to a special case of \cite[Theorem 1.3]{FL}, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section \ref{WM}; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
   
   
   This theorem will be proved in section \ref{Pf-Sections}
@@ -806,7 +806,12 @@ We first determine saddle points. This step is essentially identical to the prev
   angle of about 67 degrees from the positive real axis; the lower ray is traversed outward and the upper ray inward, so that together they go around the interval counterclockwise. The
   points eta sub l, the zeros of psi, are marked on the real axis to the left of the starting point of the rays, in the white region, outside the u-contour.}
   \end{image}
-This justifies the change of variables [insert later]
+The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $(-1,1)$, so $A(x)<A(-1)$ for $x\in(-1,1]$. We deform the $u$--contour to the two rays in the figure, on which $\mathrm{Re}\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
+$$
+x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} ,
+$$
+in which $N\big(A(x)-A(u)\big)\to-\frac{w^2}{2}+\frac{z^2}{2}$. Here and below, $w$ and $z$ without subscripts are integration variables, and sites are written with subscripts. The interval $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The rays start at $u=-1-\frac{2\delta}{\sqrt N}$ with $0<\delta<\frac g2$, so that the points $\eta_\ell=-1-\frac{g}{\sqrt N}$ stay outside the contour; near $-1$ the $u$--contour corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane, traversed upward.
+
 
 To analyze the ``non--exponential'' terms, we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $z=-1$:
   \begin{lemma}[Mehler--Heine]\label{lem:MH}
@@ -821,12 +826,8 @@ J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Bi
  $$
  by passing to the limit term by term.
 
-We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$, with the norm in $L^2\big([-1,1],w_k(x)\,dx\big)$. Write the two points as $(z_i,k_i)$ and $(z_j,k_j)$, so that unsubscripted $z$ and $w$ are integration variables, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$. Near the saddle point we change
-  variables to
-  $$
-  x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} .
-  $$
-  Then $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The part of the $u$--contour near $-1$, which crosses the real axis to the left of $-1$ going downward, corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane traversed upward.
+We now collect the asymptotics of the remaining factors. Write the two points as $(z_i,k_i)$ and $(z_j,k_j)$, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$.
+
 
   \begin{lemma}\label{lem:nonexp}
   Fix $w\leq 0$ and $z\in\delta+\ii\mathbb{R}$. As $N\to\infty$:
