@@ -623,8 +623,12 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   $$
  p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
-  In the double integral, substitute $w\mapsto 2q\sqrt n\,w$ and $z\mapsto 2q\sqrt n\,z$, and write $\gamma'=\gamma/(2q)$. In the new variables the phase variable of Figure ?? is
-  $\zeta=w/\sqrt n$, and the $z$--contour is the pair of rays of that figure. The double integral of $c_nK_n^{\Pea}$ becomes
+  The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $(-\infty,0)$ with $f_0(0)=0$, so $f_0(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\mathrm{Re}\,f_0>0$ except near $\zeta=0$. Hence $e^{nf_0(w/(2qn))-nf_0(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $nf_0(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. Since $\zeta=w/(2qn)$, this justifies the change of variables
+  $$
+  w\mapsto 2q\sqrt n\,w, \qquad z\mapsto 2q\sqrt n\,z ,
+  $$
+  after which $\zeta=w/\sqrt n$ and $nf_0(w/\sqrt n)-nf_0(z/\sqrt n)\to-\frac{w^2}{2}+\frac{z^2}{2}$. Write $\gamma'=\gamma/(2q)$; in the new variables the inlier point is $z=\gamma'$. The double integral of $c_nK_n^{\Pea}$ becomes
+
   $$
   -\frac{1}{2\pi\ii}\int_{-\infty}^{0}dw\int dz\;\frac{G_n(w,z)}{w-z},
   $$
