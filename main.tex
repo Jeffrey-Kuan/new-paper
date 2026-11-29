@@ -209,6 +209,20 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   counterclockwise. The points eta sub 1 through eta sub r are marked on the real axis to the left of minus 1, outside the loop.}
   \end{image}
   
+  \begin{proof}
+For $\psi=\psi_T$ this is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement. We indicate where $\psi$ enters.
+
+By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in C^1[-1,1]$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
+\begin{enumerate}
+\item $E(1)=1$, in \cite[equation (22)]{CK};
+\item the expansion of $(x-1)^jE(x)$ in Jacobi polynomials converges at the points of the contour; this holds because $\psi$ is entire;
+\item $1/E$ is analytic on and inside the contour, so that the functions $\Phi$ of \cite[Proposition 6.1]{CK}, which are contour integrals of $\widetilde{J}^{(k)}_{z}(w)\,E(w)^{-1}(w-1)^{-j-1}$, are given by the residue at $w=1$;
+\item $E$ is analytic at $1$, in the last step of the proof of \cite[Theorem 2.1]{CK}.
+\end{enumerate}
+The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $[-1,1]$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
+\end{proof}
+
+
 \section{Results and Proofs}
 
 
@@ -549,7 +563,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   \end{enumerate}
   Hence
   $$
-  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}%\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
+  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
   $$
   \end{lemma}
   \begin{proof}
