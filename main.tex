@@ -25,35 +25,42 @@
 \xmnewsymbol[Y-conjugate-transpose]{\Yct}{Y^*}
 
 
-\title{The hard--edge Pearcey process with inliers}
+\title{The multi--time hard--edge Pearcey process with inliers}
 \author{Jeffrey Kuan}
 
 \begin{document}
 
 \begin{abstract}
-We define a new determinantal point process, whose correlation kernel contains so--called inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
+We define a new correlation kernel, which is the multi--time kernel for the hard--edge Pearcey process with inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
 \end{abstract}
 
 \arXmaketitle
 
 \section{Introduction}
+Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. 
 
 
-The kernel $L^{\alpha,r,\gamma'}$ contains several known kernels as special cases, as shown in the following diagram. Each arrow points from a kernel to a special case of it.
+The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
 \begin{image}
 \begin{tikzpicture}[
     x=1cm, y=1cm,
     box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, text width=4.3cm, font=\small},
+    pre/.style={box, text width=5.6cm},
     new/.style={box, double, double distance=1.2pt, very thick, text width=6.2cm},
     spec/.style={-{Stealth[length=2.6mm]}, thick},
+    lim/.style={-{Stealth[length=2.6mm]}, thick, dashed},
     lab/.style={font=\footnotesize, fill=white, inner sep=2pt}]
+  \node[pre] (P) at (-4.4,3.6) {kernel of $n$ nonintersecting squared Bessel paths with general endpoints\\ finite $n$, two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{KT}};
+  \node[pre] (J) at (4.4,3.6) {kernel of the Jacobi growth process\\ finite time, all levels, \mbox{$a,b>-1$}\\ \cite{CK}};
   \node[new] (L) at (0,0) {$L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)$\\ two times, \mbox{$\alpha>-1$}, $r$ inliers\\ (this paper)};
   \node[box] (DV) at (-4.2,-3.2) {hard--edge Pearcey process\\ two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{CK}};
   \node[box] (FL) at (4.2,-3.2) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{ForresterLiu}};
   \node[box] (BK) at (-5.4,-6.6) {symmetric Pearcey process\\ two times, \mbox{$\alpha=-\frac12$}\\ \cite{BoKu}};
   \node[box] (HEP) at (0,-6.6) {hard--edge Pearcey kernel\\ one time, \mbox{$\alpha>-1$}\\ \cite{DF}, \cite{KMW2}};
   \node[box] (ADvMV) at (5.4,-6.6) {even part of the Pearcey kernel with inliers\\ one time, \mbox{$\alpha=-\frac12$}\\ \cite{ADvMV}};
+  \draw[lim] (P) -- node[lab] {limit, Theorem \ref{thm:paths}} (L);
+  \draw[lim] (J) -- node[lab] {limit, Theorem \ref{thm:Jacobi}} (L);
   \draw[spec] (L) -- node[lab] {$r=0$} (DV);
   \draw[spec] (L) -- node[lab] {$\tau_1=\tau_2$} (FL);
   \draw[spec] (DV) -- node[lab] {$\alpha=-\frac12$} (BK);
@@ -61,13 +68,19 @@ The kernel $L^{\alpha,r,\gamma'}$ contains several known kernels as special case
   \draw[spec] (FL) -- node[lab] {$r=0$} (HEP);
   \draw[spec] (FL) -- node[lab] {$\alpha=-\frac12$} (ADvMV);
 \end{tikzpicture}
-\xmalt{A flowchart with six boxes and six arrows. Each arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. At the top, in a box with a double border, is the kernel L of this paper, with two times, general alpha greater than minus 1 and r inliers. An arrow labelled r equals 0 goes from it down and to the left to the hard-edge Pearcey process, with two times and general alpha, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled tau 1 equals tau 2 goes from the top box down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general alpha, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled alpha equals minus one half goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled tau 1 equals tau 2 goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled r equals 0 goes to the same hard-edge Pearcey kernel, and an arrow labelled alpha equals minus one half goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
+\xmalt{A flowchart with eight boxes and eight arrows. Two boxes at the top are finite systems. The first is the kernel of n nonintersecting squared Bessel paths with general endpoints, at finite n, with two times and general alpha greater than minus 1, due to Delvaux and Veto and closely related to a kernel of Katori and Tanemura. The second is the kernel of the Jacobi growth process at finite time, on all levels, of Cerenzia and Kuan. A dashed arrow goes from each of them down to the box in the middle, labelled as a scaling limit: Theorem thm:paths for the paths and Theorem thm:Jacobi for the Jacobi growth process. The box in the middle has a double border and is the kernel L of this paper, with two times, general alpha greater than minus 1 and r inliers. Below it, each solid arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. An arrow labelled r equals 0 goes from L down and to the left to the hard-edge Pearcey process, with two times and general alpha, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled tau 1 equals tau 2 goes from L down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general alpha, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled alpha equals minus one half goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled tau 1 equals tau 2 goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled r equals 0 goes to the same hard-edge Pearcey kernel, and an arrow labelled alpha equals minus one half goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
 \end{image}
 
 
-\subsection*{Acknowledgements}
 
 \subsection*{AI Transparency Statement}
+
+The research ideas for this paper were developed with the aid of Claude Fable 5.1 and 5.2. The author then rewrote the paper with their writing style, although Claude was still used for some LaTeX, such as in TikZ and finding errors. 
+
+\subsection*{Acknowledgements}
+
+I would like to thank the Ximera Foundation for financial support, via the Department of Education grant. I would also like to thank ``Female Rage: The Musical'' by Taylor Swift for helping me through difficult times, and ultimately keeping me in academia.
+
 
 \section{Definitions and Background}
 
@@ -865,6 +878,14 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   \bibitem{DF} P. Desrosiers and P.~J. Forrester, Asymptotic correlations for Gaussian and Wishart matrices with external source, Int. Math. Res. Not. 2006, Art. ID 27395.
 
   \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
+
+  \bibitem{DF} P. Desrosiers and P.~J. Forrester, A note on biorthogonal ensembles, J. Approx. Theory 152 (2008), 167--187. arXiv:math-ph/0608052.
+
+  \bibitem{KT} M. Katori and H. Tanemura, Noncolliding squared Bessel processes, J. Stat. Phys. 142 (2011), 592--615. arXiv:1008.0144.
+
+  \bibitem{KO} W. K\"onig and N. O'Connell, Eigenvalues of the Laguerre process as non--colliding squared Bessel processes, Electron. Comm. Probab. 6 (2001), 107--114.
+
+  \bibitem{TWPearcey} C.~A. Tracy and H. Widom, The Pearcey process, Comm. Math. Phys. 263 (2006), 381--400.
 
 
 
