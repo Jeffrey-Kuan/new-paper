@@ -31,14 +31,39 @@
 \begin{document}
 
 \begin{abstract}
-I like Taylor Swift.
+We define a new determinantal point process, whose correlation kernel contains so--called inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
 \end{abstract}
 
 \arXmaketitle
 
 \section{Introduction}
 
-Text of the introduction, with a citation \cite{Key}.
+
+The kernel $L^{\alpha,r,\gamma'}$ contains several known kernels as special cases, as shown in the following diagram. Each arrow points from a kernel to a special case of it.
+
+\begin{image}
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, text width=4.3cm, font=\small},
+    new/.style={box, double, double distance=1.2pt, very thick, text width=6.2cm},
+    spec/.style={-{Stealth[length=2.6mm]}, thick},
+    lab/.style={font=\footnotesize, fill=white, inner sep=2pt}]
+  \node[new] (L) at (0,0) {$L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)$\\ two times, \mbox{$\alpha>-1$}, $r$ inliers\\ (this paper)};
+  \node[box] (DV) at (-4.2,-3.2) {hard--edge Pearcey process\\ two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{CK}};
+  \node[box] (FL) at (4.2,-3.2) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{ForresterLiu}};
+  \node[box] (BK) at (-5.4,-6.6) {symmetric Pearcey process\\ two times, \mbox{$\alpha=-\frac12$}\\ \cite{BoKu}};
+  \node[box] (HEP) at (0,-6.6) {hard--edge Pearcey kernel\\ one time, \mbox{$\alpha>-1$}\\ \cite{DF}, \cite{KMW2}};
+  \node[box] (ADvMV) at (5.4,-6.6) {even part of the Pearcey kernel with inliers\\ one time, \mbox{$\alpha=-\frac12$}\\ \cite{ADvMV}};
+  \draw[spec] (L) -- node[lab] {$r=0$} (DV);
+  \draw[spec] (L) -- node[lab] {$\tau_1=\tau_2$} (FL);
+  \draw[spec] (DV) -- node[lab] {$\alpha=-\frac12$} (BK);
+  \draw[spec] (DV) -- node[lab] {$\tau_1=\tau_2$} (HEP);
+  \draw[spec] (FL) -- node[lab] {$r=0$} (HEP);
+  \draw[spec] (FL) -- node[lab] {$\alpha=-\frac12$} (ADvMV);
+\end{tikzpicture}
+\xmalt{A flowchart with six boxes and six arrows. Each arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. At the top, in a box with a double border, is the kernel L of this paper, with two times, general alpha greater than minus 1 and r inliers. An arrow labelled r equals 0 goes from it down and to the left to the hard-edge Pearcey process, with two times and general alpha, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled tau 1 equals tau 2 goes from the top box down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general alpha, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled alpha equals minus one half goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled tau 1 equals tau 2 goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled r equals 0 goes to the same hard-edge Pearcey kernel, and an arrow labelled alpha equals minus one half goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
+\end{image}
+
 
 \subsection*{Acknowledgements}
 
@@ -831,6 +856,15 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
 
   \bibitem{Szego} G. Szego, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
+  \bibitem{ADvMV} M. Adler, J. Del\'epine, P. van Moerbeke and P. Vanhaecke, A PDE for non--intersecting Brownian motions and applications, Adv. Math. 226 (2011), 1715--1755. arXiv:0911.0152.
+
+  \bibitem{BoKu} A. Borodin and J. Kuan, Random surface growth with a wall and Plancherel measures for $O(\infty)$, Comm. Pure Appl. Math. 63 (2010), 831--894. arXiv:0904.2607.
+
+  \bibitem{DV} S. Delvaux and B. Vet\H{o}, The hard edge tacnode process and the hard edge Pearcey process with non--intersecting squared Bessel paths, Random Matrices Theory Appl. 4 (2015), 1550008. arXiv:1412.0831.
+
+  \bibitem{DF} P. Desrosiers and P.~J. Forrester, Asymptotic correlations for Gaussian and Wishart matrices with external source, Int. Math. Res. Not. 2006, Art. ID 27395.
+
+  \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
 
 
 
