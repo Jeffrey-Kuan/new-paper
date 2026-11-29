@@ -101,9 +101,9 @@ Certain processes display \textit{universality}, meaning they appear as the asym
 \xmalt{Two schematic panels, both at the macroscopic scale. Panel a, nonintersecting squared Bessel paths: time runs horizontally from 0 to 1 and position runs vertically; the hard edge, position 0, is the horizontal axis, drawn thick. All the paths start at position 0 at time 0 and end at the same point 2 q n at time 1. They fill a region between an upper boundary curve and a lower boundary curve. The lower boundary runs along the hard edge until the time 1 over 1 plus q, and after that time it leaves the hard edge tangentially and rises to the endpoint. A circle marks the point on the hard edge at the time 1 over 1 plus q, with the label hard-edge Pearcey: this is where the scaling limit is taken. Panel b, the Jacobi growth process at time N over 2, drawn at the macroscopic scale, where individual particles are not visible: the site z runs horizontally, starting from the wall at z equals 0, which is the vertical axis, drawn thick; the level k runs vertically. There are three regions, each labelled. The frozen region, next to the wall on the higher levels and shaded dark, is where the particles are densely packed. The liquid region, in the middle and shaded light, is where particles and holes are mixed. The empty region, to the right on the lower levels and left white, has no particles. The boundary between the frozen and liquid regions starts at the wall at the level where the number of particles h sub k equals N, leaves the wall tangentially and goes up and to the right. Below that level the liquid region reaches the wall. A circle marks the point on the wall at the level where h sub k equals N, with the label hard-edge Pearcey: this is where the scaling limit is taken.}
 \end{image}
 
-A special case of the non--intersecting squared Bessel paths is the Wishart ensemble. In this setting, \cite{FL}, the authors consider the hard-edge limit of a non-central Wishart ensemble with \underline{inliers} (although in that context they call it outliers). In this setting, there is a deterministic source of $r$ eigenvalues.  Returning to non--intersecting squared Bessel paths, this is the situation when $r$ of the paths end at a fixed point near the boundary. When $r=0$ and for fixed time, their correlation kernel matches that of \cite{CK,DV} (in the previous paragraph). 
+A special case of the non--intersecting squared Bessel paths is the Wishart ensemble. In this setting, \cite{FL}, the authors consider the hard-edge limit of a non-central Wishart ensemble with \underline{inliers} (although in that context they call it outliers). In this setting, there is a deterministic source which has $r$ small eigenvalues.  Returning to non--intersecting squared Bessel paths, this is the situation when $r$ of the paths end at a fixed point near the boundary. When $r=0$ and for fixed time, their correlation kernel matches that of \cite{CK,DV} (in the previous paragraph). 
 
-With those two approaches, one would expect that a multi--time hard--edge Pearcey kernel with inliers appears in the limit of both the interacting particle system and the non--intersecting squared Bessel process with inliers. Indeed, we prove this to be the case. For the interacting particle system, one considers an initial condition where the particles are randomly distributed at most distance $r$ lattice sites from the densely packed initial condition. Somewhat interestingly, the initial conditions affect the large--time asymptotics. Although the methods are standard, I hope the read does not think ``I'm so boring and I'm so rude'' for posting this paper. 
+With those two approaches, one would expect that a multi--time hard--edge Pearcey kernel with inliers appears in the limit of both the interacting particle system and the non--intersecting squared Bessel process with inliers. Indeed, we prove this to be the case. For the interacting particle system, one considers an initial condition where the particles are randomly distributed at most distance $r$ lattice sites from the densely packed initial condition. Somewhat interestingly, the initial conditions affect the large--time asymptotics. Although the methods are standard, I hope the reader does not think ``I'm so boring and I'm so rude'' for posting this paper. 
 
 The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
@@ -207,7 +207,7 @@ respectively. Then the rescaled kernel converges to:
   \end{aligned}\end{equation*}
 
 
-\subsection{Wishart Matrices}
+\subsection{Wishart Matrices}\label{WM}
 For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alpha$,  and let $G$ be an $N\times M$ matrix with i.i.d. standard complex Gaussian entries, with $\mathbb{E}\xmabs{G_{jk}}^2=1$. Let $\Xi$ be a fixed $N\times M$ matrix with singular values $\zeta_1,\ldots,\zeta_N$, and define $Y=\Xi+\sigma G$. The eigenvalues $x_1,\ldots,x_N$ of the product $ Y \Yct$ have joint density
 \[
 \frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
@@ -230,12 +230,12 @@ The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq
 
   On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $h_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
-  h_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
+  R_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
   $$
   and for even $k$
   $$
-  h_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
+  R_k(z) = \frac{2(z+1)(z+b+1)}{(2z+a+b+2)(2z+a+b+3)}, \qquad
   L_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)},
   $$
  with $L_k(0) = 0$ for all $k$. When $z=0$ and $k$ is odd, $h_k(0)$ is read as $\frac{2(a+1)}{a+b+2}$. Each particle attempts to jump one step to the left or to the right, at rates depending on its position and on the parity of its level. Particles on lower levels take priority over particles on higher levels. If a jump would break the interlacing with the level below, then the jump is blocked and nothing happens. Otherwise the particle jumps, and if this breaks the interlacing with the level above, then the particle on the level above which is in the way is pushed one step in the same direction. The pushed particle may in turn push a particle on the next level up, so a single jump may move one particle on each of several consecutive levels. A particle at the wall does not jump to the left.
@@ -261,7 +261,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \end{definition}
 
   By Proposition \ref{prop:bernoulli} below, $P^{\psi_0}$ is a probability measure. For $r=0$ this is the densely packed initial condition. For $r \geq 1$ the initial condition is random, and on every
-  level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem ?? shows that when $\eta_\ell$ approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
+  level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem \ref{thm:Jacobi} shows that when $\eta_\ell$ approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
 
   For a time $T \geq 0$, let $\psi = \psi_0 \cdot \psi_T$, that is,
   $$
@@ -283,9 +283,8 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
   \begin{multline*}
-  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k +
-  a_k}(1+x)^b}{(1-u)^{r_{k'}} (x-u)} \\
-  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - r_{k'} + a_k}(1+x)^b \, dx ,
+  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
+  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
@@ -330,7 +329,7 @@ We will first define the new kernel.
   $$
   \widetilde{I}_\alpha(v) = \sum_{k=0}^{\infty} \frac{v^k}{k!\,\Gamma(k+\alpha+1)} ,
   $$
-  so that $I_\alpha(2\sqrt{v}) = v^{\alpha/2}\, \widetilde{I}_\alpha(v)$. For an integer $r \geq 0$, $\gamma' > 0$, $\tau \in \mathbb{R}$ and $X,Y>0$, define
+  so that $I_\alpha(2\sqrt{v}) = v^{\alpha/2}\, \widetilde{I}_\alpha(v)$. For an integer $r \geq 0$, $\gamma' > 0$, $\tau_1, \tau_2 \in \mathbb{R}$ and $X,Y>0$, define
   \begin{multline}\label{eq:inlierkernel}
   L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)
   = -p^{\alpha}_{(\tau_2-\tau_1)/2}(X,Y)\,\mathbf{1}_{\tau_2>\tau_1} \\
@@ -380,7 +379,7 @@ The main results are that this kernel arises in the limit for both the noninters
   \end{theorem}
   
 
-For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to \cite[Theorem 1.3]{FL} with $r=0$, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section ??; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
+For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to \cite[Theorem 1.3]{FL} with $r=0$, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section \ref{WM}; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
   
   
   This theorem will be proved in section \ref{Pf-Sections}
@@ -393,7 +392,7 @@ For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to
   and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)$ is the
   probability that none of the distinct sites $(z_1,k_1),\ldots,(z_m,k_m)$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity and
   $$
-  \lim_{N \to \infty} \frac{r_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
+  \lim_{N \to \infty} \frac{h_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
   $$
   Assume that for every pair $i \neq j$, either $\sigma_i \neq \sigma_j$, or $k_i = k_j$ for all $N$. Then
   $$
@@ -664,7 +663,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
 
 
 
-\subsection{Proof of Propositions \ref{prop:bernoulli},\ref{prop:bernoullirule} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
+\subsection{Proof of Propositions \ref{prop:bernoulli}, \ref{prop:bernoullirule} and Theorem \ref{thm:Jacobi}}\label{Pfs-Jacob}
 
 \subsubsection{Proof of Proposition \ref{prop:bernoulli}}
 
@@ -745,7 +744,7 @@ We first determine saddle points. This step is essentially identical to the prev
 
  The inlier product is rational, not exponential, so does not affect the saddle point. The powers $(1-x)^{h_k}$ and $(1-u)^{-h_{k'}}$ in the kernel are just as large as the exponential, so the phase combines them. When $T=N/2$, there is an exact identity:
   $$
-  e^{T(x-u)},\frac{(1-x)^{h_k}}{(1-u)^{h_{k'}}} = e^{N(A(x)-A(u))}\cdot\frac{(1-x)^{h_k-N}}{(1-u)^{h_{k'}-N}}, \qquad A(z)=\frac z2+\log(1-z),
+  e^{T(x-u)} \frac{(1-x)^{h_k}}{(1-u)^{h_{k'}}} = e^{N(A(x)-A(u))}\cdot\frac{(1-x)^{h_k-N}}{(1-u)^{h_{k'}-N}}, \qquad A(z)=\frac z2+\log(1-z),
   $$
   using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The theorem takes $k=k_N$ with $(h_{k}-N)/\sqrt N\to\sigma$, so $h_k-N$ is of order $\sqrt N$. It will produce the time variables $\sigma_1,\sigma_2$ in the limit. The saddle points are plotted in Figure ??
   
