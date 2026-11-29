@@ -41,7 +41,7 @@ We define a new correlation kernel, which is the multi--time kernel for the hard
 \section{Introduction}
 Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. These are visualized in Figure \ref{1}.
 
-\begin{figure}
+\begin{figure}[H]
 \begin{image}
 \begin{tikzpicture}[x=0.92cm,y=0.92cm,
     axis/.style={-{Stealth[length=2.2mm]}, thick},
@@ -111,7 +111,7 @@ With those two approaches, one would expect that a multi--time hard--edge Pearce
 
 The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
-\begin{figure}
+\begin{figure}[H]
 \begin{image}
 \begin{tikzpicture}[
     x=1cm, y=1cm,
@@ -180,6 +180,8 @@ p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
 where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
+
+\begin{figure}
   \begin{image}
   \begin{tikzpicture}
     \draw[->] (-4.2,0) -- (6.2,0);
@@ -198,6 +200,8 @@ where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the poin
   \end{tikzpicture}
   \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The points b sub 1 through b sub n lie on the positive real axis. The z-contour Gamma sub z is a closed loop around all of the points b sub 1 through b sub n, traversed counterclockwise. It lies in the right half-plane and does not meet the w-contour.}
   \end{image}
+  \caption{The contour integrals in \eqref{doubleintegral:confluent:a0}.}
+\end{figure}
   
 The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
 \begin{equation}\label{spacetimescale} 
