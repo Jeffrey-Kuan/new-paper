@@ -39,9 +39,9 @@ We define a new correlation kernel, which is the multi--time kernel for the hard
 \arXmaketitle
 
 \section{Introduction}
-Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. 
+Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. These are visualized in Figure \ref{1}.
 
-\begin{figure
+\begin{figure}
 \begin{image}
 \begin{tikzpicture}[x=0.92cm,y=0.92cm,
     axis/.style={-{Stealth[length=2.2mm]}, thick},
@@ -109,8 +109,9 @@ A special case of the non--intersecting squared Bessel paths is the Wishart ense
 
 With those two approaches, one would expect that a multi--time hard--edge Pearcey kernel with inliers appears in the limit of both the interacting particle system and the non--intersecting squared Bessel process with inliers. Indeed, we prove this to be the case. For the interacting particle system, one considers an initial condition where the particles are randomly distributed at most distance $r$ lattice sites from the densely packed initial condition. Somewhat interestingly, the initial conditions affect the large--time asymptotics. Although the methods are standard, I hope the reader does not think ``I'm so boring and I'm so rude'' for posting this paper. 
 
-The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
+The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
+\begin{figure}
 \begin{image}
 \begin{tikzpicture}[
     x=1cm, y=1cm,
@@ -139,7 +140,9 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
 \end{tikzpicture}
 \xmalt{A flowchart with eight boxes and eight arrows. Two boxes at the top are finite systems. The first is the kernel of n nonintersecting squared Bessel paths with general endpoints, at finite n, with two times and general alpha greater than minus 1, due to Delvaux and Veto and closely related to a kernel of Katori and Tanemura. The second is the kernel of the Jacobi growth process at finite time, on all levels, of Cerenzia and Kuan. A dashed arrow goes from each of them down to the box in the middle, labelled as a scaling limit: Theorem thm:paths for the paths and Theorem thm:Jacobi for the Jacobi growth process. The box in the middle has a double border and is the kernel L of this paper, with two times, general alpha greater than minus 1 and r inliers. Below it, each solid arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. An arrow labelled r equals 0 goes from L down and to the left to the hard-edge Pearcey process, with two times and general alpha, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled tau 1 equals tau 2 goes from L down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general alpha, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled alpha equals minus one half goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled tau 1 equals tau 2 goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled r equals 0 goes to the same hard-edge Pearcey kernel, and an arrow labelled alpha equals minus one half goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
 \end{image}
-
+\caption{A flowchart showing the various papers and models.}
+\label{Fig2}
+\end{figure}
 
 
 \subsection*{AI Transparency Statement}
