@@ -120,7 +120,7 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
   \node[pre] (J) at (4.4,3.6) {kernel of the Jacobi growth process\\ finite time, all levels, \mbox{$a,b>-1$}\\ \cite{CK}};
   \node[new] (L) at (0,0) {$L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)$\\ two times, \mbox{$\alpha>-1$}, $r$ inliers\\ (this paper)};
   \node[box] (DV) at (-4.2,-3.2) {hard--edge Pearcey process\\ two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{CK}};
-  \node[box] (FL) at (4.2,-3.2) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{ForresterLiu}};
+  \node[box] (FL) at (4.2,-3.2) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{FL}};
   \node[box] (BK) at (-5.4,-6.6) {symmetric Pearcey process\\ two times, \mbox{$\alpha=-\frac12$}\\ \cite{BoKu}};
   \node[box] (HEP) at (0,-6.6) {hard--edge Pearcey kernel\\ one time, \mbox{$\alpha>-1$}\\ \cite{DF}, \cite{KMW2}};
   \node[box] (ADvMV) at (5.4,-6.6) {even part of the Pearcey kernel with inliers\\ one time, \mbox{$\alpha=-\frac12$}\\ \cite{ADvMV}};
@@ -140,7 +140,7 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
 
 \subsection*{AI Transparency Statement}
 
-The research ideas for this paper were developed with the aid of Claude Fable 5.1 and 5.2. The author then rewrote the paper with their writing style, although Claude was still used for some LaTeX, such as in TikZ and finding errors. In order to help convince the reader that I am not mindlessly posting AI slop, I have included several pop music references that are somewhat unique to my own personality. The eventual journal submission will not contain these references, since journals are more professional than, for example, Vanity Fair. 
+The research ideas for this paper were developed with the aid of Claude Fable 5.1 and 5.2. The author then rewrote the paper with their writing style, although Claude was still used for some LaTeX, such as in TikZ and drafting alternative text. In order to help convince the reader that I am not mindlessly posting AI slop, I have included several pop music references that are somewhat unique to my own personality. The eventual journal submission will not contain these references, since journals are more professional than, for example, Vanity Fair. 
 
 \subsection*{Acknowledgements}
 
@@ -165,14 +165,14 @@ $$
 for $v>0$.
   
   
-Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. In \cite{Delvaux-Vet\H{o}, RMTA}, they prove that this process is determinantal with correlation kernel given by the double contour integral
+Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline*}\label{doubleintegral:confluent:a0}
 K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
 - \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p_{t-1}(w,y)
 p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline*}
-where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi}|w|^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
+where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
   \begin{image}
   \begin{tikzpicture}
     \draw[->] (-4.2,0) -- (6.2,0);
@@ -189,11 +189,10 @@ where the $z$-contour $\Gamma_z$ is an counterclockwise loop surrounding the poi
     \draw[very thick,-{Stealth[length=3mm]}] (5.3,0) arc [start angle=0, end angle=95, x radius=2.3, y radius=1.1];
     \node[above right] at (4.7,0.8) {$\Gamma_z$};
   \end{tikzpicture}
-  \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The points b sub 1 through b sub n lie on the positive real axis. The
-  z-contour Gamma sub z is a closed loop around all of the points b sub 1 through b sub n, traversed counterclockwise. It lies in the right half-plane and does not meet the w-contour.}
+  \xmalt{The complex plane. The w-contour is the negative real axis, from minus infinity to 0, traversed to the right. The points b sub 1 through b sub n lie on the positive real axis. The z-contour Gamma sub z is a closed loop around all of the points b sub 1 through b sub n, traversed counterclockwise. It lies in the right half-plane and does not meet the w-contour.}
   \end{image}
   
-The authors of \cite{} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
+The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
@@ -213,11 +212,11 @@ For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alph
 \[
 \frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
 \]
-where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ can is still valid in the usual confluent limit. The formula goes back to \cite{?,?}
+where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}
 
 
 \subsection{Interacting Particle Systems }
-Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
+Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
  $$\int_{-1}^{1}J^{(a,b)}_m(x),J^{(a,b)}_n(x),(1-x)^{a}(1+x)^{b},dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
  
 The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$. Let $z_1^{(k)} < \ldots < z_{\lfloor \frac{k+1}{2} \rfloor}^{(k)}$ denote the locations of the particles on the k--th horizontal level. The particles on adjacent levels interlace. For $m \geq 1$, levels $2m-1$ and $2m$ both have $m$ particles, and
@@ -245,14 +244,12 @@ The transition matrices of this process can be written in terms of a determinant
 
 
   
-For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (25)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on
-  the first $k$ levels, for every $k$. It is determined by two properties:
+For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (25)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
   \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (20)]{CK};
   \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
   \end{itemize}
-  These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi
-  growth process acts on these measures in a simple way: if the initial condition has distribution $P^{\psi}$, then at time $T$ the configuration has distribution $P^{\psi \cdot \psi_T}$,
+  These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi growth process acts on these measures in a simple way: if the initial condition has distribution $P^{\psi}$, then at time $T$ the configuration has distribution $P^{\psi \cdot \psi_T}$,
   where $\psi_T(x)=e^{T(x-1)}$ \cite[equation (26)]{CK}.
 
   \begin{definition}
@@ -264,8 +261,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \end{definition}
 
   By Proposition \ref{prop:bernoulli} below, $P^{\psi_0}$ is a probability measure. For $r=0$ this is the densely packed initial condition. For $r \geq 1$ the initial condition is random, and on every
-  level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem ?? shows that when $\eta_\ell$
-  approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
+  level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem ?? shows that when $\eta_\ell$ approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
 
   For a time $T \geq 0$, let $\psi = \psi_0 \cdot \psi_T$, that is,
   $$
@@ -281,9 +277,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   $$
   T^{\varphi}_k(z,z')=\frac{H_k(z')}{H_k(z)}\,\det\Big[\int_{-1}^{1}\varphi(x)\,\widetilde{J}^{(k)}_{z_i}(x)\,\widetilde{J}^{(k)}_{z'_j}(x)\,w_k(x)\,dx\Big]_{i,j=1}^m .
   $$
-  This is the matrix $T^{\varphi}_n$ of \cite[Section 5]{CK}, written with orthonormal polynomials. Its row sums are $\varphi(1)^m$, and
-  $T^{\varphi_1}_kT^{\varphi_2}_k=T^{\varphi_1\varphi_2}_k$ \cite[Proposition 5.1]{CK}. For $\varphi(x)=e^{t(x-1)}$ it is the transition matrix of level $k$ of the Jacobi growth process at
-  time $t$, when that level is observed alone.
+  This is the matrix $T^{\varphi}_n$ of \cite[Section 5]{CK}, written with orthonormal polynomials. Its row sums are $\varphi(1)^m$, and $T^{\varphi_1}_kT^{\varphi_2}_k=T^{\varphi_1\varphi_2}_k$ \cite[Proposition 5.1]{CK}. For $\varphi(x)=e^{t(x-1)}$ it is the transition matrix of level $k$ of the Jacobi growth process at time $t$, when that level is observed alone.
   
   \begin{proposition}\label{prop:jacobikernel}
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
@@ -308,8 +302,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
     \foreach \e in {-2.2,-2.65,-3.2} \node at (\e,0) {$\times$};
     \node[below] at (-2.7,-0.12) {$\eta_1,\ldots,\eta_r$};
   \end{tikzpicture}
-  \xmalt{The complex plane. The x-integral runs over the interval from minus 1 to 1 on the real axis. The u-contour is a closed loop around the whole interval from minus 1 to 1, traversed
-  counterclockwise. The points eta sub 1 through eta sub r are marked on the real axis to the left of minus 1, outside the loop.}
+  \xmalt{The complex plane. The x-integral runs over the interval from minus 1 to 1 on the real axis. The u-contour is a closed loop around the whole interval from minus 1 to 1, traversed counterclockwise. The points eta sub 1 through eta sub r are marked on the real axis to the left of minus 1, outside the loop.}
   \end{image}
   
   \begin{proof}
@@ -346,10 +339,8 @@ We will first define the new kernel.
   \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
   \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w} ,
   \end{multline}
-  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in \cite[Theorem 1.3, case $r=0$]{ForresterLiu}, as the limit of a non--central
-  Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there
-  these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a
-  conjugation, neither of which changes the correlation functions.
+  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in \cite[Theorem 1.3, case $r=0$]{FL}, as the limit of a non--central
+  Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
 \end{definition}
   \begin{image}
   \begin{tikzpicture}
@@ -389,9 +380,7 @@ The main results are that this kernel arises in the limit for both the noninters
   \end{theorem}
   
 
-  For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to \cite[Theorem 1.3]{ForresterLiu} with $r=0$, through the correspondence between the paths at a fixed time
-  and non--central Wishart matrices in Section ??; the authors of \cite{ForresterLiu} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem
-  \ref{thm:paths} is the two--time kernel.
+For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to \cite[Theorem 1.3]{FL} with $r=0$, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section ??; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
   
   
   This theorem will be proved in section \ref{Pf-Sections}
@@ -402,8 +391,7 @@ The main results are that this kernel arises in the limit for both the noninters
   \eta_1 = \cdots = \eta_r = -1 - \frac{g}{\sqrt{N}} ,
   $$
   and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)$ is the
-  probability that none of the distinct sites $(z_1,k_1),\ldots,(z_m,k_m)$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity
-  and
+  probability that none of the distinct sites $(z_1,k_1),\ldots,(z_m,k_m)$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity and
   $$
   \lim_{N \to \infty} \frac{r_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
   $$
@@ -414,7 +402,7 @@ The main results are that this kernel arises in the limit for both the noninters
   $$
   In particular, the limit does not depend on $a$.
 
-  For $r=0$ this is Theorem 2.3 of Cerenzia–Kuan.
+  For $r=0$ this is Theorem 2.3 of Cerenzia–Kuan \cite{CK}. 
 \end{theorem}
 
 
@@ -436,20 +424,16 @@ There is also a natural description of the inliers:
   $$
   A_k(z)=\frac{b^2-a_k^2}{(2z+a_k+b)(2z+a_k+b+2)}\quad(z\geq1),\qquad A_k(0)=\frac{b-a_k}{a_k+b+2},
   $$
-  and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with
-  diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-1$; for instance
-  $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
+  and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-1$; for instance $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
 
   \begin{proposition}\label{prop:bernoullirule}
-  Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. The levels
-  are updated in the order $k=1,2,3,\ldots$; when level $k$ is updated, the new configuration of level $k-1$ is already known.
+  Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. The levels are updated in the order $k=1,2,3,\ldots$; when level $k$ is updated, the new configuration of level $k-1$ is already known.
   \begin{enumerate}
   \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $|z'_i-z_i|\le1$ for all $i$, assign the weight
   $$
   W_k(z,z')=\prod_{i\,:\,z'_i\neq z_i}\theta\,V_k(z_i,z'_i)\ \cdot\ \prod_{\text{runs}}D_k(z,\ell),
   $$
-  where $V_k(z,z+1)=R_k(z)$, $V_k(z,z-1)=L_k(z)$, and the second product is over the maximal runs $z_i,z_i+1,\ldots,z_i+\ell-1$ of particles on consecutive sites that all stay ($z'=z$ on the
-  run). All other configurations get weight $0$.
+  where $V_k(z,z+1)=R_k(z)$, $V_k(z,z-1)=L_k(z)$, and the second product is over the maximal runs $z_i,z_i+1,\ldots,z_i+\ell-1$ of particles on consecutive sites that all stay ($z'=z$ on the run). All other configurations get weight $0$.
   \item The new configuration of level $k$ is chosen among the configurations $z'$ interlacing with the new configuration of level $k-1$, with probability proportional to $W_k(z,z')$. (On
   level $1$ there is no condition and the weights sum to $1$.)
   \end{enumerate}
@@ -636,7 +620,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   $$
   d_1=1-\frac{\tau_1}{(1+q)\sqrt n},\qquad d_2=1-\frac{\tau_2}{(1+q)\sqrt n},\qquad\text{so that}\qquad 1-s_n=\kappa d_1,\quad 1-t_n=\kappa d_2 .
   $$
-  For $t<1$ and $w<0$, with the branches of \cite{Delvaux-Vet\H{o}},
+  For $t<1$ and $w<0$, with the branches of \cite{DV},
   $$
  p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
@@ -691,12 +675,12 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   $$
   so that $T^{(\theta)}_k(z,z')=\frac{H_k(z')}{H_k(z)}\det\big[M(z_i,z'_j)\big]_{i,j=1}^m$.
 
-  \emph{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
+  \underline{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
   $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $|y-y'|\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
   x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in(-1,1)$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
   the leading coefficients of the $\widetilde J^{(k)}_y$ are positive.
 
-  \emph{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
+  \underline{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
   $$
   \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\Big|\sum_y c_y\widetilde{J}^{(k)}_y(x)\Big|^2w_k(x)\,dx\geq0,
   $$
@@ -704,11 +688,11 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   nonnegative is totally nonnegative \cite{GantmacherKrein}, so $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is
   nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
 
-  \emph{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
+  \underline{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
   $[M(z_i,z'_j)]$ then has a zero block in rows $1,\ldots,p$ and columns $p,\ldots,m$. Since $p+(m-p+1)>m$, its determinant vanishes. The case $z'_p\leq z_p-2$ is the same with rows
   $p,\ldots,m$ and columns $1,\ldots,p$. This proves item 1.
 
-  \emph{Item 2.} Since $\eta_\ell<-1$, we have $\theta_\ell=\frac{1}{1-\eta_\ell}\in(0,\frac12)$, and
+  \underline{Item 2.} Since $\eta_\ell<-1$, we have $\theta_\ell=\frac{1}{1-\eta_\ell}\in(0,\frac12)$, and
   $$
   \frac{x-\eta_\ell}{1-\eta_\ell}=1+\frac{x-1}{1-\eta_\ell}=\varphi_{\theta_\ell}(x),\qquad\text{so}\qquad \psi_0=\prod_{\ell=1}^{r}\varphi_{\theta_\ell}.
   $$
@@ -734,7 +718,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   T^{(\theta)}_k(z,z')=\frac{\Phi_k(z')}{\Phi_k(z)}\det\big[\widehat{M}(z_i,z'_j)\big]_{i,j=1}^m,\qquad \Phi_k(z)=H_k(z)\prod_{i=1}^m\lambda_k(z_i).
   $$
 
-  \emph{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $|z'_i-z_i|\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
+  \underline{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $|z'_i-z_i|\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
   $1\le i<m$. If $z'_{i+1}\geq z_i+2$, then for $i'\le i<j$ we have $z'_j\geq z'_{i+1}\geq z_i+2\geq z_{i'}+2$, so $N(i',j)=0$. If $z'_i\le z_{i+1}-2$, then for $j\le i<i'$ we have $z'_j\le
   z'_i\le z_{i+1}-2\le z_{i'}-2$, so $N(i',j)=0$. In either case $N$ is block triangular for the partition $\{1,\ldots,i\}\cup\{i+1,\ldots,m\}$. In the remaining case $z'_{i+1}\le z_i+1$ and
   $z'_i\geq z_{i+1}-1$, and then
@@ -745,29 +729,25 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   $\det N$ is the product of the determinants of the diagonal blocks. These blocks are the maximal runs of staying particles on consecutive sites, with determinant $D_k(z,\ell)$, and single
   particles that move, with determinant $\widehat{M}(z_i,z'_i)=\theta V_k(z_i,z'_i)$. Hence $\det N=W_k(z,z')$.
 
-  \emph{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$,
-  since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
+  \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
-  \emph{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
-  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the
-  form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+  \underline{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
+  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
 
-  On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have
-  $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are
-  $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
+  On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
 
 
 
 
 \subsubsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
   
-We first determine saddle points. This step is essentially identical to the previous paper [?], but we restate it for completeness. 
+We first determine saddle points. This step is essentially identical to the previous paper \cite[Section 7.2]{CK}, but we restate it for completeness. 
 
  The inlier product is rational, not exponential, so does not affect the saddle point. The powers $(1-x)^{h_k}$ and $(1-u)^{-h_{k'}}$ in the kernel are just as large as the exponential, so the phase combines them. When $T=N/2$, there is an exact identity:
   $$
   e^{T(x-u)},\frac{(1-x)^{h_k}}{(1-u)^{h_{k'}}} = e^{N(A(x)-A(u))}\cdot\frac{(1-x)^{h_k-N}}{(1-u)^{h_{k'}-N}}, \qquad A(z)=\frac z2+\log(1-z),
   $$
-  using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The theorem takes $k=k_N$ with $(h_{k}-N)/\sqrt N\to\sigma$, so $h_k-N$ is of order $\sqrt N$. It will produces the time variables $\sigma_1,\sigma_2$ in the limit. The saddle points are plotted in Figure ??
+  using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The theorem takes $k=k_N$ with $(h_{k}-N)/\sqrt N\to\sigma$, so $h_k-N$ is of order $\sqrt N$. It will produce the time variables $\sigma_1,\sigma_2$ in the limit. The saddle points are plotted in Figure ??
   
   \begin{image}
   \begin{tikzpicture}[scale=0.75,
@@ -829,27 +809,25 @@ We first determine saddle points. This step is essentially identical to the prev
   \end{image}
 This justifies the change of variables [insert later]
 
-To analyze the ``non--exponential'' terms, we we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $z=-1$:
+To analyze the ``non--exponential'' terms, we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $z=-1$:
   \begin{lemma}[Mehler--Heine]\label{lem:MH}
   Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
   $$
   \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) .
   $$
   \end{lemma}
- This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szeg\H{o}}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
+ This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
  $$
 J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
  $$
  by passing to the limit term by term.
 
-We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$, with the norm in $L^2\big([-1,1],w_k(x)\,dx\big)$. Write the two
-  points as $(z_i,k_i)$ and $(z_j,k_j)$, so that unsubscripted $z$ and $w$ are integration variables, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$. Near the saddle point we change
+We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$, with the norm in $L^2\big([-1,1],w_k(x)\,dx\big)$. Write the two points as $(z_i,k_i)$ and $(z_j,k_j)$, so that unsubscripted $z$ and $w$ are integration variables, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$. Near the saddle point we change
   variables to
   $$
   x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} .
   $$
-  Then $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The part of the $u$--contour near $-1$, which crosses the real axis to the left of $-1$ going downward, corresponds to the line
-  $\delta+\ii\mathbb{R}$ in the $z$--plane traversed upward.
+  Then $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The part of the $u$--contour near $-1$, which crosses the real axis to the left of $-1$ going downward, corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane traversed upward.
 
   \begin{lemma}\label{lem:nonexp}
   Fix $w\leq 0$ and $z\in\delta+\ii\mathbb{R}$. As $N\to\infty$:
@@ -892,8 +870,7 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
   to the double integral in $K_\psi\big((z_i,k_i),(z_j,k_j)\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
-  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The minus sign cancels against the minus sign in the kernel
-  $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
+  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The minus sign cancels against the minus sign in the kernel $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
   
     It remains to treat $\delta$ and the single integral
   $$
@@ -907,7 +884,7 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   $$
   S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}|w|^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
   $$
-  Write $X=\nu_j^2$, $Y=\nu_i^2$ and $s=\sigma_i-\sigma_j>0$. Since $\widetilde{I}_b(-v)=v^{-b/2}\mathcal{J}_b(2\sqrt{v})$, the substitution $w=-y^2$ and Weber's second exponential integral
+  Write $X=\nu_j^2$, $Y=\nu_i^2$ and $s=\sigma_i-\sigma_j>0$. Since $\widetilde{I}_b(-v)=v^{-b/2}\mathcal{J}_b(2\sqrt{v})$, the substitution $w=-y^2$ and Weber's second exponential integral  \cite[Section 13.31]{Watson}
   $$
   \int_0^\infty \mathcal{J}_b(\alpha y)\,\mathcal{J}_b(\beta y)\,e^{-sy^2}\,y\,dy=\frac{1}{2s}\,e^{-(\alpha^2+\beta^2)/(4s)}\,I_b\Big(\frac{\alpha\beta}{2s}\Big)
   $$
@@ -927,6 +904,9 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
 
   \bibitem{ADvMV} M. Adler, J. Del\'epine, P. van Moerbeke and P. Vanhaecke, A PDE for non--intersecting Brownian motions and applications, Adv. Math. 226 (2011), 1715--1755. arXiv:0911.0152.
 
+
+  \bibitem{BeKa} F.~A. Berezin and F.~I. Karpelevich, Zonal spherical functions and Laplace operators on some symmetric spaces, Dokl. Akad. Nauk SSSR 118 (1958), 9--12.
+  
   \bibitem{BoKu} A. Borodin and J. Kuan, Random surface growth with a wall and Plancherel measures for $O(\infty)$, Comm. Pure Appl. Math. 63 (2010), 831--894. arXiv:0904.2607.
 
   \bibitem{CK} M. Cerenzia and J. Kuan, Hard--edge asymptotics of the Jacobi growth process, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), 2329--2355. arXiv:1608.06384.
@@ -935,10 +915,13 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
 
   \bibitem{DF} P. Desrosiers and P.~J. Forrester, A note on biorthogonal ensembles, J. Approx. Theory 152 (2008), 167--187. arXiv:math-ph/0608052.
 
-  \bibitem{ForresterLiu} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys.
+  \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys.
   (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
 
   \bibitem{GantmacherKrein} F. R. Gantmacher and M. G. Krein, Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems, revised edition, AMS Chelsea Publishing, 2002.
+  
+    \bibitem{GW} T. Guhr and T. Wettig, An Itzykson--Zuber--like integral and diffusion for chiral random matrix theory, Nuclear Phys. B 506 (1997), 589--611.
+
 
   \bibitem{KT} M. Katori and H. Tanemura, Noncolliding squared Bessel processes, J. Stat. Phys. 142 (2011), 592--615. arXiv:1008.0144.
 
@@ -949,6 +932,12 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   \bibitem{Szego} G. Szeg\H{o}, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
   \bibitem{TWPearcey} C.~A. Tracy and H. Widom, The Pearcey process, Comm. Math. Phys. 263 (2006), 381--400.
+  
+  \bibitem{Watson} G. N. Watson, A Treatise on the Theory of Bessel Functions, 2nd edition, Cambridge University Press, 1944.
+
+
+
+
 
 \end{thebibliography}
 
