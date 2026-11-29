@@ -39,7 +39,7 @@ We define a new correlation kernel, which is the multi--time kernel for the hard
 \arXmaketitle
 
 \section{Introduction}
-Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. These are visualized in Figure \ref{1}.
+Certain processes display \textit{universality}, meaning they appear as the asymptotic limit of several seemingly unrelated models. For determinantal point processes, the law of the process can be written in terms of determinants of a \underline{correlation kernel}. Two previous papers \cite{CK,DV} find that the multi--time hard--edge Pearcey kernel occurs in the asymptotic limit of both an interacting particle system in two dimensions, and in non--intersecting squared Bessel paths. The asymptotic limit occurs near the hard edge, as shown in the image below. For the interacting particle systems, the initial condition is densely packed; for the non--intersecting squared Bessel paths, they are bridges, not in the sense of a Taylor Swift bridge, but in the sense that the initial and ending points are fixed. These are visualized in Figure \ref{Fig1}.
 
 \begin{figure}[h!]
 \begin{image}
@@ -105,11 +105,11 @@ Certain processes display \textit{universality}, meaning they appear as the asym
 \label{Fig1}
 \end{figure}
 
-A special case of the non--intersecting squared Bessel paths is the Wishart ensemble. In this setting, \cite{FL}, the authors consider the hard-edge limit of a non-central Wishart ensemble with \underline{inliers} (although in that context they call it outliers).  There is a deterministic source which has $r$ small eigenvalues.  Returning to non--intersecting squared Bessel paths, this is the situation when $r$ of the paths end at a fixed point near the boundary. When $r=0$ and for fixed time, their correlation kernel matches that of \cite{CK,DV} (in the previous paragraph). 
+A special case of the non--intersecting squared Bessel paths is the Wishart ensemble. In this setting, the authors  of \cite{FL} consider the hard-edge limit of a non-central Wishart ensemble with \underline{inliers} (although in that context they call it outliers).  There is a deterministic source which has $r$ small eigenvalues.  Returning to non--intersecting squared Bessel paths, this is the situation when $r$ of the paths end at a point near the boundary. When $r=0$ and for fixed time, their correlation kernel matches that of \cite{CK,DV} (in the previous paragraph). 
 
 With those two approaches, one would expect that a multi--time hard--edge Pearcey kernel with inliers appears in the limit of both the interacting particle system and the non--intersecting squared Bessel process with inliers. Indeed, we prove this to be the case. For the interacting particle system, one considers an initial condition where the particles are randomly distributed at most distance $r$ lattice sites from the densely packed initial condition. Somewhat interestingly, the initial conditions affect the large--time asymptotics. Although the methods are standard, I hope the reader does not think ``I'm so boring and I'm so rude'' for posting this paper. 
 
-The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown in the following diagram in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
+The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown below in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
 \begin{figure}[h!]
 \begin{image}
@@ -174,9 +174,9 @@ for $v>0$.
   
 Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline}\label{doubleintegral:confluent:a0}
-K_n^{\Pea}(s,x;t,y) = -p_{t-s}(x,y) \id_{t>s} \\
-- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p_{t-1}(w,y)
-p_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
+K_n^{\Pea}(s,x;t,y) = -p^{\alpha}_{t-s}(x,y) \id_{t>s} \\
+- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p^{\alpha}_{t-1}(w,y)
+p^{\alpha}_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
 where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis.
@@ -203,7 +203,7 @@ where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the poin
   \caption{The contour integrals in \eqref{doubleintegral:confluent:a0}.}
 \end{figure}
   
-The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as
+The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as (this corrects a minor typo in the arXiv version of their paper)
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
@@ -398,7 +398,7 @@ The main results are that this kernel arises in the limit for both the noninters
 For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to a special case of \cite[Theorem 1.3]{FL}, through the correspondence between the paths at a fixed time and non--central Wishart matrices in Section \ref{WM}; the authors of \cite{FL} also note that their results extend to non--integer $\nu_0>-1$. The new content of Theorem \ref{thm:paths} is the two--time kernel.
   
   
-  This theorem will be proved in section \ref{Pf-Sections}
+  This theorem will be proved in section \ref{Pf-Sections}.
   
 \begin{theorem}\label{thm:Jacobi}
   Fix $a,b>-1$, an integer $r \geq 0$ and $g>0$. For each $N$, start the Jacobi growth process from the initial condition with inliers at
@@ -421,16 +421,15 @@ For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to
 \end{theorem}
 
 
-This theorem will be proved in section \ref{Pf-Jacob}
+This theorem will be proved in section \ref{Pf-Jacob}.
 
 There is also a natural description of the inliers: 
 
   \begin{proposition}\label{prop:bernoulli}
   Let $0<\theta\le\frac12$.
   \begin{enumerate}
-  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $|z'_i-z_i|\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.
-  \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration
-  by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
+  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $|z'_i-z_i|\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. [\cite{CK}, Proposition 5.1(4)]
+  \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
   a probability measure, and every particle is at most $r$ sites to the right of its densely packed position.
   \end{enumerate}
   \end{proposition}
@@ -439,7 +438,7 @@ There is also a natural description of the inliers:
   $$
   A_k(z)=\frac{b^2-a_k^2}{(2z+a_k+b)(2z+a_k+b+2)}\quad(z\geq1),\qquad A_k(0)=\frac{b-a_k}{a_k+b+2},
   $$
-  and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-1$; for instance $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
+  and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-2$; for instance $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
 
   \begin{proposition}\label{prop:bernoullirule}
   Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. The levels are updated in the order $k=1,2,3,\ldots$; when level $k$ is updated, the new configuration of level $k-1$ is already known.
@@ -553,7 +552,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
   As in the proof of Theorem \ref{thm:Jacobi}, the large factors combine into a single phase. With $b_j=2qn$, the $w$--dependent factors in \eqref{rescaledKPea} satisfy
   $e^{w/(2q)}\big(1-\frac{w}{2qn}\big)^n=e^{nf_0(w/(2qn))}$, where $f_0(\zeta)=\zeta+\log(1-\zeta)$, and similarly for $z$ with $e^{-nf_0(z/(2qn))}$. The function $f_0$ has a double zero at
   $\zeta=0$, with $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, and a logarithmic singularity at the endpoint $\zeta=1$. The inlier endpoints $c=\gamma\sqrt{n}$ sit at
-  $\zeta=\frac{\gamma}{2q\sqrt n}$, which tends to the saddle point. The saddle point is plotted in Figure ??.
+  $\zeta=\frac{\gamma}{2q\sqrt n}$, which tends to the saddle point. The saddle point is plotted in Figure \ref{ZoomedIn}
 
 \begin{figure}[h!]
     \begin{image}
@@ -629,7 +628,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
   point 1 counterclockwise. The point gamma over 2 q root n, corresponding to the inlier endpoint, is marked on the positive real axis just to the right of 0, between the two rays, so it is
   enclosed by the z-contour.}
     \end{image}
-    \caption{The zoomed in contours.}
+    \caption{The illustration of the saddle point and the contours.}
     \label{Zoomedin}
     \end{figure}
     
@@ -682,7 +681,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   For item 1, $nf_0(\zeta/\sqrt n)=-\frac{\zeta^2}{2}+O(n^{-1/2})$ for fixed $\zeta$, since $f_0(\zeta)=-\frac{\zeta^2}{2}-\frac{\zeta^3}{3}-\cdots$. Item 2 holds because  $1-d_i=O(n^{-1/2})$. Item 3 holds because $\widetilde{I}_\alpha$ is entire.
   \end{proof}
 
-  On the rays of Figure ??, the upper ray is traversed inward and the lower ray outward, so the $z$--contour runs downward through $0$. By Cauchy's theorem the limiting rays can be replaced by $-\ii\mathbb{R}$, and then by $\delta+\ii\mathbb{R}$ traversed upward, for $0\le\delta<\gamma'$. Reversing the orientation and writing $\frac{1}{w-z}=-\frac{1}{z-w}$ turns
+  On the rays of Figure \ref{ZoomedIn}, the upper ray is traversed inward and the lower ray outward, so the $z$--contour runs downward through $0$. By Cauchy's theorem the limiting rays can be replaced by $-\ii\mathbb{R}$, and then by $\delta+\ii\mathbb{R}$ traversed upward, for $0\le\delta<\gamma'$. Reversing the orientation and writing $\frac{1}{w-z}=-\frac{1}{z-w}$ turns
   $$
   -\frac{1}{2\pi\ii}\int_{-\infty}^0dw\int\frac{G_\infty(w,z)}{w-z}\,dz
   $$
@@ -776,8 +775,9 @@ We first determine saddle points. This step is essentially identical to the prev
   $$
   e^{T(x-u)} \frac{(1-x)^{h_k}}{(1-u)^{h_{k'}}} = e^{N(A(x)-A(u))}\cdot\frac{(1-x)^{h_k-N}}{(1-u)^{h_{k'}-N}}, \qquad A(z)=\frac z2+\log(1-z),
   $$
-  using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The theorem takes $k=k_N$ with $(h_{k}-N)/\sqrt N\to\sigma$, so $h_k-N$ is of order $\sqrt N$. It will produce the time variables $\sigma_1,\sigma_2$ in the limit. The saddle points are plotted in Figure ??
-  
+  using $e^{NA(z)}=e^{Nz/2}(1-z)^N$. The theorem takes $k=k_N$ with $(h_{k}-N)/\sqrt N\to\sigma$, so $h_k-N$ is of order $\sqrt N$. It will produce the time variables $\sigma_1,\sigma_2$ in the limit. The saddle points are plotted below in Figure \ref{Sad2}
+
+\begin{figure}  
   \begin{image}
   \begin{tikzpicture}[scale=0.75,
       levelcurve/.style={blue!60!black, thin},
@@ -829,13 +829,11 @@ We first determine saddle points. This step is essentially identical to the prev
   \end{tikzpicture}
   \xmalt{Two panels showing the complex plane near the critical point minus 1 of the function A(z) equal to z over 2 plus the logarithm of 1 minus z. Left panel: the region where the real
   part of A(z) minus A(minus 1) is positive is shaded, and the region where it is negative is white. The curve where it equals zero crosses itself at minus 1, in an X with arms at 45
-  degrees. Its right half closes up into a loop around the interval from minus 1 to about 1.56 on the real axis; the inside of this loop is white. Its left half consists of two branches
-  going to infinity up and to the left and down and to the left; the region between them, containing the negative real axis to the left of minus 1, is white. Everything above and below the X
-  is shaded. The point 1, where A has a logarithmic singularity, lies inside the white loop. Right panel: the same curves, without shading, and the contours. The x-contour is the interval
-  from minus 1 to 1 on the real axis, inside the white loop. The u-contour consists of two rays starting just to the left of minus 1 and going into the shaded region above and below, at an
-  angle of about 67 degrees from the positive real axis; the lower ray is traversed outward and the upper ray inward, so that together they go around the interval counterclockwise. The
-  points eta sub l, the zeros of psi, are marked on the real axis to the left of the starting point of the rays, in the white region, outside the u-contour.}
+  degrees. Its right half closes up into a loop around the interval from minus 1 to about 1.56 on the real axis; the inside of this loop is white. Its left half consists of two branches going to infinity up and to the left and down and to the left; the region between them, containing the negative real axis to the left of minus 1, is white. Everything above and below the X is shaded. The point 1, where A has a logarithmic singularity, lies inside the white loop. Right panel: the same curves, without shading, and the contours. The x-contour is the interval from minus 1 to 1 on the real axis, inside the white loop. The u-contour consists of two rays starting just to the left of minus 1 and going into the shaded region above and below, at an angle of about 67 degrees from the positive real axis; the lower ray is traversed outward and the upper ray inward, so that together they go around the interval counterclockwise. The points eta sub l, the zeros of psi, are marked on the real axis to the left of the starting point of the rays, in the white region, outside the u-contour.}
   \end{image}
+  \caption{Saddle points and contours of integration.}
+  \label{Sad2}
+\end{figure}
 The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $(-1,1)$, so $A(x)<A(-1)$ for $x\in(-1,1]$. We deform the $u$--contour to the two rays in the figure, on which $\mathrm{Re}\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
 $$
 x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} ,
@@ -869,7 +867,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \item $\displaystyle \big\|J^{(a_{k_i},b)}_{z_i}\big\|^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
   \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\widetilde{I}_b(\nu_i^2 w)+o(1)\Big)$, and likewise
   $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
-  \item $\displaystyle \frac{dx\,du}{x-u}=-\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
+  \item $\displaystyle \frac{dx\,du}{x-u}=\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
   \end{enumerate}
   \end{lemma}
 
@@ -891,7 +889,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   
   Item 6 is Lemma \ref{lem:MH} with $\omega=-2w$, combined with item 5. 
   
-  Item 7 is direct.
+  Item 7 is direct. Note that a minus sign arises from reversing the direction of integration in the $u$--contour.  Fun fact: my graduate student and I once caught this sign error in another paper when we calculated ``small expectations'' instead of ``big expectations.'' 
   \end{proof}
 
   Multiplying the factors in Lemma \ref{lem:nonexp}, the powers of $N$ combine to $N^{b/2+1/4}\cdot N^{-b/2}\cdot N^{-1/2}=N^{-1/4}$, and the powers of $2$ combine to $2\cdot 2^{h_{k_i}-h_{k_j}+(a_{k_i}-a_{k_j})/2}$. Hence the neighbourhood of $-1$ contributes
@@ -908,8 +906,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   $$
   If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $(z_i,k_i)$ differs from
   $(z_j,k_j)$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
-  $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$
-  and $dx=\frac{2}{\sqrt N}\,dw$, give
+  $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$ and $dx=-\frac{2}{\sqrt N}\,dw$, give
   $$
   S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}|w|^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
   $$
