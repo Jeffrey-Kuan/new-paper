@@ -160,7 +160,7 @@ I_{\alpha}(z) = \sum_{k=0}^{\infty} \frac{(z/2)^{2k+\alpha}}{k! \Gamma(k+\alpha+
 \]
 We will also define the usual Bessel function $\mathcal{J}_\alpha$  of the first kind: 
 $$
-[insert later] 
+\mathcal{J}_{\alpha}(v) = \sum_{k=0}^{\infty} \frac{(-1)^k (v/2)^{2k+\alpha}}{k!\, \Gamma(k+\alpha+1)}
 $$ 
 for $v>0$.
   
@@ -196,7 +196,7 @@ The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the st
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
-respectively. (Note to self to email them about this). Then the rescaled kernel converges to: 
+respectively. Then the rescaled kernel converges to: 
   \begin{equation*}\label{rescaledKPea}\begin{aligned}
   \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
   =&-p_{\frac{t-s}2}(x,y)\id_{t>s}\\
@@ -244,13 +244,13 @@ The transition matrices of this process can be written in terms of a determinant
 
 
   
-For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (25)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
+For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
-  \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (20)]{CK};
+  \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (19)]{CK};
   \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
   \end{itemize}
   These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi growth process acts on these measures in a simple way: if the initial condition has distribution $P^{\psi}$, then at time $T$ the configuration has distribution $P^{\psi \cdot \psi_T}$,
-  where $\psi_T(x)=e^{T(x-1)}$ \cite[equation (26)]{CK}.
+  where $\psi_T(x)=e^{T(x-1)}$ \cite[equation (30)]{CK}.
 
   \begin{definition}
   Fix an integer $r\geq 0$ and $\eta_1,\ldots,\eta_r < -1$. The \textit{initial condition with inliers at $\eta_1,\ldots,\eta_r$} is the random configuration with distribution $P^{\psi_0}$,
@@ -870,14 +870,13 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
   to the double integral in $K_\psi\big((z_i,k_i),(z_j,k_j)\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
-  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The minus sign cancels against the minus sign in the kernel $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
+  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The holes of a determinantal point process on a discrete set again form a determinantal point process, whose correlation kernel is $\delta-K_\psi$, where $\delta$ is the Kronecker delta of the two sites \cite[equation (37)]{CK}. Hence $\rho^{\Delta}_m$ is the determinant of $\delta-K_\psi$ at the $m$ sites, and the minus sign above cancels against the minus sign in $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
   
     It remains to treat $\delta$ and the single integral
   $$
   S=\id_{k_i\geq k_j}\int_{-1}^{1}\widetilde{J}^{(k_i)}_{z_i}(x)\,\widetilde{J}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
   $$
-  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise
-  $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $(z_i,k_i)$ differs from
+  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $(z_i,k_i)$ differs from
   $(z_j,k_j)$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
   $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$
   and $dx=\frac{2}{\sqrt N}\,dw$, give
@@ -905,7 +904,7 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
   \bibitem{ADvMV} M. Adler, J. Del\'epine, P. van Moerbeke and P. Vanhaecke, A PDE for non--intersecting Brownian motions and applications, Adv. Math. 226 (2011), 1715--1755. arXiv:0911.0152.
 
 
-  \bibitem{BeKa} F.~A. Berezin and F.~I. Karpelevich, Zonal spherical functions and Laplace operators on some symmetric spaces, Dokl. Akad. Nauk SSSR 118 (1958), 9--12.
+  \bibitem{Beka} F.~A. Berezin and F.~I. Karpelevich, Zonal spherical functions and Laplace operators on some symmetric spaces, Dokl. Akad. Nauk SSSR 118 (1958), 9--12.
   
   \bibitem{BoKu} A. Borodin and J. Kuan, Random surface growth with a wall and Plancherel measures for $O(\infty)$, Comm. Pure Appl. Math. 63 (2010), 831--894. arXiv:0904.2607.
 
@@ -925,13 +924,12 @@ We now collect the asymptotics of the remaining factors. Here $\widetilde{J}^{(k
 
   \bibitem{KT} M. Katori and H. Tanemura, Noncolliding squared Bessel processes, J. Stat. Phys. 142 (2011), 592--615. arXiv:1008.0144.
 
-  \bibitem{KO} W. K\"onig and N. O'Connell, Eigenvalues of the Laguerre process as non--colliding squared Bessel processes, Electron. Comm. Probab. 6 (2001), 107--114.
+
 
   \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
 
   \bibitem{Szego} G. Szeg\H{o}, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
-  \bibitem{TWPearcey} C.~A. Tracy and H. Widom, The Pearcey process, Comm. Math. Phys. 263 (2006), 381--400.
   
   \bibitem{Watson} G. N. Watson, A Treatise on the Theory of Bessel Functions, 2nd edition, Cambridge University Press, 1944.
 
