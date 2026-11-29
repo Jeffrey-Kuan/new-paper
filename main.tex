@@ -738,7 +738,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
   \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
   \underline{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
-  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. In the notation of \cite{CK}, the function $\Phi_k$ is $d^{(k)}(1,\ldots,1)$ up to a constant factor, since both are the factor that turns $\det[\widehat{M}(z_i,z'_j)]$, respectively the determinant in \cite[Proposition 5.1]{CK}, into the stochastic matrix $T^{(\theta)}_k$. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
 
   On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
 
@@ -921,7 +921,8 @@ We now collect the asymptotics of the remaining factors. Write the two points as
 
   \bibitem{DF} P. Desrosiers and P.~J. Forrester, A note on biorthogonal ensembles, J. Approx. Theory 152 (2008), 167--187. arXiv:math-ph/0608052.
 
-  \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys. (2016), doi:10.1007/s00220-015-2507-5, arXiv:1503.07955.
+  \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys. 344 (2016), 333--368. arXiv:1503.07955.
+
 
   \bibitem{GantmacherKrein} F. R. Gantmacher and M. G. Krein, Oscillation Matrices and Kernels and Small Vibrations of Mechanical Systems, revised edition, AMS Chelsea Publishing, 2002.
   
