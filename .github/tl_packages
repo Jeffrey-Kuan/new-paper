@@ -73,12 +73,14 @@ preprint
 refcount
 stringenc
 tagpdf
+tex-gyre
 tex-ini-files
 titlesec
 titling
 tools
 trimspaces
 unicode-data
+unicode-math
 url
 xcolor
 xifthen
