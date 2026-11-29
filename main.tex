@@ -19,6 +19,7 @@
 \newcommand{\id}{\mathbbm 1}
 \newcommand{\ii}{\mathbf{i}}
 \newcommand{\Or}{\mathcal O}
+\renewcommand{\d}{\mathop{}\!d}
 \DeclareMathOperator{\Pea}{P}
 
 \usepackage{fontspec}
@@ -300,6 +301,8 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
+  
+  \begin{figure}
   \begin{image}
   \begin{tikzpicture}[scale=1.3]
     \draw[->] (-3.6,0) -- (2.4,0);
@@ -315,6 +318,9 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \end{tikzpicture}
   \xmalt{The complex plane. The x-integral runs over the interval from minus 1 to 1 on the real axis. The u-contour is a closed loop around the whole interval from minus 1 to 1, traversed counterclockwise. The points eta sub 1 through eta sub r are marked on the real axis to the left of minus 1, outside the loop.}
   \end{image}
+  \caption{The contours in Proposition \ref{prop:jacobikernel}.}
+  \label{KernelContour}
+ \end{figure}
   
   \begin{proof}
 For $\psi=\psi_T$ this is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement. We indicate where $\psi$ enters.
