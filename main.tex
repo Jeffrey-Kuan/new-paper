@@ -733,7 +733,7 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
   \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\Big|\sum_y c_y\widetilde{J}^{(k)}_y(x)\Big|^2w_k(x)\,dx\geq0,
   $$
-  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $[-1,1]$. Hence every principal minor of $M$ is nonnegative. Therefore, bey the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
+  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $[-1,1]$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
 
   \underline{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
   $[M(z_i,z'_j)]$ then has a zero block in rows $1,\ldots,p$ and columns $p,\ldots,m$. Since $p+(m-p+1)>m$, its determinant vanishes. The case $z'_p\leq z_p-2$ is the same with rows
@@ -773,9 +773,8 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
   z_{i+1}\le z'_i+1\le z'_{i+1}\le z_i+1\le z_{i+1},
   $$
-  so $z_{i+1}=z_i+1$, $z'_i=z_i$ and $z'_{i+1}=z_{i+1}$: particles $i$ and $i+1$ are on neighbouring sites and both stay. Applying the block triangular factorization at every other $i$,
-  $\det N$ is the product of the determinants of the diagonal blocks. These blocks are the maximal runs of staying particles on consecutive sites, with determinant $D_k(z,\ell)$, and single
-  particles that move, with determinant $\widehat{M}(z_i,z'_i)=\theta V_k(z_i,z'_i)$. Hence $\det N=W_k(z,z')$.
+  so $z_{i+1}=z_i+1$, $z'_i=z_i$ and $z'_{i+1}=z_{i+1}$: particles $i$ and $i+1$ are on neighbouring sites and both stay. Call an index $i$ with $1\le i<m$ a \textit{cut} if one of the first two cases holds, so that $N$ is block triangular for the partition $\{1,\ldots,i\}\cup\{i+1,\ldots,m\}$. The determinant of a block triangular matrix is the product of the determinants of its two diagonal blocks, and each diagonal block is again block triangular at the cuts it contains. Using this at every cut, one after another, $\det N$ is the product of the determinants of the diagonal blocks obtained by cutting $\{1,\ldots,m\}$ at all the cuts. By the third case, two consecutive particles $i$ and $i+1$ are in the same block exactly when they are on neighbouring sites and both stay. Hence the blocks are the maximal runs of staying particles on consecutive sites, with determinant $D_k(z,\ell)$, and single particles that move, with determinant $\widehat{M}(z_i,z'_i)=\theta V_k(z_i,z'_i)$. Hence $\det N=W_k(z,z')$.
+
 
   \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
@@ -971,6 +970,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
 
   \bibitem{KT} M. Katori and H. Tanemura, Noncolliding squared Bessel processes, J. Stat. Phys. 142 (2011), 592--615. arXiv:1008.0144.
 
+  \bibitem{KO} W. K\"onig and N. O'Connell, Eigenvalues of the Laguerre process as non--colliding squared Bessel processes, Electron. Comm. Probab. 6 (2001), 107--114.
 
 
   \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
