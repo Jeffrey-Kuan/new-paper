@@ -224,7 +224,16 @@ For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alph
 \[
 \frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
 \]
-where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}
+where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}. 
+
+The nonintersecting squared Bessel paths are the eigenvalues of a matrix--valued process: for integer $\alpha$, they are the eigenvalues of the Laguerre process \cite{KO}, conditioned on its value at time $1$; see also the introduction of \cite{DV}. At a fixed time $t\in(0,1)$ this reduces to the ensemble above: comparing the Karlin--McGregor density of the paths from $0$ to $b_1,\ldots,b_n$ with the density above shows that the positions at time $t$ are distributed as the eigenvalues of $Y\Yct$ with
+$$
+\sigma^2=2t(1-t),\qquad \zeta_j=t\sqrt{b_j}.
+$$
+In particular, the $r$ inliers ending at $\gamma\sqrt n$ correspond to $r$ small singular values of the source, which is the setting of \cite{FL}.
+
+
+
 
 
 \subsection{Interacting Particle Systems }
@@ -322,8 +331,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \label{KernelContour}
  \end{figure}
   
-  \begin{proof}
-For $\psi=\psi_T$ this is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement. We indicate where $\psi$ enters.
+  This is proved exactly as \cite[Theorem 2.1]{CK}; we only indicate where the function $\psi$ enters. For $\psi=\psi_T$ the statement is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement.
 
 By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in C^1[-1,1]$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
 \begin{enumerate}
@@ -333,7 +341,7 @@ By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi
 \item $E$ is analytic at $1$, in the last step of the proof of \cite[Theorem 2.1]{CK}.
 \end{enumerate}
 The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $[-1,1]$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
-\end{proof}
+
 
 
 \section{Results and Proofs}
@@ -775,7 +783,7 @@ We first treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}
 
 \subsubsection{Proof of Theorem \ref{thm:Jacobi}}\label{Pf-Jacob}
   
-We first determine saddle points. This step is essentially identical to the previous paper \cite[Section 7.2]{CK}, but we restate it for completeness. 
+We first determine saddle points. This step is essentially identical to the previous paper \cite[Section 7.2]{CK}, but we restate it for completeness. You know saddle points go way back in history, since they were named back when people would ride a ``white horse'' for transportation. I prefer ``Pringle points'' although perhaps that is a copyright issue. 
 
  The inlier product is rational, not exponential, so does not affect the saddle point. The powers $(1-x)^{h_k}$ and $(1-u)^{-h_{k'}}$ in the kernel are just as large as the exponential, so the phase combines them. When $T=N/2$, there is an exact identity:
   $$
