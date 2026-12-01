@@ -455,7 +455,7 @@ There is also a natural description of the inliers:
   and put $s_k(z)=1-\theta+\theta A_k(z)$. For a run of $\ell$ consecutive sites $z,z+1,\ldots,z+\ell-1$, let $D_k(z,\ell)$ be the determinant of the $\ell\times\ell$ tridiagonal matrix with diagonal entries $s_k(z+i)$, entries $\theta R_k(z+i)$ in position $(i,i+1)$ and entries $\theta L_k(z+i+1)$ in position $(i+1,i)$, for $0\le i\le\ell-2$; for instance $D_k(z,2)=s_k(z)s_k(z+1)-\theta^2R_k(z)L_k(z+1)$.
 
   \begin{proposition}\label{prop:bernoullirule}
-  Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. The levels are updated in the order $k=1,2,3,\ldots$; when level $k$ is updated, the new configuration of level $k-1$ is already known.
+  Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. It takes place in a single unit of time. Within a level, all the particles move simultaneously: the new configuration of the level is chosen as a whole. The levels are treated one after another, in the order $k=1,2,3,\ldots$, because the choice on level $k$ depends on the new configuration of level $k-1$ (and on the old configuration of level $k$, but on nothing else).
   \begin{enumerate}
   \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $|z'_i-z_i|\le1$ for all $i$, assign the weight
   $$
@@ -557,7 +557,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
   probability theta R sub 1 of 2. The level 2 particle at site 2 must then move to site 3, with probability 1. On level 3 the upper particle at site 3 must then move to site 4, and the lower
   particle at site 2 moves to 1, stays at 2 or moves to 3 with probabilities proportional to theta L sub 3 of 2, s sub 3 of 2 and theta R sub 3 of 2.}
   \end{image}
-  \caption{Jump rates of the Jacobi growth process with Bernoulli jump rates.}
+  \caption{One step of the Bernoulli dynamics.}
   \label{Fig9}
  \end{figure}
   
