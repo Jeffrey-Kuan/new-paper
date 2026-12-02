@@ -21,3 +21,35 @@ p.paper-pdf-link {
   max-width: 100%;
   height: auto;
 }
+
+/* Theorem, lemma, ...: the name ("Lemma 1") is a real heading at the start
+   of the box (latex/xm-a11y.4ht). Switch off the name that Ximera prints
+   with CSS, and make the heading look like it: bold, on the same line as
+   the text. (As in the Ximera sandbox, src/custom.css.) */
+.theorem-like:has(> .theorem-like-heading)::before { content: none; }
+.theorem-like > .theorem-like-heading {
+  display: inline;
+  margin: 0 0.4em 0 0;
+  font-family: var(--ximera-font-sans, sans-serif);
+  font-size: 0.95em;
+  font-weight: 700;
+}
+.theorem-like > .theorem-like-heading::after { content: "."; }
+.theorem-like > .theorem-like-heading:has(~ .theorem-like-title) { margin-right: 0; }
+.theorem-like > .theorem-like-heading:has(~ .theorem-like-title)::after { content: none; }
+
+/* Proofs. Ximera's "margin: 1em 0" for a proof cancels the centering of the
+   text column, so the proof sat to the left of it; and a proof had no
+   "Proof." at its start. Both as in the PDF. */
+.ximera-content:not([data-xourse-layout]) > .theorem-like.proof {
+  margin-left: auto;
+  margin-right: auto;
+}
+.theorem-like.proof::before {
+  content: "Proof.";
+  font-family: inherit;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 400;
+  margin-right: 0.4em;
+}
