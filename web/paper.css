@@ -1,0 +1,23 @@
+/* The web page of the paper: added to ximera.css by .github/workflows/web.yml. */
+
+/* Title and author(s), written by \arXmaketitle (web/web-copy.sh). */
+h1.paper-title {
+  text-align: center;
+  font-size: 1.8em;
+  line-height: 1.25;
+  margin: 1.2em 0 0.4em;
+}
+p.paper-author {
+  text-align: center;
+  margin: 0 0 1.5em;
+}
+/* The link to the PDF at the top of the page. */
+p.paper-pdf-link {
+  text-align: right;
+  margin: 0.5em 0 0;
+}
+/* Pictures no wider than the text. */
+.image-environment img, .image-environment svg, .figure img {
+  max-width: 100%;
+  height: auto;
+}

@@ -1,0 +1,178 @@
+# The paper as a web page, made with Ximera's web build (tex4npm), and
+# published with GitHub Pages together with the PDF:
+#   https://jeffrey-kuan.github.io/new-paper/           the web page
+#   https://jeffrey-kuan.github.io/new-paper/main.pdf   the tagged PDF
+#
+# It runs after each "Build on commit" on main (so the PDF on the site is
+# the newest), when something in web/ changes, and by hand from the Actions
+# tab. Runs on other branches build the page without publishing it; every
+# run attaches the finished site as a download named "website".
+#
+# main.tex is written for LuaLaTeX, as a tagged PDF; the web build compiles
+# with pdfLaTeX and tex4ht. web/web-copy.sh makes the copy that the web
+# build compiles; main.tex itself is not changed. Everything else for the
+# web page is in web/ (see web/web-copy.sh and the comments below).
+
+name: Web page
+
+on:
+  workflow_run:
+    workflows: ["Build on commit"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: ['**']
+    paths:
+      - 'web/**'
+      - '.github/workflows/web.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      # After a "Build on commit", take the newest main: it has the new PDF.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.ref }}
+
+      # Ximera saves each TikZ picture as a file of its own, drawn with
+      # TikZ's PostScript driver, and dvisvgm needs Ghostscript to turn its
+      # lines into SVG. Without it the page shows only the labels.
+      - name: Install Ghostscript (for TikZ pictures)
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends ghostscript >/dev/null \
+            || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ghostscript >/dev/null; }
+
+      # TeX Live with the packages listed in web/tl_packages. GitHub keeps a
+      # copy of that installation between runs; a package missing from the
+      # list is installed when needed (web/install-missing.sh).
+      - name: Install TeX Live (from GitHub's copy when there is one)
+        uses: zauguin/install-texlive@v4.5.1
+        with:
+          package_file: web/tl_packages
+
+      - name: Check that dvisvgm finds Ghostscript
+        run: dvisvgm -V1 | grep -i ghostscript || { echo "::error::dvisvgm does not find Ghostscript; TikZ pictures would lose their lines."; exit 1; }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      # Workaround for @ximera/answer 2.0.0 (as in the Ximera sandbox): its
+      # post-processing only looks for <div class="mathjax-block">, but
+      # TeX4ht writes display math as <span class="mathjax-block"> and
+      # equation, align, ... as "mathjax-env".
+      - name: Patch answer post-processing for span display math
+        run: |
+          f=node_modules/@ximera/answer/postprocess.js
+          sed -i "s/'span.mathjax-inline, div.mathjax-block'/'span.mathjax-inline, div.mathjax-block, span.mathjax-block, span.mathjax-env, div.mathjax-env'/" "$f"
+          grep -q "span.mathjax-block, span.mathjax-env, div.mathjax-env" "$f"
+
+      # MathML intent for screen readers (as in the Ximera sandbox):
+      # web/intent.cfg defines the commands of xmintent.sty (\xmabs,
+      # \xmunits, ...) for MathJax, switches on its assistive MathML, and
+      # loads the scripts in web/static. It goes into the installed
+      # ximera.cfg, just before \begin{document}.
+      - name: Add MathML intent configuration
+        run: |
+          f=node_modules/@ximera/core/latex/dist/ximera.cfg
+          awk 'FNR==NR{a[n++]=$0; next} /^\\begin\{document\}/{for(i=0;i<n;i++) print a[i]} {print}' intent.cfg "$f" > "$f.new"
+          mv "$f.new" "$f"
+          grep -q "xmintent" "$f"
+
+      - name: Make the web copy of main.tex
+        run: |
+          mkdir -p src
+          ./web-copy.sh ../main.tex src/main.tex
+          diff ../main.tex src/main.tex || true
+
+      # latex/ holds the web versions of the paper's commands (xmintent.sty)
+      # and Ximera's components; it goes first on TeX's search path, then
+      # the paper's own styles/ folder. If the page needs a TeX Live package
+      # that is not installed, it is installed and the page built again.
+      - name: Build the web page
+        run: |
+          for attempt in 1 2 3; do
+            status=0
+            TEXINPUTS="$PWD/latex//:$GITHUB_WORKSPACE/styles//:" npm run build || status=$?
+            [ "$attempt" = 3 ] && break
+            logs=$(find src -name '*.log')
+            [ -n "$logs" ] && bash install-missing.sh $logs || break
+            echo "Building again with the packages just installed."
+          done
+          test -s dist/main.html || { echo "::error::No web page was made."; exit 1; }
+          exit $status
+
+      # Each page carries ".image-environment img { width: unset; }", which
+      # makes pictures ignore the size given in LaTeX; remove it.
+      - name: Let picture sizes from LaTeX apply
+        run: |
+          find dist -name '*.html' -exec sed -i 's/\.image-environment img { width: unset; }//' {} +
+
+      - name: Add the page's CSS
+        run: |
+          printf '\n/* ---- web/paper.css ---- */\n' >> dist/ximera.css
+          cat paper.css >> dist/ximera.css
+
+      - name: Add the scripts
+        run: cp -R static/. dist/
+
+      # The PDF next to the page, and a link to it at the top of the page.
+      - name: Add the PDF
+        run: |
+          if [ -f ../main.pdf ]; then
+            cp ../main.pdf dist/main.pdf
+            sed -i 's|\(<main class="ximera-content"[^>]*>\)|\1<p class="paper-pdf-link"><a href="main.pdf">This paper as a tagged PDF</a></p>|' dist/main.html
+          fi
+
+      # The site's address opens the paper.
+      - name: Add start page
+        run: |
+          printf '%s\n' '<!DOCTYPE html>' '<html lang="en"><head><meta charset="utf-8">' '<title>The paper</title>' '<meta http-equiv="refresh" content="0; url=main.html">' '</head><body><p><a href="main.html">The paper</a> (<a href="main.pdf">PDF</a>)</p></body></html>' > dist/index.html
+
+      - name: Report
+        run: |
+          echo "pictures: $(ls dist/*.svg 2>/dev/null | wc -l)"
+          echo "references still showing a label name: $(grep -o '<a class="reference" href="#[^"]*">[^<0-9][^<]*</a>' dist/main.html | wc -l) (equations get their number from the page's script)"
+
+      - name: Attach the site to this run as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: web/dist
+          retention-days: 30
+
+      - name: Upload site for GitHub Pages
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.event_name == 'workflow_run'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  pages:
+    name: Publish to GitHub Pages
+    needs: build
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
