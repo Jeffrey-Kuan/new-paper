@@ -14,8 +14,24 @@
 #                                       web page's own)
 # \arXmaketitle becomes Ximera's \maketitle, which web pages understand,
 # and a line break in \author becomes a comma.
+#
+# The page's text gets the paper's font from CSS (web/fonts.sh). The words
+# in TikZ pictures are drawn by TeX, so for a TeX Gyre font set with
+# \setmainfont the copy loads the same font for pdfLaTeX (TeX Gyre Heros ->
+# tgheros) and makes it the text font, as LuaLaTeX does in the PDF. Labels
+# in math mode keep the math font, as in the PDF.
 set -e
 src="$1"; dest="$2"
+font=$(perl -ne 'if (/^\s*\\setmainfont\s*(?:\[[^]]*\])?\s*\{([^}]+)\}/) { print lc $1; exit }' "$src" | tr -d ' ')
+font=${font%.otf}; font=${font%-regular}
+fontpkg=""
+case "$font" in
+  texgyreheros|texgyreadventor)
+    fontpkg="\\usepackage[T1]{fontenc}\\usepackage{tg${font#texgyre}}\\renewcommand{\\familydefault}{\\sfdefault}%" ;;
+  texgyretermes|texgyrepagella|texgyrebonum|texgyreschola)
+    fontpkg="\\usepackage[T1]{fontenc}\\usepackage{tg${font#texgyre}}%" ;;
+esac
+export FONTPKG="$fontpkg"
 perl -ne '
   next if /^\s*\\DocumentMetadata\b/;
   next if /^\s*\\RequirePackage\{TailorSwiftBot_Nov_2026\}/;
@@ -34,6 +50,7 @@ perl -ne '
   print "\\xmpapertitle%\n" if /^\s*\\begin\{document\}/;
   if (/^\s*\\documentclass(\[[^]]*\])?\{ximera\}/) {
     print "\\usepackage{xmintent}\\usepackage{ximera-components}%\n";
+    print "$ENV{FONTPKG}\n" if $ENV{FONTPKG};
     # Ximera hides the title of a page (it is shown in course lists); a
     # paper shows its title and author(s) at the top: \xmpapertitle, put
     # right after \begin{document} (below), before an abstract that comes
