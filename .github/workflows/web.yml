@@ -139,6 +139,17 @@ jobs:
           printf '\n/* ---- web/paper.css ---- */\n' >> dist/ximera.css
           cat paper.css >> dist/ximera.css
 
+      # The paper's text font (\setmainfont in main.tex), which web-copy.sh
+      # leaves out: its files from TeX Live go on the site, as WOFF2, and the
+      # page's text uses them (web/fonts.sh). fontTools does the conversion;
+      # without it the .otf files are used.
+      - name: Add the paper's text font
+        run: |
+          sudo apt-get install -y -qq --no-install-recommends python3-fonttools python3-brotli >/dev/null 2>&1 \
+            || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-fonttools python3-brotli >/dev/null 2>&1; } \
+            || echo "fontTools not installed; the fonts stay .otf"
+          ./fonts.sh ../main.tex dist
+
       - name: Add the scripts
         run: cp -R static/. dist/
 
