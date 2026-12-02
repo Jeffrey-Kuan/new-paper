@@ -53,3 +53,12 @@ p.paper-pdf-link {
   font-weight: 400;
   margin-right: 0.4em;
 }
+
+/* A displayed formula that is still too wide after MathJax's line breaking
+   (MathJax does not break inside parentheses) scrolls sideways in its own
+   box, instead of making the whole page wider than the screen. */
+mjx-container[jax="CHTML"][display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
