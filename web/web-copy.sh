@@ -26,10 +26,14 @@ perl -ne '
   # page'"'"'s author field: write a comma instead.
   s/\s*\\\\\s*/, /g if /^\s*\\author\{/;
   print;
+  print "\\xmpapertitle%\n" if /^\s*\\begin\{document\}/;
   if (/^\s*\\documentclass(\[[^]]*\])?\{ximera\}/) {
     print "\\usepackage{xmintent}\\usepackage{ximera-components}%\n";
     # Ximera hides the title of a page (it is shown in course lists); a
-    # paper shows its title and author(s) at the top.
-    print "\\makeatletter\\providecommand{\\arXmaketitle}{\\ifdefined\\HCode\\ifvmode\\IgnorePar\\fi\\EndP\\HCode{<h1 class=\"paper-title\">}\\\@title\\HCode{</h1>}\\ifx\\\@author\\\@empty\\else\\HCode{<p class=\"paper-author\">}\\\@author\\HCode{</p>}\\fi\\fi\\maketitle}\\makeatother%\n";
+    # paper shows its title and author(s) at the top: \xmpapertitle, put
+    # right after \begin{document} (below), before an abstract that comes
+    # first in the source, as \arXmaketitle does in the PDF.
+    print "\\makeatletter\\newcommand{\\xmpapertitle}{\\ifdefined\\HCode\\ifvmode\\IgnorePar\\fi\\EndP\\HCode{<h1 class=\"paper-title\">}\\\@title\\HCode{</h1>}\\ifx\\\@author\\\@empty\\else\\HCode{<p class=\"paper-author\">}\\\@author\\HCode{</p>}\\fi\\fi}\\makeatother%\n";
+    print "\\providecommand{\\arXmaketitle}{\\maketitle}%\n";
   }
 ' "$src" > "$dest"
