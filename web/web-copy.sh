@@ -25,6 +25,11 @@ perl -ne '
   # A line break in \author (an affiliation line) would break the web
   # page'"'"'s author field: write a comma instead.
   s/\s*\\\\\s*/, /g if /^\s*\\author\{/;
+  # MathJax does not break a line that is too wide inside a multline, but
+  # it does inside an equation (web/intent.cfg turns line breaking on).
+  # An equation keeps the one number of a multline, and its \\ still
+  # starts a new line.
+  s/\\(begin|end)\{multline(\*?)\}/\\$1\{equation$2\}/g;
   print;
   print "\\xmpapertitle%\n" if /^\s*\\begin\{document\}/;
   if (/^\s*\\documentclass(\[[^]]*\])?\{ximera\}/) {
