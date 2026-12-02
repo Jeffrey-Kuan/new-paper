@@ -126,6 +126,14 @@ jobs:
         run: |
           find dist -name '*.html' -exec sed -i 's/\.image-environment img { width: unset; }//' {} +
 
+      # Each TikZ picture is put in the page as an <svg> with its own fonts
+      # and classes, all with the same names (cmr10, f2, ...); on one page
+      # they collide and letters take the wrong font. Give each picture's
+      # names an ending of their own (web/svg-names.pl).
+      - name: Keep each picture's fonts apart
+        run: |
+          find dist -name '*.html' -exec perl -0pi svg-names.pl {} +
+
       - name: Add the page's CSS
         run: |
           printf '\n/* ---- web/paper.css ---- */\n' >> dist/ximera.css
