@@ -57,7 +57,7 @@
 \def\xmlk@ifcsname#1#2\@nil{%
   \ifx\csname#1\expandafter\@firstoftwo\else\expandafter\@secondoftwo\fi}
 \def\xmlk@getkind\csname#1\endcsname#2#3\@nil{\def\xmlk@kind{#2}}
-\renewcommand{\ref}[1]{%
+\DeclareRobustCommand{\ref}[1]{%
   \begingroup
   \def\xmlk@text{#1}%
   \@ifundefined{r@#1}{}{%
