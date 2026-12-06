@@ -1118,43 +1118,51 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
   \begin{tikzpicture}[x=0.86cm, y=0.86cm,
       old/.style={very thick, dashed},
       new/.style={very thick},
+      mid/.style={thick, densely dashdotted},
       lab/.style={font=\footnotesize}]
-    % ---------------- Panel (a): the planes of z and w ----------------
     \begin{scope}
-      \draw[->] (-2.9,0) -- (5.9,0);
+      \begin{scope}
+        \clip (-2.866,-3.372) rectangle (4.552,3.372);
+        \fill[gray!25, even odd rule] (0.464,-3.372) -- (4.552,-3.372) -- (4.552,-2.111) -- (4.110,-1.747) -- (3.688,-1.410) -- (3.296,-1.105) -- (2.934,-0.833) -- (2.588,-0.584) -- (2.268,-0.364) -- (1.968,-0.170) -- (1.686,0.000) -- (1.968,0.170) -- (2.268,0.364) -- (2.588,0.584) -- (2.934,0.833) -- (3.296,1.105) -- (3.688,1.410) -- (4.110,1.747) -- (4.552,2.111) -- (4.552,3.372) -- (2.689,3.372) -- (0.460,3.372) -- (0.756,2.891) -- (0.888,2.660) -- (1.010,2.432) -- (1.119,2.213) -- (1.221,1.994) -- (1.310,1.783) -- (1.389,1.576) -- (1.460,1.370) -- (1.520,1.172) -- (1.570,0.974) -- (1.612,0.776) -- (1.644,0.582) -- (1.667,0.388) -- (1.681,0.198) -- (1.686,0.004) -- (1.682,0.001) -- (1.466,0.122) -- (1.231,0.240) -- (1.042,0.325) -- (0.856,0.396) -- (0.682,0.451) -- (0.514,0.490) -- (0.358,0.514) -- (0.211,0.521) -- (0.072,0.513) -- (-0.063,0.489) -- (-0.194,0.449) -- (-0.316,0.394) -- (-0.434,0.323) -- (-0.552,0.233) -- (-0.666,0.128) -- (-0.782,0.000) -- (-0.666,-0.128) -- (-0.552,-0.233) -- (-0.434,-0.323) -- (-0.316,-0.394) -- (-0.194,-0.449) -- (-0.063,-0.489) -- (0.072,-0.513) -- (0.211,-0.521) -- (0.358,-0.514) -- (0.514,-0.490) -- (0.682,-0.451) -- (0.856,-0.396) -- (1.042,-0.325) -- (1.231,-0.240) -- (1.466,-0.122) -- (1.682,-0.001) -- (1.686,-0.004) -- (1.681,-0.198) -- (1.667,-0.388) -- (1.645,-0.577) -- (1.613,-0.771) -- (1.572,-0.965) -- (1.522,-1.163) -- (1.462,-1.366) -- (1.392,-1.568) -- (1.313,-1.775) -- (1.224,-1.985) -- (1.127,-2.196) -- (1.018,-2.415) -- (0.778,-2.854) -- (0.464,-3.372) -- cycle;
+        \draw[gray, thin] (0.460,-3.372) -- (0.756,-2.891) -- (0.888,-2.660) -- (1.010,-2.432) -- (1.119,-2.213) -- (1.221,-1.994) -- (1.310,-1.783) -- (1.389,-1.576) -- (1.460,-1.370) -- (1.520,-1.172) -- (1.570,-0.974) -- (1.612,-0.776) -- (1.644,-0.582) -- (1.667,-0.388) -- (1.681,-0.198) -- (1.686,-0.004) -- (1.682,-0.001) -- (1.466,-0.122) -- (1.231,-0.240) -- (1.042,-0.325) -- (0.856,-0.396) -- (0.682,-0.451) -- (0.514,-0.490) -- (0.358,-0.514) -- (0.211,-0.521) -- (0.072,-0.513) -- (-0.063,-0.489) -- (-0.194,-0.449) -- (-0.316,-0.394) -- (-0.434,-0.323) -- (-0.552,-0.233) -- (-0.666,-0.128) -- (-0.782,0.000) -- (-0.666,0.128) -- (-0.552,0.233) -- (-0.434,0.323) -- (-0.316,0.394) -- (-0.194,0.449) -- (-0.063,0.489) -- (0.072,0.513) -- (0.211,0.521) -- (0.358,0.514) -- (0.514,0.490) -- (0.682,0.451) -- (0.856,0.396) -- (1.042,0.325) -- (1.231,0.240) -- (1.466,0.122) -- (1.682,0.001) -- (1.686,0.004) -- (1.681,0.198) -- (1.667,0.388) -- (1.644,0.582) -- (1.612,0.776) -- (1.570,0.974) -- (1.520,1.172) -- (1.460,1.370) -- (1.389,1.576) -- (1.310,1.783) -- (1.221,1.994) -- (1.119,2.213) -- (1.010,2.432) -- (0.888,2.660) -- (0.756,2.891) -- (0.460,3.372);
+        \draw[gray, thin] (4.552,2.111) -- (4.110,1.747) -- (3.688,1.410) -- (3.296,1.105) -- (2.934,0.833) -- (2.588,0.584) -- (2.268,0.364) -- (1.968,0.170) -- (1.686,0.000) -- (1.968,-0.170) -- (2.268,-0.364) -- (2.588,-0.584) -- (2.934,-0.833) -- (3.296,-1.105) -- (3.688,-1.410) -- (4.110,-1.747) -- (4.552,-2.111);
+      \end{scope}
+      \draw[thin] (-2.866,-3.372) rectangle (4.552,3.372);
+      \draw[gray] (-2.866,0) -- (4.552,0);
       \fill (0,0) circle (1.3pt);
-      \node[below] at (0,-0.08) {$0$};
-      % contours in the definition of L (dashed)
-      \draw[old,-{Stealth[length=2.5mm]}] (-2.8,0) -- (-1.2,0);
-      \draw[old] (-1.2,0) -- (0,0);
-      \node[above, lab] at (-1.6,0.08) {$w\in(-\infty,0]$};
-      \draw[old,-{Stealth[length=2.5mm]}] (0.6,-2.5) -- (0.6,-1.0);
-      \draw[old] (0.6,-1.0) -- (0.6,2.5);
-      \node[left, lab] at (0.55,-2.1) {$\delta+\ii\mathbb{R}$};
-      % contours after Lemma lem:contours (solid)
-      \draw[new,-{Stealth[length=2.5mm]}] (0.73,-1.94) -- (2.06,-0.97);
-      \draw[new] (2.06,-0.97) -- (3.4,0);
-      \draw[new,-{Stealth[length=2.5mm]}] (3.4,0) -- (2.06,0.97);
-      \draw[new] (2.06,0.97) -- (0.73,1.94);
-      \node[above, lab] at (1.55,1.5) {$\mathcal{C}_w$};
-      \draw[new,-{Stealth[length=2.5mm]}] (4.9,-2.25) -- (4.25,-1.13);
-      \draw[new] (4.25,-1.13) -- (3.6,0);
-      \draw[new,-{Stealth[length=2.5mm]}] (3.6,0) -- (4.25,1.13);
-      \draw[new] (4.25,1.13) -- (4.9,2.25);
-      \node[right, lab] at (4.6,1.55) {$\mathcal{C}_z$};
-      \node[font=\scriptsize] at (4.05,0) {$\times$};
-      % window around chi
-      \draw[thin] (3.0,-0.5) rectangle (4.4,0.5);
-      \fill (3.5,0) circle (1.3pt);
-      \draw[thin] (3.4,-0.5) -- (3.05,-1.15);
-      \node[below, lab] at (3.0,-1.1) {$\chi=\frac{\tau}{3}$};
-      \node[lab] at (1.5,-3.2) {(a) the $z$-- and $w$--planes};
+      \node[lab] at (0.47,-0.3) {$0$};
+      \draw[mid,-{Stealth[length=2.2mm]}] (-2.866,-0.24) -- (-1.9,-0.24);
+      \draw[mid] (-1.9,-0.24) -- (0,-0.24) arc [start angle=-90, end angle=90, radius=0.24] -- (-0.9,0.24);
+      \draw[mid,-{Stealth[length=2.2mm]}] (-0.9,0.24) -- (-1.9,0.24);
+      \draw[mid] (-1.9,0.24) -- (-2.866,0.24);
+      \node[below, lab] at (-2.2,-0.3) {$\mathcal{C}_0$};
+      \draw[old,-{Stealth[length=2.5mm]}] (-2.866,0) -- (-1.3,0);
+      \draw[old] (-1.3,0) -- (0,0);
+      \node[above, lab] at (-1.75,0.28) {$w\in(-\infty,0]$};
+      \draw[old,-{Stealth[length=2.5mm]}] (0.14,-3.372) -- (0.14,-1.9);
+      \draw[old] (0.14,-1.9) -- (0.14,3.372);
+      \node[left, lab] at (0.1,-2.9) {$\delta+\ii\mathbb{R}$};
+      \draw[new,-{Stealth[length=2.5mm]}] (-2.702,-3.115) -- (-0.558,-1.558);
+      \draw[new] (-0.558,-1.558) -- (1.586,0);
+      \draw[new,-{Stealth[length=2.5mm]}] (1.586,0) -- (-0.558,1.558);
+      \draw[new] (-0.558,1.558) -- (-2.702,3.115);
+      \node[above right, lab] at (-1.458,2.108) {$\mathcal{C}_w$};
+      \draw[new,-{Stealth[length=2.5mm]}] (3.641,-3.248) -- (2.704,-1.624);
+      \draw[new] (2.704,-1.624) -- (1.766,0);
+      \draw[new,-{Stealth[length=2.5mm]}] (1.766,0) -- (2.704,1.624);
+      \draw[new] (2.704,1.624) -- (3.641,3.248);
+      \node[right, lab] at (3.253,2.224) {$\mathcal{C}_z$};
+      \node[font=\scriptsize] at (1.956,0) {$\times$};
+      \fill (1.686,0) circle (1.3pt);
+      \draw[thin] (1.266,-0.36) rectangle (2.106,0.36);
+      \draw[thin] (1.486,-0.36) -- (1.236,-1.15);
+      \node[below, lab] at (1.186,-1.1) {$\chi=\frac{\tau}{3}$};
+      \node[lab] at (0.843,-3.922) {(a) the $z$-- and $w$--planes};
     \end{scope}
-    % ---------------- zoom lines ----------------
-    \draw[densely dotted] (4.4,0.5) -- (7.4,2.6);
-    \draw[densely dotted] (4.4,-0.5) -- (7.4,-2.6);
+    \draw[densely dotted] (2.106,0.36) -- (5.552,2.6);
+    \draw[densely dotted] (2.106,-0.36) -- (5.552,-2.6);
     % ---------------- Panel (b): the planes of zeta and omega ----------------
-    \begin{scope}[shift={(10.9,0)}]
+    \begin{scope}[shift={(9.052,0)}]
       \begin{scope}
         \clip (-3.5,-2.6) rectangle (3.6,2.6);
         \foreach \a in {30,150,270}
@@ -1186,14 +1194,15 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
       % pole
       \node[font=\scriptsize] at (2.5,0) {$\times$};
       \node[below, lab] at (2.5,-0.1) {$\mathfrak{b}$};
-      \node[lab] at (0,-3.2) {(b) the $\zeta$-- and $\omega$--planes};
+      \node[lab] at (0,-3.922) {(b) the $\zeta$-- and $\omega$--planes};
     \end{scope}
   \end{tikzpicture}
-  \xmalt{Two panels. Panel a shows the complex plane of the variables $z$ and $w$, with the real axis horizontal and the origin marked. Two dashed contours are the contours in the definition of the kernel $L$: the negative real axis, traversed to the right, for $w$, and a vertical line $\delta+\ii\mathbb{R}$ just to the right of the origin, traversed upward, for $z$. Two solid contours are the contours after Lemma lem:contours. Both start near the point $\chi=\tau/3$, which is far to the right of the origin on the positive real axis. The contour $\mathcal{C}_w$ consists of two rays going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$, and the contour $\mathcal{C}_z$ consists of two rays going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$; both are traversed upward. The pole $\gamma'$ is marked by a cross on the real axis just to the right of the starting point of $\mathcal{C}_z$. The point $\chi$ is marked by a dot; it is the double critical point of the phase. A small rectangle is drawn around it, and dotted lines join it to panel b, which is a magnification of the rectangle. Panel b shows the plane of the variables $\zeta$ and $\omega$, where $z=\chi+\mu\zeta$ and $w=\chi+\mu\omega$. The origin, which corresponds to $z=\chi$, is marked by a dot without a label. Six lines through the origin, at angles $\pi/6$, $\pi/2$, $5\pi/6$, $7\pi/6$, $3\pi/2$ and $11\pi/6$, divide the plane into six sectors, and the three sectors in which the real part of $\zeta^3$ is negative are shaded: the sector containing the direction $\pi/3$, the sector containing the direction $-\pi/3$, and the sector containing the negative real axis. On the real axis, from left to right, are the point $y_0$, the origin, the point $x_0$ and the pole $\mathfrak{b}$, marked by a cross. The contour $\Sigma_\omega$ consists of the two rays from $y_0$ at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Sigma_\zeta$ consists of the two rays from $x_0$ at angles $\pi/3$ and $-\pi/3$, both traversed upward. So $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$. The rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, and the rays of $\Sigma_\omega$ run off to infinity inside unshaded sectors.}
+  \xmalt{Two panels. Panel a shows the complex plane of the variables $z$ and $w$, with the real axis horizontal and the origin marked. Two dashed contours are the contours in the definition of the kernel $L$: the negative real axis, traversed to the right, for $w$, and a vertical line $\delta+\ii\mathbb{R}$ just to the right of the origin, traversed upward, for $z$. A dash-dotted contour, labelled $\mathcal{C}_0$, is the intermediate contour in the proof of Lemma lem:contours: it is a hairpin around the negative real axis, coming in from the left just below the axis, turning around the origin, and going back out to the left just above the axis. Two solid contours are the contours after Lemma lem:contours. Both start near the point $\chi=\tau/3$, which is far to the right of the origin on the positive real axis. The contour $\mathcal{C}_w$ consists of two rays going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$, and the contour $\mathcal{C}_z$ consists of two rays going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$; both are traversed upward. The pole $\gamma'$ is marked by a cross on the real axis just to the right of the starting point of $\mathcal{C}_z$. The point $\chi$ is marked by a dot; it is the double critical point of the phase $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$. The region where the real part of $\phi(z)-\phi(\chi)$ is negative is shaded. It has three parts, which all touch the point $\chi$: a bounded part shaped like a teardrop, which contains the origin and has its tip at $\chi$, and two unbounded parts, one going up and to the right from $\chi$ and one going down and to the right. The rays of $\mathcal{C}_z$ lie inside the two unbounded shaded parts, and the rays of $\mathcal{C}_w$ lie in the unshaded region, passing above and below the teardrop. The dashed vertical line crosses the teardrop near the origin and lies in the unshaded region above and below it; the dashed negative real axis is in the unshaded region except near the origin. A small rectangle is drawn around it, and dotted lines join it to panel b, which is a magnification of the rectangle. Panel b shows the plane of the variables $\zeta$ and $\omega$, where $z=\chi+\mu\zeta$ and $w=\chi+\mu\omega$. The origin, which corresponds to $z=\chi$, is marked by a dot without a label. Six lines through the origin, at angles $\pi/6$, $\pi/2$, $5\pi/6$, $7\pi/6$, $3\pi/2$ and $11\pi/6$, divide the plane into six sectors, and the three sectors in which the real part of $\zeta^3$ is negative are shaded: the sector containing the direction $\pi/3$, the sector containing the direction $-\pi/3$, and the sector containing the negative real axis. On the real axis, from left to right, are the point $y_0$, the origin, the point $x_0$ and the pole $\mathfrak{b}$, marked by a cross. The contour $\Sigma_\omega$ consists of the two rays from $y_0$ at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Sigma_\zeta$ consists of the two rays from $x_0$ at angles $\pi/3$ and $-\pi/3$, both traversed upward. So $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$. The rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, and the rays of $\Sigma_\omega$ run off to infinity inside unshaded sectors.}
   \end{image}
-  \caption{The contours in the proof of Theorem \ref{thm:BBP}. Dashed: the contours in \eqref{eq:inlierkernel}. Solid: the contours $\mathcal{C}_w$ and $\mathcal{C}_z$ of Lemma \ref{lem:contours}, which pass near the double critical point $\chi=\tau/3$ of the phase. Panel (b) is panel (a) magnified near $\chi$ by the factor $1/\mu$, in the variables $z=\chi+\mu\zeta$, $w=\chi+\mu\omega$, so that $\chi$ becomes the origin, the point where the six lines meet. The sectors where $\Re\zeta^3<0$ are shaded: the rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, where $e^{\zeta^3/3}$ decays, and the rays of $\Sigma_\omega$ inside unshaded sectors, where $e^{-\omega^3/3}$ decays.}
+  \caption{The contours in the proof of Theorem \ref{thm:BBP}. Dashed: the contours in \eqref{eq:inlierkernel}. Dash--dotted: the contour $\mathcal{C}_0$ around the cut, from the proof of Lemma \ref{lem:contours}, which replaces the negative real axis and is then opened up into $\mathcal{C}_w$. Solid: the contours $\mathcal{C}_w$ and $\mathcal{C}_z$ of Lemma \ref{lem:contours}, which pass near the double critical point $\chi=\tau/3$ of the phase. Panel (b) is panel (a) magnified near $\chi$ by the factor $1/\mu$, in the variables $z=\chi+\mu\zeta$, $w=\chi+\mu\omega$, so that $\chi$ becomes the origin, the point where the six lines meet. In panel (a) the shaded region is where $\Re\big(\phi(z)-\phi(\chi)\big)<0$, for $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$; near $\chi$ it becomes the three shaded sectors of panel (b), where $\Re\zeta^3<0$. The contours $\mathcal{C}_z$ and $\Sigma_\zeta$ lie in the shaded region and the contours $\mathcal{C}_w$ and $\Sigma_\omega$ in the unshaded region, away from their starting points: the rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, where $e^{\zeta^3/3}$ decays, and the rays of $\Sigma_\omega$ inside unshaded sectors, where $e^{-\omega^3/3}$ decays.}
   \label{Fig:BBPzoom}
 \end{figure}
+
 
 
 
