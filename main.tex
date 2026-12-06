@@ -351,7 +351,26 @@ By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi
 \end{enumerate}
 The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $[-1,1]$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
 
+\subsubsection{The BBP Kernel}
 
+For $b\in\mathbb{R}$ and $\sigma_1,\sigma_2,s_1,s_2\in\mathbb{R}$ define
+\begin{multline}\label{eq:limit}
+\mathcal{A}^{r,b}(\sigma_1,s_1;\sigma_2,s_2)
+= -\mathbf{1}_{\sigma_2>\sigma_1}\,G_{\sigma_2-\sigma_1}(s_1,s_2)\\
++\frac{1}{(2\pi\ii)^2}\int_{\Sigma_\zeta}d\zeta\int_{\Sigma_\omega}d\omega\;
+\frac{e^{(\zeta-\sigma_1)^3/3-s_1(\zeta-\sigma_1)}}{e^{(\omega-\sigma_2)^3/3-s_2(\omega-\sigma_2)}}
+\left(\frac{\omega-b}{\zeta-b}\right)^{r}\frac{1}{\zeta-\omega},
+\end{multline}
+where
+\[
+G_{\Delta}(s_1,s_2)=\frac{1}{\sqrt{4\pi\Delta}}\exp\Big(-\frac{(s_1-s_2)^2}{4\Delta}-\frac{\Delta(s_1+s_2)}{2}+\frac{\Delta^3}{12}\Big),
+\]
+and, for real numbers $y_0<x_0<b$,
+\[
+\Sigma_\zeta=\{x_0+\rho e^{\pm \ii\pi/3}:\rho\ge0\},\qquad
+\Sigma_\omega=\{y_0+\rho e^{\pm 4\pi \ii/5}:\rho\ge0\},
+\]
+both oriented from the lower half--plane to the upper half--plane. So $\Sigma_\zeta$ passes to the left of $b$, and $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$. The integral converges absolutely because $\re\zeta^3\to-\infty$ on $\Sigma_\zeta$ and $\re\omega^3\to+\infty$ on $\Sigma_\omega$, and it does not depend on $x_0,y_0$. (The rays of $\Sigma_\omega$ may be rotated to any direction $e^{\pm \ii\theta}$ with $\pi/2<\theta<5\pi/6$; the direction $4\pi/5$ is the one used in the proof.)
 
 \section{Results and Proofs}
 
