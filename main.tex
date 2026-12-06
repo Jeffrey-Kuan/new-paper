@@ -1015,6 +1015,166 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   $$
   and taking the $m\times m$ determinant proves Theorem \ref{thm:Jacobi}.
   
+  
+  \subsection{Proof of Theorem \ref{thm:BBP}}\label{Pf-BBP}
+  
+  
+Throughout the proof, write
+\begin{equation}\label{bbp:relations}
+\chi=\frac{\tau}{3},\qquad \chi_i=\frac{\tau_i}{3}=\chi+\mu\,\vartheta_i,\qquad\text{so that}\qquad \mu^3=\frac{4\chi}{3},\qquad \mu\,\Theta=4\chi^2,\qquad X_i=4\chi_i^3-\Theta\,\xi_i ,
+\end{equation}
+and let
+$$
+\phi_i(z)=\frac{z^2}{2}-\tau_i z+2\sqrt{X_i z},\qquad\text{so that}\qquad \mathfrak{h}_i=(X_i\chi_i)^{-\alpha/2}\,e^{\phi_i(\chi_i)} .
+$$
+The proof has the same structure as the proof of Theorem \ref{thm:paths}: the contours are moved to pass through a critical point, which is now a double critical point at $\chi$, and the integrand is expanded there. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which first has to be replaced by a contour that can be moved.
+
+\subsubsection{The contours}
+
+Let $K_\alpha$ be the modified Bessel function of the second kind and let $H^{(1)}_\alpha,H^{(2)}_\alpha$ be the Hankel functions. For $Y>0$ let
+$$
+\mathfrak{k}_Y(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus(-\infty,0],
+$$
+with principal branches.
+
+\begin{lemma}\label{lem:jump}
+For $y>0$ and $Y>0$,
+$$
+Y^{\alpha}y^{\alpha}\,\widetilde{I}_\alpha(-Yy)=\frac{\ii}{\pi}\,Y^{\alpha/2}\Big(\mathfrak{k}_Y(-y+\ii 0)-\mathfrak{k}_Y(-y-\ii 0)\Big).
+$$
+\end{lemma}
+
+\begin{proof}
+Since $\widetilde{I}_\alpha(-v)=v^{-\alpha/2}\mathcal{J}_\alpha(2\sqrt v)$, the left side is $Y^{\alpha/2}y^{\alpha/2}\mathcal{J}_\alpha(v)$ with $v=2\sqrt{Yy}$. At $w=-y+\ii0$ we have $\sqrt{w}=\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{\ii\alpha\pi/2}$; at $w=-y-\ii0$ we have $\sqrt w=-\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{-\ii\alpha\pi/2}$. The connection formulas
+$K_\alpha(\ii v)=-\frac{\pi \ii}{2}e^{-\ii\alpha\pi/2}H^{(2)}_\alpha(v)$ and $K_\alpha(-\ii v)=\frac{\pi \ii}{2}e^{\ii\alpha\pi/2}H^{(1)}_\alpha(v)$ \cite[Section 3.7]{Watson} give
+$$
+\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)=-\frac{\pi \ii}{2}\,y^{\alpha/2}\big(H^{(2)}_\alpha(v)+H^{(1)}_\alpha(v)\big)=-\pi \ii\,y^{\alpha/2}\mathcal{J}_\alpha(v).
+$$
+\end{proof}
+
+\begin{lemma}\label{lem:contours}
+Let $X,Y>0$, $\tau_1,\tau_2\in\mathbb{R}$, $\gamma'>0$, and let $0<\mathfrak{p}_w<\mathfrak{p}_z<\gamma'$. Put
+$$
+\mathcal{C}_z=\{\mathfrak{p}_z+\varrho e^{\pm \ii\pi/3}:\varrho\ge0\},\qquad \mathcal{C}_w=\{\mathfrak{p}_w+\varrho e^{\pm 4\pi \ii/5}:\varrho\ge0\},
+$$
+both oriented from the lower half--plane to the upper half--plane. Then the double integral in \eqref{eq:inlierkernel}, including the factor $\frac{1}{2\pi \ii}$, equals
+\begin{equation}\label{bbp:deformed}
+-\frac{Y^{\alpha/2}}{2\pi^2}\int_{\mathcal{C}_z}dz\int_{\mathcal{C}_w}dw\;\mathfrak{k}_Y(w)\,\widetilde{I}_\alpha(Xz)\,
+\frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
+\left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $|\widetilde{I}_\alpha(Xz)|\le Ce^{2\sqrt{X|z|}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le|\arg z|\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
+
+\underline{The $w$--contour.} Fix $z\in\mathcal{C}_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\mathcal{C}_z$. By Lemma \ref{lem:jump}, with $w=-y$,
+\begin{align*}
+\int_{-\infty}^0Y^\alpha|w|^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
+&=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\mathcal{C}_0}\mathfrak{k}_Y(w)g(w)\,dw,
+\end{align*}
+where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(|w|^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le|\arg w|\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
+\end{proof}
+
+Fix $y_0<x_0<\mathfrak{b}$ and apply Lemma \ref{lem:contours} with $\mathfrak{p}_z=\chi+\mu x_0$ and $\mathfrak{p}_w=\chi+\mu y_0$, which is allowed for $\tau$ large. The change of variables is
+\begin{equation}\label{bbp:subst}
+z=\chi+\mu\,\zeta,\qquad w=\chi+\mu\,\omega ,
+\end{equation}
+under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zeta$ and $\Sigma_\omega$ of \eqref{eq:limit}. The following hold exactly:
+\begin{equation}\label{bbp:exact}
+\frac{w-\gamma'}{z-\gamma'}=\frac{\omega-\mathfrak{b}}{\zeta-\mathfrak{b}},\qquad \frac{dz\,dw}{z-w}=\mu\,\frac{d\zeta\,d\omega}{\zeta-\omega},\qquad z-\chi_1=\mu(\zeta-\vartheta_1),\qquad w-\chi_2=\mu(\omega-\vartheta_2).
+\end{equation}
+
+\subsubsection{The phase}
+Write
+\begin{equation}\label{bbp:eps}
+\sqrt{X_i}=2\chi_i^{3/2}-\varepsilon_i,\qquad\text{so that}\qquad \varepsilon_i=\frac{\Theta\,\xi_i}{4\chi_i^{3/2}}+O(\tau^{-7/6})=\frac{\Theta\,\xi_i}{4\chi^{3/2}}\big(1+O(\tau^{-2/3})\big)+O(\tau^{-7/6}),
+\end{equation}
+which follows from $X_i=4\chi_i^3-\Theta\xi_i$ and $\Theta^2\chi_i^{-9/2}=O(\tau^{-7/6})$. In particular $\varepsilon_i=O(\tau^{1/6})$. Since $\tau_i=3\chi_i$,
+\begin{align*}
+\phi_i(\chi_i)&=\tfrac32\chi_i^2-2\chi_i^{1/2}\varepsilon_i, &
+\phi_i'(\chi_i)&=\chi_i-3\chi_i+\sqrt{X_i}\,\chi_i^{-1/2}=-\varepsilon_i \chi_i^{-1/2},\\
+\phi_i''(\chi_i)&=1-\tfrac12\sqrt{X_i}\,\chi_i^{-3/2}=\tfrac12\varepsilon_i\chi_i^{-3/2}, &
+\phi_i'''(\chi_i)&=\tfrac34\sqrt{X_i}\,\chi_i^{-5/2}=\tfrac{3}{2\chi_i}-\tfrac34\varepsilon_i\chi_i^{-5/2},
+\end{align*}
+and $\phi_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $|z-\chi_i|\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a double critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
+$$
+\phi_i(\chi_i+\mu\varsigma)-\phi_i(\chi_i)=-\frac{\mu\,\varepsilon_i}{\chi_i^{1/2}}\,\varsigma+\frac{\mu^2\varepsilon_i}{4\chi_i^{3/2}}\,\varsigma^2+\frac{\mu^3}{4\chi_i}\,\varsigma^3+O(\tau^{-2/3})
+\ \longrightarrow\ \frac{\varsigma^3}{3}-\xi_i\varsigma ,
+$$
+because $\mu\,\varepsilon_i\chi_i^{-1/2}\to \mu\,\Theta\,\xi_i/(4\chi^2)=\xi_i$, $\mu^2\varepsilon_i\chi_i^{-3/2}=O(\tau^{-2/3})$ and $\mu^3/(4\chi_i)\to\frac13$. With \eqref{bbp:exact}, for fixed $\zeta$ and $\omega$,
+\begin{equation}\label{bbp:phase}
+e^{\phi_1(z)-\phi_1(\chi_1)}\to e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta_1)},\qquad e^{-\phi_2(w)+\phi_2(\chi_2)}\to e^{-(\omega-\vartheta_2)^3/3+\xi_2(\omega-\vartheta_2)} .
+\end{equation}
+
+\subsubsection{The Bessel factors}
+On $\mathcal{C}_z$ we have $|\arg z|<\pi/3$ and $|X_1z|\to\infty$ uniformly, so
+$$
+\widetilde{I}_\alpha(X_1z)=(X_1z)^{-\alpha/2}I_\alpha\big(2\sqrt{X_1z}\big)=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{X_1z}}\,(1+o(1)).
+$$
+On $\mathcal{C}_w$ we have $|\arg w|<4\pi/5$ and $|w|\ge \mathfrak{p}_w\sin(\pi/5)$, so $|X_2w|\to\infty$ uniformly and
+$$
+\mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
+$$
+Both are the standard expansions for large argument \cite[Section 7.23]{Watson}, which are uniform in closed subsectors of $|\arg v|<\pi/2$ for $I_\alpha(v)$ and of $|\arg v|<3\pi/2$ for $K_\alpha(v)$. Hence
+\begin{align}
+\widetilde{I}_\alpha(X_1z)\,e^{z^2/2-\tau_1z}&=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{\phi_1(z)}\,(1+o(1)),\label{bbp:zfactor}\\
+\mathfrak{k}_{X_2}(w)\,e^{-w^2/2+\tau_2w}&=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-\phi_2(w)}\,(1+o(1)).\label{bbp:wfactor}
+\end{align}
+For fixed $\zeta,\omega$ the algebraic factors may be evaluated at $z=\chi_1$, $w=\chi_2$, up to $1+o(1)$.
+
+\subsubsection{The double integral}
+Insert \eqref{bbp:exact}, \eqref{bbp:phase}, \eqref{bbp:zfactor} and \eqref{bbp:wfactor} in \eqref{bbp:deformed}, with $X=X_1$ and $Y=X_2$. The integrand in the variables $\zeta,\omega$ converges pointwise, and the double integral in \eqref{eq:inlierkernel} equals
+$$
+-\frac{X_2^{\alpha/2}}{2\pi^2}\cdot\frac{(X_1\chi_1)^{-\alpha/2-1/4}}{2\sqrt\pi}\cdot\frac{\sqrt\pi}{2}\chi_2^{\alpha/2}(X_2\chi_2)^{-1/4}\cdot e^{\phi_1(\chi_1)-\phi_2(\chi_2)}\cdot \mu\,\big(\mathcal{I}+o(1)\big),
+$$
+$$
+\mathcal{I}=\int_{\Sigma_\zeta}d\zeta\int_{\Sigma_\omega}d\omega\;
+\frac{e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta_1)}}{e^{(\omega-\vartheta_2)^3/3-\xi_2(\omega-\vartheta_2)}}
+\left(\frac{\omega-\mathfrak{b}}{\zeta-\mathfrak{b}}\right)^{r}\frac{1}{\zeta-\omega}.
+$$
+Since $-\frac{1}{8\pi^2}=\frac12\cdot\frac{1}{(2\pi \ii)^2}$, this is
+$$
+\frac{\mathfrak{h}_1}{\mathfrak{h}_2}\cdot\frac{\mu}{2}\,(X_1\chi_1X_2\chi_2)^{-1/4}\Big(\frac{1}{(2\pi \ii)^2}\,\mathcal{I}+o(1)\Big),
+$$
+and $X_i\chi_i=4\chi^4(1+o(1))$ together with \eqref{bbp:relations} gives $\frac{\mu}{2}(X_1\chi_1X_2\chi_2)^{-1/4}=\frac{\mu}{4\chi^2}(1+o(1))=\frac{1}{\Theta}(1+o(1))$. So $\Theta\,(\mathfrak{h}_2/\mathfrak{h}_1)$ times the double integral in \eqref{eq:inlierkernel} tends to the double integral in \eqref{eq:limit}.
+
+The exchange of limit and integration requires majorants on $\mathcal{C}_z\times\mathcal{C}_w$, which we do not write out, as in the proofs of Theorems \ref{thm:paths} and \ref{thm:Jacobi}.
+
+\subsubsection{The single term}
+Let $\tau_2>\tau_1$, that is $\vartheta:=\vartheta_2-\vartheta_1>0$, and put $\mathfrak{t}=(\tau_2-\tau_1)/2=\frac32(\chi_2-\chi_1)=\frac32\mu\vartheta$. Since $\sqrt{X_1X_2}/\mathfrak{t}\to\infty$ and $I_\alpha(v)=e^{v}(2\pi v)^{-1/2}(1+o(1))$,
+$$
+p^\alpha_{\mathfrak{t}}(X_1,X_2)=\Big(\frac{X_2}{X_1}\Big)^{\alpha/2}\frac{(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\exp\Big(-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}\Big)(1+o(1)).
+$$
+Therefore
+$$
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,p^\alpha_{\mathfrak{t}}(X_1,X_2)=\Big(\frac{\chi_1}{\chi_2}\Big)^{\alpha/2}\frac{\Theta\,(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\;e^{\mathcal{E}}\,(1+o(1)),\qquad
+\mathcal{E}=\phi_2(\chi_2)-\phi_1(\chi_1)-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}.
+$$
+\underline{The prefactor.} The factor $(\chi_1/\chi_2)^{\alpha/2}$ tends to $1$. By \eqref{bbp:relations}, $\Theta(X_1X_2)^{-1/4}=\frac{\Theta}{2\chi^{3/2}}(1+o(1))=\frac{2\chi^{1/2}}{\mu}(1+o(1))$, and $8\pi \mathfrak{t}=12\pi \mu\vartheta$, so the prefactor tends to
+$2\chi^{1/2}\mu^{-3/2}(12\pi\vartheta)^{-1/2}=\sqrt{3}\,(12\pi\vartheta)^{-1/2}=(4\pi\vartheta)^{-1/2}$, using $\chi^{1/2}\mu^{-3/2}=\sqrt3/2$.
+
+\underline{The exponent.} Let $\upsilon_i=\chi_i^{1/2}$. By \eqref{bbp:eps}, $\phi_i(\chi_i)=\frac32\upsilon_i^4-2\upsilon_i\varepsilon_i$, $\sqrt{X_1}-\sqrt{X_2}=-2(\upsilon_2^3-\upsilon_1^3)-(\varepsilon_1-\varepsilon_2)$ and $2\mathfrak{t}=3(\upsilon_2^2-\upsilon_1^2)$. Expanding the square, $\mathcal{E}=\mathcal{E}_0+\mathcal{E}_1+\mathcal{E}_2$ with
+\begin{align*}
+\mathcal{E}_0&=\frac32(\upsilon_2^4-\upsilon_1^4)-\frac{4(\upsilon_2^3-\upsilon_1^3)^2}{3(\upsilon_2^2-\upsilon_1^2)}=\frac{(\upsilon_2-\upsilon_1)^3\,(\upsilon_1^2+4\upsilon_1\upsilon_2+\upsilon_2^2)}{6(\upsilon_1+\upsilon_2)},\\
+\mathcal{E}_1&=2\upsilon_1\varepsilon_1-2\upsilon_2\varepsilon_2-\frac{4(\upsilon_2^3-\upsilon_1^3)(\varepsilon_1-\varepsilon_2)}{3(\upsilon_2^2-\upsilon_1^2)}=-\frac{2(\upsilon_2-\upsilon_1)}{3(\upsilon_1+\upsilon_2)}\Big((\upsilon_1+2\upsilon_2)\varepsilon_1+(2\upsilon_1+\upsilon_2)\varepsilon_2\Big),\\
+\mathcal{E}_2&=-\frac{(\varepsilon_1-\varepsilon_2)^2}{3(\upsilon_2^2-\upsilon_1^2)} .
+\end{align*}
+For $\mathcal{E}_0$ we used the identity
+$9(\upsilon_1^2+\upsilon_2^2)(\upsilon_1+\upsilon_2)^2-8(\upsilon_1^2+\upsilon_1\upsilon_2+\upsilon_2^2)^2=(\upsilon_1^2+4\upsilon_1\upsilon_2+\upsilon_2^2)(\upsilon_2-\upsilon_1)^2$. Now $\upsilon_2-\upsilon_1=(\chi_2-\chi_1)/(\upsilon_1+\upsilon_2)=\frac{\mu\vartheta}{2\chi^{1/2}}(1+o(1))$ and $\upsilon_i=\chi^{1/2}(1+o(1))$, so by \eqref{bbp:relations} and \eqref{bbp:eps}
+\begin{align*}
+\mathcal{E}_0&\to\frac{\mu^3\vartheta^3}{8\chi^{3/2}}\cdot\frac{6\chi}{12\chi^{1/2}}=\frac{\mu^3\vartheta^3}{16\chi}=\frac{\vartheta^3}{12},\\
+\mathcal{E}_1&\to-\frac{\mu\vartheta}{2\chi^{1/2}}\cdot\frac{\Theta(\xi_1+\xi_2)}{4\chi^{3/2}}=-\frac{\mu\,\Theta}{8\chi^2}\,\vartheta(\xi_1+\xi_2)=-\frac{\vartheta(\xi_1+\xi_2)}{2},\\
+\mathcal{E}_2&\to-\frac{\Theta^2(\xi_1-\xi_2)^2}{16\chi^3}\cdot\frac{1}{3\mu\vartheta}=-\frac{\chi}{3\mu^3}\cdot\frac{(\xi_1-\xi_2)^2}{\vartheta}=-\frac{(\xi_1-\xi_2)^2}{4\vartheta}.
+\end{align*}
+For the error terms: in $\mathcal{E}_0$ the relative error is $O(\tau^{-2/3})$; in $\mathcal{E}_1$ the factor $\upsilon_2-\upsilon_1=O(\tau^{-1/6})$ multiplies $\varepsilon_i=O(\tau^{1/6})$; in $\mathcal{E}_2$, $\varepsilon_1-\varepsilon_2=\frac{\Theta(\xi_1-\xi_2)}{4\chi^{3/2}}+O(\tau^{-1/2})$ and $\upsilon_2^2-\upsilon_1^2=\mu\vartheta$. Hence
+$$
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,p^\alpha_{(\tau_2-\tau_1)/2}(X_1,X_2)\to \mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2),
+$$
+which is the first term of \eqref{eq:limit}. Together with the limit of the double integral, this proves Theorem \ref{thm:BBP}.
+
+
+  
 \begin{thebibliography}{99}
 
 
