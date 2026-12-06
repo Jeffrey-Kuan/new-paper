@@ -38,7 +38,7 @@ Accessibility Statement: a \href{https://go.osu.edu/hard-edge-inliers}{webpage v
 \begin{abstract}
 We define a new correlation kernel, which is the multi--time kernel for the hard--edge Pearcey process with inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
 
-When $\tau\rightarrow\infty$, this kernel degenerates to a special case of a kernel by Borodin-Pech\'{e}. This latter theorem generalizes an open problem stated by Forrester and Liu.
+As $\tau\to+\infty$, with the inlier parameter scaled appropriately, this kernel degenerates to a special case of the extended Airy kernel with parameters of Borodin and P'ech'e. This answers a case of an open problem of Forrester and Liu, and extends it to several times and to inliers.
 \end{abstract}
 
 \arXmaketitle
@@ -116,6 +116,7 @@ With those two approaches, one would expect that a multi--time hard--edge Pearce
 
 The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown below in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
+
 \begin{figure}[h!]
 \begin{image}
 \begin{tikzpicture}[
@@ -129,13 +130,15 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
   \node[pre] (P) at (-4.4,3.6) {kernel of $n$ nonintersecting squared Bessel paths with general endpoints\\ finite $n$, two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{KT}};
   \node[pre] (J) at (4.4,3.6) {kernel of the Jacobi growth process\\ finite time, all levels, \mbox{$a,b>-1$}\\ \cite{CK}};
   \node[new] (L) at (0,0) {$L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)$\\ two times, \mbox{$\alpha>-1$}, $r$ inliers\\ (this paper)};
-  \node[box] (DV) at (-4.2,-3.2) {hard--edge Pearcey process\\ two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{CK}};
-  \node[box] (FL) at (4.2,-3.2) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{FL}};
-  \node[box] (BK) at (-5.4,-6.6) {symmetric Pearcey process\\ two times, \mbox{$\alpha=-\frac12$}\\ \cite{BoKu}};
-  \node[box] (HEP) at (0,-6.6) {hard--edge Pearcey kernel\\ one time, \mbox{$\alpha>-1$}\\ \cite{DF}, \cite{KMW2}};
-  \node[box] (ADvMV) at (5.4,-6.6) {even part of the Pearcey kernel with inliers\\ one time, \mbox{$\alpha=-\frac12$}\\ \cite{ADvMV}};
+  \node[box] (DV) at (-4.75,-3.9) {hard--edge Pearcey process\\ two times, \mbox{$\alpha>-1$}\\ \cite{DV}, \cite{CK}};
+  \node[box] (FL) at (4.75,-3.9) {hard--edge Pearcey kernel with inliers\\ one time, \mbox{$\alpha>-1$}\\ \cite{FL}};
+  \node[box, text width=3.5cm] (BP) at (0,-3.9) {extended Airy kernel with parameters\\ two times, $r$ parameters\\ \cite{BP}, \cite{BBP}};
+  \node[box] (BK) at (-5.4,-7.3) {symmetric Pearcey process\\ two times, \mbox{$\alpha=-\frac12$}\\ \cite{BoKu}};
+  \node[box] (HEP) at (0,-7.3) {hard--edge Pearcey kernel\\ one time, \mbox{$\alpha>-1$}\\ \cite{DF}, \cite{KMW2}};
+  \node[box] (ADvMV) at (5.4,-7.3) {even part of the Pearcey kernel with inliers\\ one time, \mbox{$\alpha=-\frac12$}\\ \cite{ADvMV}};
   \draw[lim] (P) -- node[lab] {limit, Theorem \ref{thm:paths}} (L);
   \draw[lim] (J) -- node[lab] {limit, Theorem \ref{thm:Jacobi}} (L);
+  \draw[lim] (L) -- node[lab, align=center] {limit $\tau\to+\infty$,\\ Theorem \ref{thm:BBP}} (BP);
   \draw[spec] (L) -- node[lab] {$r=0$} (DV);
   \draw[spec] (L) -- node[lab] {$\tau_1=\tau_2$} (FL);
   \draw[spec] (DV) -- node[lab] {$\alpha=-\frac12$} (BK);
@@ -143,11 +146,12 @@ The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite system
   \draw[spec] (FL) -- node[lab] {$r=0$} (HEP);
   \draw[spec] (FL) -- node[lab] {$\alpha=-\frac12$} (ADvMV);
 \end{tikzpicture}
-\xmalt{A flowchart with eight boxes and eight arrows. Two boxes at the top are finite systems. The first is the kernel of $n$ nonintersecting squared Bessel paths with general endpoints, at finite $n$, with two times and general $\alpha>-1$, due to Delvaux and Veto and closely related to a kernel of Katori and Tanemura. The second is the kernel of the Jacobi growth process at finite time, on all levels, of Cerenzia and Kuan. A dashed arrow goes from each of them down to the box in the middle, labelled as a scaling limit: Theorem thm:paths for the paths and Theorem thm:Jacobi for the Jacobi growth process. The box in the middle has a double border and is the kernel $L$ of this paper, with two times, general $\alpha>-1$ and $r$ inliers. Below it, each solid arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. An arrow labelled $r=0$ goes from L down and to the left to the hard-edge Pearcey process, with two times and general $\alpha$, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled $\tau_1=\tau_2$ goes from L down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general $\alpha$, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled $\alpha=-\frac{1}{2}$ goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled $\tau_1=\tau_2$ goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled $r=0$ goes to the same hard-edge Pearcey kernel, and an arrow labelled $\alpha=-\frac{1}{2}$ goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
+\xmalt{A flowchart with nine boxes and nine arrows. Two boxes at the top are finite systems. The first is the kernel of $n$ nonintersecting squared Bessel paths with general endpoints, at finite $n$, with two times and general $\alpha>-1$, due to Delvaux and Veto and closely related to a kernel of Katori and Tanemura. The second is the kernel of the Jacobi growth process at finite time, on all levels, of Cerenzia and Kuan. A dashed arrow goes from each of them down to the box in the middle, labelled as a scaling limit: Theorem thm:paths for the paths and Theorem thm:Jacobi for the Jacobi growth process. The box in the middle has a double border and is the kernel $L$ of this paper, with two times, general $\alpha>-1$ and $r$ inliers. A third dashed arrow, labelled as the limit $\tau\to+\infty$ of Theorem thm:BBP, goes from L straight down to a box for the extended Airy kernel with parameters, with two times and $r$ parameters, of Borodin and Peche; at one time this is the kernel of Baik, Ben Arous and Peche. Below L, each solid arrow points from a kernel to a special case of it and is labelled by the restriction of the parameters. An arrow labelled $r=0$ goes from L down and to the left to the hard-edge Pearcey process, with two times and general $\alpha$, of Delvaux and Veto and of Cerenzia and Kuan. An arrow labelled $\tau_1=\tau_2$ goes from L down and to the right to the hard-edge Pearcey kernel with inliers, at one time and general $\alpha$, of Forrester and Liu. From the hard-edge Pearcey process, an arrow labelled $\alpha=-\frac{1}{2}$ goes to the symmetric Pearcey process of Borodin and Kuan, and an arrow labelled $\tau_1=\tau_2$ goes to the hard-edge Pearcey kernel at one time, of Desrosiers and Forrester and of Kuijlaars, Martinez-Finkelshtein and Wielonsky. From the kernel of Forrester and Liu, an arrow labelled $r=0$ goes to the same hard-edge Pearcey kernel, and an arrow labelled $\alpha=-\frac{1}{2}$ goes to the even part of the Pearcey kernel with inliers of Adler, Delepine, van Moerbeke and Vanhaecke.}
 \end{image}
 \caption{A flowchart showing the various papers and models.}
 \label{Fig2}
 \end{figure}
+
 
 
 \subsection*{AI Transparency Statement}
