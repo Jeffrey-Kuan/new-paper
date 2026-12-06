@@ -353,24 +353,60 @@ The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta
 
 \subsubsection{The BBP Kernel}
 
-For $b\in\mathbb{R}$ and $\sigma_1,\sigma_2,s_1,s_2\in\mathbb{R}$ define
+For $\mathfrak{b}\in\mathbb{R}$ and $\vartheta_1,\vartheta_2,\xi_1,\xi_2\in\mathbb{R}$ define
 \begin{multline}\label{eq:limit}
-\mathcal{A}^{r,b}(\sigma_1,s_1;\sigma_2,s_2)
-= -\mathbf{1}_{\sigma_2>\sigma_1}\,G_{\sigma_2-\sigma_1}(s_1,s_2)\\
+\mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)
+= -\mathbf{1}_{\vartheta_2>\vartheta_1}\,\mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2)\\
 +\frac{1}{(2\pi\ii)^2}\int_{\Sigma_\zeta}d\zeta\int_{\Sigma_\omega}d\omega\;
-\frac{e^{(\zeta-\sigma_1)^3/3-s_1(\zeta-\sigma_1)}}{e^{(\omega-\sigma_2)^3/3-s_2(\omega-\sigma_2)}}
-\left(\frac{\omega-b}{\zeta-b}\right)^{r}\frac{1}{\zeta-\omega},
+\frac{e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta_1)}}{e^{(\omega-\vartheta_2)^3/3-\xi_2(\omega-\vartheta_2)}}
+\left(\frac{\omega-\mathfrak{b}}{\zeta-\mathfrak{b}}\right)^{r}\frac{1}{\zeta-\omega},
 \end{multline}
-where
+where, for $\vartheta>0$,
 \[
-G_{\Delta}(s_1,s_2)=\frac{1}{\sqrt{4\pi\Delta}}\exp\Big(-\frac{(s_1-s_2)^2}{4\Delta}-\frac{\Delta(s_1+s_2)}{2}+\frac{\Delta^3}{12}\Big),
+\mathcal{G}_{\vartheta}(\xi_1,\xi_2)=\frac{1}{\sqrt{4\pi\vartheta}}\exp\Big(-\frac{(\xi_1-\xi_2)^2}{4\vartheta}-\frac{\vartheta(\xi_1+\xi_2)}{2}+\frac{\vartheta^3}{12}\Big),
 \]
-and, for real numbers $y_0<x_0<b$,
+and, for real numbers $y_0<x_0<\mathfrak{b}$,
 \[
-\Sigma_\zeta=\{x_0+\rho e^{\pm \ii\pi/3}:\rho\ge0\},\qquad
-\Sigma_\omega=\{y_0+\rho e^{\pm 4\pi \ii/5}:\rho\ge0\},
+\Sigma_\zeta=\{x_0+\varrho e^{\pm \ii\pi/3}:\varrho\ge0\},\qquad
+\Sigma_\omega=\{y_0+\varrho e^{\pm 4\pi \ii/5}:\varrho\ge0\},
 \]
-both oriented from the lower half--plane to the upper half--plane. So $\Sigma_\zeta$ passes to the left of $b$, and $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$. The integral converges absolutely because $\Re\zeta^3\to-\infty$ on $\Sigma_\zeta$ and $\Re\omega^3\to+\infty$ on $\Sigma_\omega$, and it does not depend on $x_0,y_0$. (The rays of $\Sigma_\omega$ may be rotated to any direction $e^{\pm \ii\theta}$ with $\pi/2<\theta<5\pi/6$; the direction $4\pi/5$ is the one used in the proof.)
+both oriented from the lower half--plane to the upper half--plane; see Figure \ref{Fig:BBPcontours}. So $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$, and $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$. The integral converges absolutely because $\Re\zeta^3\to-\infty$ on $\Sigma_\zeta$ and $\Re\omega^3\to+\infty$ on $\Sigma_\omega$, and it does not depend on $x_0,y_0$. (The rays of $\Sigma_\omega$ may be rotated to any direction $e^{\pm \ii\theta}$ with $\pi/2<\theta<5\pi/6$; the direction $4\pi/5$ is the one used in the proof.)
+
+\begin{figure}[h!]
+  \begin{image}
+  \begin{tikzpicture}
+    \draw[->] (-4.2,0) -- (4.4,0);
+    % Sigma_omega: vertex y_0, rays at angles +-4pi/5, oriented upward
+    \draw[very thick,-{Stealth[length=3mm]}] (-3.23,-1.76) -- (-2.01,-0.88);
+    \draw[very thick] (-2.01,-0.88) -- (-0.8,0);
+    \draw[very thick,-{Stealth[length=3mm]}] (-0.8,0) -- (-2.01,0.88);
+    \draw[very thick] (-2.01,0.88) -- (-3.23,1.76);
+    \node[above right] at (-3.2,1.75) {$\Sigma_\omega$};
+    \fill (-0.8,0) circle (1.5pt);
+    \node[below right] at (-0.85,-0.05) {$y_0$};
+    % Sigma_zeta: vertex x_0, rays at angles +-pi/3, oriented upward
+    \draw[very thick,-{Stealth[length=3mm]}] (1.9,-2.25) -- (1.25,-1.13);
+    \draw[very thick] (1.25,-1.13) -- (0.6,0);
+    \draw[very thick,-{Stealth[length=3mm]}] (0.6,0) -- (1.25,1.13);
+    \draw[very thick] (1.25,1.13) -- (1.9,2.25);
+    \node[right] at (1.95,2.2) {$\Sigma_\zeta$};
+    \fill (0.6,0) circle (1.5pt);
+    \node[below left] at (0.65,-0.05) {$x_0$};
+    % angles
+    \draw (1.3,0) arc [start angle=0, end angle=60, radius=0.7];
+    \node at (1.62,0.42) {$\frac{\pi}{3}$};
+    \draw (-0.1,0) arc [start angle=0, end angle=144, radius=0.7];
+    \node at (-0.62,0.95) {$\frac{4\pi}{5}$};
+    % pole
+    \node at (2.6,0) {$\times$};
+    \node[below] at (2.6,-0.12) {$\mathfrak{b}$};
+  \end{tikzpicture}
+  \xmalt{The complex plane with the real axis drawn horizontally. Three points are marked on the real axis, from left to right: $y_0$, $x_0$ and the pole $\mathfrak{b}$, marked with a cross. The contour $\Sigma_\omega$ consists of two rays from $y_0$ going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$ from the positive real axis. The contour $\Sigma_\zeta$ consists of two rays from $x_0$ going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$. Both contours are traversed upward, from the lower ray to the upper ray. The contour $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of the pole $\mathfrak{b}$.}
+  \end{image}
+  \caption{The contours $\Sigma_\zeta$ and $\Sigma_\omega$ in \eqref{eq:limit}.}
+  \label{Fig:BBPcontours}
+\end{figure}
+
 
 \section{Results and Proofs}
 
