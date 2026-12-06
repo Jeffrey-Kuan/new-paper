@@ -522,9 +522,9 @@ There is also a natural description of the inliers:
   Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. It takes place in a single unit of time. Within a level, all the particles move simultaneously: the new configuration of the level is chosen as a whole. The levels are treated one after another, in the order $k=1,2,3,\ldots$, because the choice on level $k$ depends on the new configuration of level $k-1$ (and on the old configuration of level $k$, but on nothing else).
   \begin{enumerate}
   \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $|z'_i-z_i|\le1$ for all $i$, assign the weight
-  $$
+  \[
   W_k(z,z')=\prod_{i\,:\,z'_i\neq z_i}\theta\,V_k(z_i,z'_i)\ \cdot\ \prod_{\text{runs}}D_k(z,\ell),
-  $$
+  \]
   where $V_k(z,z+1)=R_k(z)$, $V_k(z,z-1)=L_k(z)$, and the second product is over the maximal runs $z_i,z_i+1,\ldots,z_i+\ell-1$ of particles on consecutive sites that all stay ($z'=z$ on the run). All other configurations get weight $0$.
   \item The new configuration of level $k$ is chosen among the configurations $z'$ interlacing with the new configuration of level $k-1$, with probability proportional to $W_k(z,z')$. (On
   level $1$ there is no condition and the weights sum to $1$.)
