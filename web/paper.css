@@ -38,10 +38,11 @@ p.paper-pdf-link {
 .theorem-like > .theorem-like-heading:has(~ .theorem-like-title) { margin-right: 0; }
 .theorem-like > .theorem-like-heading:has(~ .theorem-like-title)::after { content: none; }
 
-/* Proofs. Ximera's "margin: 1em 0" for a proof cancels the centering of the
-   text column, so the proof sat to the left of it; and a proof had no
-   "Proof." at its start. Both as in the PDF. */
-.ximera-content:not([data-xourse-layout]) > .theorem-like.proof {
+/* Proofs and problems. Ximera's "margin: 1em 0" for them cancels the
+   centering of the text column, so they sat to the left of it. And a proof
+   had no "Proof." at its start. Both as in the PDF. */
+.ximera-content:not([data-xourse-layout]) > .theorem-like.proof,
+.ximera-content:not([data-xourse-layout]) > .problem-environment {
   margin-left: auto;
   margin-right: auto;
 }
@@ -54,11 +55,12 @@ p.paper-pdf-link {
   margin-right: 0.4em;
 }
 
-/* A displayed formula that is still too wide after MathJax's line breaking
-   (MathJax does not break inside parentheses) scrolls sideways in its own
-   box, instead of making the whole page wider than the screen. */
-mjx-container[jax="CHTML"][display="true"] {
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+/* No scroll bar on displayed formulas. Ximera gives the box around each one
+   "overflow: auto"; a numbered formula reaches the box's right edge (its
+   number sits there), and MathJax's "?" button, shown when the formula has
+   the keyboard focus, sticks out past it, so a scroll bar appeared (on
+   Windows; a Mac hides it). */
+.ximera-content .mathjax-env,
+.ximera-content .mathjax-block {
+  overflow: visible;
 }
