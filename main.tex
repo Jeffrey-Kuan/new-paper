@@ -37,6 +37,8 @@ Accessibility Statement: a \href{https://go.osu.edu/hard-edge-inliers}{webpage v
 
 \begin{abstract}
 We define a new correlation kernel, which is the multi--time kernel for the hard--edge Pearcey process with inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
+
+When $\tau\rightarrow\infty$, this kernel degenerates to a special case of a kernel by Borodin-Pech\'{e}. This latter theorem generalizes an open problem stated by Forrester and Liu.
 \end{abstract}
 
 \arXmaketitle
@@ -641,6 +643,8 @@ In words: each particle steps to the right or to the left with weights $\theta R
  where $L^{\alpha,r,\gamma'}$ is the kernel \eqref{eq:inlierkernel} and $\mathcal{A}^{r,\mathfrak{b}}$ is the kernel \eqref{eq:limit}. The factor $\mathfrak{h}_2/\mathfrak{h}_1$ is a conjugation, which does not change the correlation functions, and $\Theta$ is the Jacobian of the change of variables from $X$ to $\xi$. The limit does not depend on $\alpha$.
  \end{theorem}
   
+Theorem \ref{thm:BBP} generalizes an open problem of Forrester and Liu. In \cite{FL}, the transition from their critical kernel to the Airy kernel is listed among the problems for future research; when there are no additional matrix factors, their critical kernel is the hard--edge Pearcey kernel at a single time. Theorem \ref{thm:BBP} proves this transition in that case and extends it in two directions: to several times, where the limit is the extended Airy kernel, and to $r$ inliers, where the limit is the extended Airy kernel with parameters of Borodin and P\'ech\'e \cite{BP}, which at equal times is the kernel of Baik, Ben Arous and P\'ech\'e \cite{BBP}. That the hard--edge Pearcey kernel interpolates between the Airy and Bessel kernels was already indicated in \cite{KMW2}, and the opposite transition, to the Bessel kernel as $\tau\to-\infty$, is proved in \cite{FL}. For the Pearcey process without a hard edge, it was expected in \cite{ADvMV} that the process with inliers tends to the Airy process with outliers; Theorem \ref{thm:BBP} is the hard--edge counterpart of that statement.
+
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
 Since this proof is a standard asymptotic analysis, we can keep it ``short and sweet.'' 
@@ -1117,7 +1121,7 @@ On $\mathcal{C}_w$ we have $|\arg w|<4\pi/5$ and $|w|\ge \mathfrak{p}_w\sin(\pi/
 $$
 \mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
 $$
-Both are the standard expansions for large argument \cite[Section 7.23]{Watson}, which are uniform in closed subsectors of $|\arg v|<\pi/2$ for $I_\alpha(v)$ and of $|\arg v|<3\pi/2$ for $K_\alpha(v)$. Hence
+Both are the leading terms of the expansions for large argument \cite[(10.40.1) and (10.40.2)]{DLMF}, which hold as $v\to\infty$ in the sectors $|\arg v|\le\frac{\pi}{2}-\epsilon$ for $I_\alpha(v)$ and $|\arg v|\le\frac{3\pi}{2}-\epsilon$ for $K_\alpha(v)$, for any $\epsilon>0$. Hence
 \begin{align}
 \widetilde{I}_\alpha(X_1z)\,e^{z^2/2-\tau_1z}&=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{\phi_1(z)}\,(1+o(1)),\label{bbp:zfactor}\\
 \mathfrak{k}_{X_2}(w)\,e^{-w^2/2+\tau_2w}&=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-\phi_2(w)}\,(1+o(1)).\label{bbp:wfactor}
