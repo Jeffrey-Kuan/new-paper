@@ -357,8 +357,12 @@ By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi
 \end{enumerate}
 The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $[-1,1]$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
 
-\subsubsection{The BBP Kernel}
+\subsection{Extended Airy Kernel with Parameters}
 
+
+ The kernel $L^{\alpha,r,\gamma'}$ will be compared with a kernel from the soft edge, which we now recall. Baik, Ben Arous and P\'ech\'e \cite{BBP} studied the largest eigenvalue of a complex sample covariance matrix whose covariance has $r$ eigenvalues different from the others. When these $r$ eigenvalues are below a critical value, the largest eigenvalue has Tracy--Widom fluctuations, governed by the Airy kernel; when they are above it, the $r$ largest eigenvalues separate from the rest. At the critical value there is a transition, governed by the Airy kernel multiplied by a rational factor inside its double contour integral, with a real parameter measuring the distance to criticality. Borodin and P\'ech\'e \cite{BP} extended this kernel to several times, with two sets of real parameters, as a limit in a directed percolation model. We will only need their kernel with one set of parameters, all equal, which is the following.
+  
+  
 For $\mathfrak{b}\in\mathbb{R}$ and $\vartheta_1,\vartheta_2,\xi_1,\xi_2\in\mathbb{R}$ define
 \begin{multline}\label{eq:limit}
 \mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)
@@ -412,6 +416,21 @@ both oriented from the lower half--plane to the upper half--plane; see Figure \r
   \caption{The contours $\Sigma_\zeta$ and $\Sigma_\omega$ in \eqref{eq:limit}.}
   \label{Fig:BBPcontours}
 \end{figure}
+
+  When $r=0$ the parameter $\mathfrak{b}$ plays no role, and $\mathcal{A}^{0,\mathfrak{b}}$ is the extended Airy kernel:
+  $$
+  \mathcal{A}^{0,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)=
+  \begin{cases}
+  \displaystyle\int_0^\infty e^{-\lambda(\vartheta_1-\vartheta_2)}\operatorname{Ai}(\xi_1+\lambda)\operatorname{Ai}(\xi_2+\lambda)\,d\lambda, &
+  \vartheta_1\ge\vartheta_2,\\[2mm]
+  \displaystyle-\int_{-\infty}^0 e^{-\lambda(\vartheta_1-\vartheta_2)}\operatorname{Ai}(\xi_1+\lambda)\operatorname{Ai}(\xi_2+\lambda)\,d\lambda, &
+  \vartheta_1<\vartheta_2.
+  \end{cases}
+  $$
+  For general $r$, the kernel $\mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)$ is the kernel
+  $K_{\mathrm{Ai};X,Y}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)$ of \cite[Definition 1]{BP} with $X=\{\mathfrak{b},\ldots,\mathfrak{b}\}$ ($r$ times) and $Y=\emptyset$, after accounting for the orientation of their contours. At equal times $\vartheta_1=\vartheta_2$ it is the kernel of \cite{BBP} with all $r$ parameters equal to $\mathfrak{b}$; at different times the parameter appears as $\mathfrak{b}-\vartheta_i$ at time $\vartheta_i$.
+
+
 
 
 \section{Results and Proofs}
