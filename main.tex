@@ -1031,7 +1031,7 @@ The proof has the same structure as the proof of Theorem \ref{thm:paths}: the co
 
 \subsubsection{The contours}
 
-Let $K_\alpha$ be the modified Bessel function of the second kind and let $H^{(1)}_\alpha,H^{(2)}_\alpha$ be the Hankel functions. For $Y>0$ let
+Let $K_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
 $$
 \mathfrak{k}_Y(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus(-\infty,0],
 $$
@@ -1045,12 +1045,13 @@ $$
 \end{lemma}
 
 \begin{proof}
-Since $\widetilde{I}_\alpha(-v)=v^{-\alpha/2}\mathcal{J}_\alpha(2\sqrt v)$, the left side is $Y^{\alpha/2}y^{\alpha/2}\mathcal{J}_\alpha(v)$ with $v=2\sqrt{Yy}$. At $w=-y+\ii0$ we have $\sqrt{w}=\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{\ii\alpha\pi/2}$; at $w=-y-\ii0$ we have $\sqrt w=-\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{-\ii\alpha\pi/2}$. The connection formulas
-$K_\alpha(\ii v)=-\frac{\pi \ii}{2}e^{-\ii\alpha\pi/2}H^{(2)}_\alpha(v)$ and $K_\alpha(-\ii v)=\frac{\pi \ii}{2}e^{\ii\alpha\pi/2}H^{(1)}_\alpha(v)$ \cite[Section 3.7]{Watson} give
+This is a restatement of the connection formula \cite[(10.27.9)]{DLMF},
 $$
-\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)=-\frac{\pi \ii}{2}\,y^{\alpha/2}\big(H^{(2)}_\alpha(v)+H^{(1)}_\alpha(v)\big)=-\pi \ii\,y^{\alpha/2}\mathcal{J}_\alpha(v).
+\pi \ii\,\mathcal{J}_\alpha(v)=e^{-\ii\alpha\pi/2}K_\alpha(-\ii v)-e^{\ii\alpha\pi/2}K_\alpha(\ii v),\qquad v>0.
 $$
+At $w=-y\pm\ii0$ we have $\sqrt{w}=\pm\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}$, so $\mathfrak{k}_Y(-y\pm\ii0)=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}K_\alpha(\pm\ii v)$ with $v=2\sqrt{Yy}$, and the formula gives $\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)=-\pi \ii\,y^{\alpha/2}\mathcal{J}_\alpha(v)$. Since $\widetilde{I}_\alpha(-x)=x^{-\alpha/2}\mathcal{J}_\alpha(2\sqrt x)$ for $x>0$, the left side of the lemma is $Y^{\alpha/2}y^{\alpha/2}\mathcal{J}_\alpha(v)$, which proves the claim.
 \end{proof}
+
 
 \begin{lemma}\label{lem:contours}
 Let $X,Y>0$, $\tau_1,\tau_2\in\mathbb{R}$, $\gamma'>0$, and let $0<\mathfrak{p}_w<\mathfrak{p}_z<\gamma'$. Put
@@ -1209,6 +1210,9 @@ which is the first term of \eqref{eq:limit}. Together with the limit of the doub
 
 
   \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
+
+  \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/}{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15. F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl and M.~A. McClain, eds.
+
 
   \bibitem{Szego} G. Szeg\H{o}, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
