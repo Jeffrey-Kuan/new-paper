@@ -1120,14 +1120,14 @@ both oriented from the lower half--plane to the upper half--plane. Then the doub
 \end{lemma}
 
 \begin{proof}
-\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $|\widetilde{I}_\alpha(Xz)|\le Ce^{2\sqrt{X|z|}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le|\arg z|\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
+\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $|\widetilde{I}_\alpha(Xz)|\le Ce^{2\sqrt{X|z|}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
 
 \underline{The $w$--contour.} Fix $z\in\mathcal{C}_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\mathcal{C}_z$. By Lemma \ref{lem:jump}, with $w=-y$,
 \begin{align*}
 \int_{-\infty}^0Y^\alpha\xmabs{w}^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
 &=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\mathcal{C}_0}\mathfrak{k}_Y(w)g(w)\,dw,
 \end{align*}
-where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le|\arg w|\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
+where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le\xmabs{\arg w}\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
 \end{proof}
 
 Fix $y_0<x_0<\mathfrak{b}$ and apply Lemma \ref{lem:contours} with $\mathfrak{p}_z=\chi+\mu x_0$ and $\mathfrak{p}_w=\chi+\mu y_0$, which is allowed for $\tau$ large. The change of variables is
@@ -1255,15 +1255,15 @@ e^{\phi_1(z)-\phi_1(\chi_1)}\to e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta
 \end{equation}
 
 \subsubsection{The Bessel factors}
-On $\mathcal{C}_z$ we have $|\arg z|<\pi/3$ and $|X_1z|\to\infty$ uniformly, so
+On $\mathcal{C}_z$ we have $\xmabs{\arg z}<\pi/3$ and $\xmabs{X_1z}\to\infty$ uniformly, so
 $$
 \widetilde{I}_\alpha(X_1z)=(X_1z)^{-\alpha/2}I_\alpha\big(2\sqrt{X_1z}\big)=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{X_1z}}\,(1+o(1)).
 $$
-On $\mathcal{C}_w$ we have $|\arg w|<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $|X_2w|\to\infty$ uniformly and
+On $\mathcal{C}_w$ we have $\xmabs{\arg w}<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $\xmabs{X_2w}\to\infty$ uniformly and
 $$
 \mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
 $$
-Both are the leading terms of the expansions for large argument \cite[(10.40.1) and (10.40.2)]{DLMF}, which hold as $v\to\infty$ in the sectors $|\arg v|\le\frac{\pi}{2}-\epsilon$ for $I_\alpha(v)$ and $|\arg v|\le\frac{3\pi}{2}-\epsilon$ for $K_\alpha(v)$, for any $\epsilon>0$. Hence
+Both are the leading terms of the expansions for large argument \cite[(10.40.1) and (10.40.2)]{DLMF}, which hold as $v\to\infty$ in the sectors $\xmabs{\arg v}\le\frac{\pi}{2}-\epsilon$ for $I_\alpha(v)$ and $\xmabs{\arg v}\le\frac{3\pi}{2}-\epsilon$ for $K_\alpha(v)$, for any $\epsilon>0$. Hence
 \begin{align}
 \widetilde{I}_\alpha(X_1z)\,e^{z^2/2-\tau_1z}&=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{\phi_1(z)}\,(1+o(1)),\label{bbp:zfactor}\\
 \mathfrak{k}_{X_2}(w)\,e^{-w^2/2+\tau_2w}&=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-\phi_2(w)}\,(1+o(1)).\label{bbp:wfactor}
