@@ -10,6 +10,10 @@
   \hypersetup{pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
    \pdfvariable suppressoptionalinfo=1
 \usepackage{amsmath,amsthm}
+  \numberwithin{theorem}{section}
+  \numberwithin{lemma}{section}
+  \numberwithin{proposition}{section}
+  \numberwithin{definition}{section}  
 \usepackage{tikz}
 % Arrow tips such as Triangle, for pictures.
 \usetikzlibrary{arrows.meta}
@@ -114,6 +118,8 @@ A special case of the non--intersecting squared Bessel paths is the Wishart ense
 
 With those two approaches, one would expect that a multi--time hard--edge Pearcey kernel with inliers appears in the limit of both the interacting particle system and the non--intersecting squared Bessel process with inliers. Indeed, we prove this to be the case. For the interacting particle system, one considers an initial condition where the particles are randomly distributed at most distance $r$ lattice sites from the densely packed initial condition. Somewhat interestingly, the initial conditions affect the large--time asymptotics. Although the methods are standard, I hope the reader does not think ``I'm so boring and I'm so rude'' for posting this paper. 
 
+Finally, we show that this new kernel converges to a special case of a kernel in \cite{BP}, when the time and inlier parameter are taken to infinity. Intuitively, this means the system evolves long enough that it no longer feels the hard edge boundary. This resolves an open question posed in \cite{FL}.
+
 The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown below in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
 
@@ -160,7 +166,7 @@ The research ideas for this paper were developed with the aid of Claude Fable 5.
 
 \subsection*{Acknowledgements}
 
-I would like to thank B\'{a}lint Vet\H{o} for pointing out the concrete connection to the BBP kernel, after reading an earlier version of this paper. I would also like to thank the Ximera Foundation for financial support, via the Department of Education grant. Additionally, I would like to thank ``Female Rage: The Musical'' by Taylor Swift for helping me through difficult times, and ultimately keeping me in academia.
+I would like to thank the Ximera Foundation for financial support, via the Department of Education grant. I would also like to thank ``Female Rage: The Musical'' by Taylor Swift for helping me through difficult times, and ultimately keeping me in academia.
 
 
 \section{Definitions and Background}
@@ -188,7 +194,7 @@ This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from
 
   
   
-Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). Nonintersecting squared Bessel paths were studied by means of multiple orthogonal polynomials in \cite{KMW1,KMW2}. In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
+Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline}\label{doubleintegral:confluent:a0}
 K_n^{\Pea}(s,x;t,y) = -p^{\alpha}_{t-s}(x,y) \id_{t>s} \\
 - \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p^{\alpha}_{t-1}(w,y)
@@ -241,7 +247,7 @@ For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alph
 \]
 where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}. 
 
-The nonintersecting squared Bessel paths are the eigenvalues of a matrix--valued process: for integer $\alpha$, they are the eigenvalues of the Laguerre process \cite{KO}, conditioned on its value at time $1$; see also the introduction of \cite{DV}. At a fixed time $t\in\xminterval{(0,1)}$ this reduces to the ensemble above: comparing the Karlin--McGregor density \cite{KM} of the paths from $0$ to $b_1,\ldots,b_n$ with the density above shows that the positions at time $t$ are distributed as the eigenvalues of $Y\Yct$ with
+The nonintersecting squared Bessel paths are the eigenvalues of a matrix--valued process: for integer $\alpha$, they are the eigenvalues of the Laguerre process \cite{KO}, conditioned on its value at time $1$; see also the introduction of \cite{DV}. At a fixed time $t\in\xminterval{(0,1)}$ this reduces to the ensemble above: comparing the Karlin--McGregor density of the paths from $0$ to $b_1,\ldots,b_n$ with the density above shows that the positions at time $t$ are distributed as the eigenvalues of $Y\Yct$ with
 $$
 \sigma^2=2t(1-t),\qquad \zeta_j=t\sqrt{b_j}.
 $$
@@ -360,7 +366,7 @@ The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta
 \subsection{Extended Airy Kernel with Parameters}
 
 
- The kernel $L^{\alpha,r,\gamma'}$ will be compared with a kernel from the soft edge, which we now recall. Baik, Ben Arous and P\'ech\'e \cite{BBP} studied the largest eigenvalue of a complex sample covariance matrix whose covariance has $r$ eigenvalues different from the others. When these $r$ eigenvalues are below a critical value, the largest eigenvalue has Tracy--Widom fluctuations, governed by the Airy kernel \cite{TWAiry}; when they are above it, the $r$ largest eigenvalues separate from the rest. At the critical value there is a transition, governed by the Airy kernel multiplied by a rational factor inside its double contour integral, with a real parameter measuring the distance to criticality. Borodin and P\'ech\'e \cite{BP} extended this kernel to several times, with two sets of real parameters, as a limit in a directed percolation model. Closely related kernels appear for nonintersecting Brownian motions with outliers \cite{ADvM,AFvM}. We will only need their kernel with one set of parameters, all equal, which is the following.
+ The kernel $L^{\alpha,r,\gamma'}$ will be compared with a kernel from the soft edge, which we now recall. Baik, Ben Arous and P\'ech\'e \cite{BBP} studied the largest eigenvalue of a complex sample covariance matrix whose covariance has $r$ eigenvalues different from the others. When these $r$ eigenvalues are below a critical value, the largest eigenvalue has Tracy--Widom fluctuations, governed by the Airy kernel; when they are above it, the $r$ largest eigenvalues separate from the rest. At the critical value there is a transition, governed by the Airy kernel multiplied by a rational factor inside its double contour integral, with a real parameter measuring the distance to criticality. Borodin and P\'ech\'e \cite{BP} extended this kernel to several times, with two sets of real parameters, as a limit in a directed percolation model. We will only need their kernel with one set of parameters, all equal, which is the following.
   
   
 For $\mathfrak{b}\in\mathbb{R}$ and $\vartheta_1,\vartheta_2,\xi_1,\xi_2\in\mathbb{R}$ define
@@ -417,7 +423,7 @@ both oriented from the lower half--plane to the upper half--plane; see Figure \r
   \label{Fig:BBPcontours}
 \end{figure}
 
-  When $r=0$ the parameter $\mathfrak{b}$ plays no role, and $\mathcal{A}^{0,\mathfrak{b}}$ is the extended Airy kernel \cite{PS,Johansson}:
+  When $r=0$ the parameter $\mathfrak{b}$ plays no role, and $\mathcal{A}^{0,\mathfrak{b}}$ is the extended Airy kernel:
   $$
   \mathcal{A}^{0,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)=
   \begin{cases}
@@ -666,7 +672,7 @@ In words: each particle steps to the right or to the left with weights $\theta R
  where $L^{\alpha,r,\gamma'}$ is the kernel \eqref{eq:inlierkernel} and $\mathcal{A}^{r,\mathfrak{b}}$ is the kernel \eqref{eq:limit}. The factor $\mathfrak{h}_2/\mathfrak{h}_1$ is a conjugation, which does not change the correlation functions, and $\Theta$ is the Jacobian of the change of variables from $X$ to $\xi$. The limit does not depend on $\alpha$.
  \end{theorem}
   
-Theorem \ref{thm:BBP} generalizes an open problem of Forrester and Liu. In \cite{FL}, the transition from their critical kernel to the Airy kernel is listed among the problems for future research; when there are no additional matrix factors, their critical kernel is the hard--edge Pearcey kernel at a single time. Theorem \ref{thm:BBP} proves this transition in that case and extends it in two directions: to several times, where the limit is the extended Airy kernel, and to $r$ inliers, where the limit is the extended Airy kernel with parameters of Borodin and P\'ech\'e \cite{BP}, which at equal times is the kernel of Baik, Ben Arous and P\'ech\'e \cite{BBP}. That the hard--edge Pearcey kernel interpolates between the Airy and Bessel \cite{Forrester,TWBessel} kernels was already indicated in \cite{KMW2}, and the opposite transition, to the Bessel kernel as $\tau\to-\infty$, is proved in \cite{FL}. For the Pearcey process \cite{TWPearcey} without a hard edge, the transition to the Airy process was proved in \cite{ACvM}, and it was expected in \cite{ADvMV} that the process with inliers tends to the Airy process with outliers; Theorem \ref{thm:BBP} is the hard--edge counterpart of that statement.
+Theorem \ref{thm:BBP} generalizes an open problem of Forrester and Liu. In \cite{FL}, the transition from their critical kernel to the Airy kernel is listed among the problems for future research; when there are no additional matrix factors, their critical kernel is the hard--edge Pearcey kernel at a single time. Theorem \ref{thm:BBP} proves this transition in that case and extends it in two directions: to several times, where the limit is the extended Airy kernel, and to $r$ inliers, where the limit is the extended Airy kernel with parameters of Borodin and P\'ech\'e \cite{BP}, which at equal times is the kernel of Baik, Ben Arous and P\'ech\'e \cite{BBP}. That the hard--edge Pearcey kernel interpolates between the Airy and Bessel kernels was already indicated in \cite{KMW2}, and the opposite transition, to the Bessel kernel as $\tau\to-\infty$, is proved in \cite{FL}. For the Pearcey process without a hard edge, it was expected in \cite{ADvMV} that the process with inliers tends to the Airy process with outliers; Theorem \ref{thm:BBP} is the hard--edge counterpart of that statement.
 
 \subsection{Proof of Theorem \ref{thm:paths}}\label{Pf-Sections}
 
@@ -1338,11 +1344,9 @@ which is the first term of \eqref{eq:limit}. Together with the limit of the doub
 
   \bibitem{Beka} F.~A. Berezin and F.~I. Karpelevich, Zonal spherical functions and Laplace operators on some symmetric spaces, Dokl. Akad. Nauk SSSR 118 (1958), 9--12.
   
-
+  \bibitem{BP} A. Borodin and S. P\'ech\'e, Airy kernel with two sets of parameters in directed percolation and random matrix theory, J. Stat. Phys. 132 (2008), 275--290.
   
   \bibitem{BoKu} A. Borodin and J. Kuan, Random surface growth with a wall and Plancherel measures for $O(\infty)$, Comm. Pure Appl. Math. 63 (2010), 831--894. arXiv:0904.2607.
-  
-    \bibitem{BP} A. Borodin and S. P\'ech\'e, Airy kernel with two sets of parameters in directed percolation and random matrix theory, J. Stat. Phys. 132 (2008), 275--290.
 
   \bibitem{CK} M. Cerenzia and J. Kuan, Hard--edge asymptotics of the Jacobi growth process, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), 2329--2355. arXiv:1608.06384.
 
