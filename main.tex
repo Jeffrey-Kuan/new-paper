@@ -449,7 +449,7 @@ We will first define the new kernel.
   L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)
   = -p^{\alpha}_{(\tau_2-\tau_1)/2}(X,Y)\,\mathbf{1}_{\tau_2>\tau_1} \\
   + \frac{1}{2\pi i} \int_{\delta + i\mathbb{R}} dz \int_{-\infty}^{0} dw \;
-  Y^{\alpha} |w|^{\alpha}\, \widetilde{I}_\alpha(Yw)\, \widetilde{I}_\alpha(Xz)\,
+  Y^{\alpha} \xmabs{w}^{\alpha}\, \widetilde{I}_\alpha(Yw)\, \widetilde{I}_\alpha(Xz)\,
   \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
   \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w} ,
   \end{multline}
@@ -783,10 +783,10 @@ By the definition of $p^{\alpha}$ at negative time,
   \item the bulk factor, combined with part of the exponential, $\displaystyle e^{\sqrt n(w-z)}\Big(\frac{1-w/\sqrt n}{1-z/\sqrt n}\Big)^{n-r}=e^{nf_0(w/\sqrt n)-nf_0(z/\sqrt n)}\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}$;
  \item the time factor $\displaystyle e^{\tau_2w/d_2-\tau_1z/d_1}$;
   \item the factor $\displaystyle e^{(Y/d_2-X/d_1)/((1+q)\sqrt n)}$;
-  \item the Bessel factors $\displaystyle -Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\,\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)$;
+  \item the Bessel factors $\displaystyle -Y^{\alpha}\xmabs{w}^{\alpha}\,\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\,\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)$;
   \item the constant $\displaystyle d_1^{-1-\alpha}d_2^{-1-\alpha}$.
   \end{enumerate}
-  Here items 2, 3 and 4 together are the exponential factor $e^{(w+y)/(2(1-t))-(x+z)/(2(1-s))+(z-w)/2}$ in the new variables: since $\frac{1}{2\kappa}=\frac{1+q}{2q}$ and $(1+q)\sqrt n\,(1-d_2)=\tau_2$, its $w$--part is $\sqrt n\,w+\frac{\tau_2w}{d_2}+\frac{Y}{(1+q)\sqrt n\,d_2}$, and similarly for $z$. Item 6 collects the constants: the Jacobian and $\frac{1}{w-z}$ give $c_n\cdot 2q\sqrt n=(2\kappa)^2$, the prefactors give $(2\kappa d_1)^{-1-\alpha}(2\kappa d_2)^{-1-\alpha}$, and $y^\alpha|w|^\alpha$ gives $(2\kappa)^{2\alpha}Y^\alpha|w|^\alpha$; all powers of $2\kappa$ cancel. Items 1 and 6 are exact for every $n$.
+  Here items 2, 3 and 4 together are the exponential factor $e^{(w+y)/(2(1-t))-(x+z)/(2(1-s))+(z-w)/2}$ in the new variables: since $\frac{1}{2\kappa}=\frac{1+q}{2q}$ and $(1+q)\sqrt n\,(1-d_2)=\tau_2$, its $w$--part is $\sqrt n\,w+\frac{\tau_2w}{d_2}+\frac{Y}{(1+q)\sqrt n\,d_2}$, and similarly for $z$. Item 6 collects the constants: the Jacobian and $\frac{1}{w-z}$ give $c_n\cdot 2q\sqrt n=(2\kappa)^2$, the prefactors give $(2\kappa d_1)^{-1-\alpha}(2\kappa d_2)^{-1-\alpha}$, and $y^\alpha\xmabs{w}^\alpha$ gives $(2\kappa)^{2\alpha}Y^\alpha\xmabs{w}^\alpha$; all powers of $2\kappa$ cancel. Items 1 and 6 are exact for every $n$.
 
   \begin{lemma}\label{lem:nonexppaths}
   For fixed $w<0$ and $z\in\mathbb{C}\setminus\{\gamma'\}$, as $n\to\infty$:
@@ -797,7 +797,7 @@ By the definition of $p^{\alpha}$ at negative time,
   \end{enumerate}
   Hence
   $$
-  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}|w|^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
+  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}\xmabs{w}^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
   $$
   \end{lemma}
   \begin{proof}
@@ -980,7 +980,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \item $\displaystyle \frac{x-\eta_\ell}{u-\eta_\ell}=\frac{w-g/2}{z-g/2}$ exactly, for every $N$;
   \item $\displaystyle \frac{(1-x)^{h_{k_i}-N}}{(1-u)^{h_{k_j}-N}}=2^{h_{k_i}-h_{k_j}}\,e^{\sigma_i w-\sigma_j z}\,\big(1+o(1)\big)$;
   \item $\displaystyle N\big(A(x)-A(u)\big)=-\frac{w^2}{2}+\frac{z^2}{2}+O(N^{-1/2})$;
-  \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,|w|^b\,\big(1+o(1)\big)$;
+  \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,\xmabs{w}^b\,\big(1+o(1)\big)$;
   \item $\displaystyle \big\|J^{(a_{k_i},b)}_{z_i}\big\|^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
   \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\widetilde{I}_b(\nu_i^2 w)+o(1)\Big)$, and likewise
   $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
@@ -997,7 +997,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   For item 3, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}-\frac{\epsilon^3}{24}-\cdots$ with $\epsilon=-2w/\sqrt{N}$, and $A(-1)$ cancels between $x$ and $u$. 
   
   Item 4 holds
-  because $1+x=2|w|/\sqrt{N}$. 
+  because $1+x=2\xmabs{w}/\sqrt{N}$. 
   
   Item 5 follows from
   $$
@@ -1011,7 +1011,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
 
   Multiplying the factors in Lemma \ref{lem:nonexp}, the powers of $N$ combine to $N^{b/2+1/4}\cdot N^{-b/2}\cdot N^{-1/2}=N^{-1/4}$, and the powers of $2$ combine to $2\cdot 2^{h_{k_i}-h_{k_j}+(a_{k_i}-a_{k_j})/2}$. Hence the neighbourhood of $-1$ contributes
   $$
-  -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}|w|^b\,\widetilde{I}_b(\nu_i^2 w)\,\widetilde{I}_b(\nu_j^2
+  -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2 w)\,\widetilde{I}_b(\nu_j^2
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
   to the double integral in $K_\psi\big((z_i,k_i),(z_j,k_j)\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
@@ -1025,7 +1025,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   $(z_j,k_j)$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
   $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$ and $dx=-\frac{2}{\sqrt N}\,dw$, give
   $$
-  S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}|w|^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
+  S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
   $$
   Write $X=\nu_j^2$, $Y=\nu_i^2$ and $s=\sigma_i-\sigma_j>0$. Since $\widetilde{I}_b(-v)=v^{-b/2}\mathcal{J}_b(2\sqrt{v})$, the substitution $w=-y^2$ and Weber's second exponential integral  \cite[Section 13.31]{Watson}
   $$
@@ -1033,7 +1033,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   $$
   give
   $$
-  \int_{-\infty}^{0}Y^{b}|w|^b\,\widetilde{I}_b(Yw)\,\widetilde{I}_b(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,I_b\Big(\frac{2\sqrt{XY}}{s}\Big)=p^{b}_{s/2}(X,Y).
+  \int_{-\infty}^{0}Y^{b}\xmabs{w}^b\,\widetilde{I}_b(Yw)\,\widetilde{I}_b(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,I_b\Big(\frac{2\sqrt{XY}}{s}\Big)=p^{b}_{s/2}(X,Y).
   $$
   Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot p^b_{(\sigma_i-\sigma_j)/2}(\nu_j^2,\nu_i^2)\,\mathbf{1}_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
   $L^{b,r,g/2}(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2)$ with the same prefactor as the double integral. Therefore
@@ -1060,13 +1060,17 @@ The proof has the same structure as the proof of Theorem \ref{thm:paths}: the co
 
 We first find where the integrand is large and where it is small. Two factors of the $z$--integrand in \eqref{eq:inlierkernel} are exponentially large: the factor $e^{z^2/2-\tau_1z}$, and the Bessel factor, since $X$ is of order $\tau^3$ and $\widetilde{I}_\alpha(Xz)$ equals $e^{2\sqrt{Xz}}$ times a power of $Xz$ when $Xz$ is large. Together they give $e^{\phi_1(z)}$, and the other factors do not affect where the saddle point is. To leading order $\tau_i=3\chi$ and $X_i=4\chi^3$, and then
 $$
-\phi_i(z)=\chi^2\,\phi_\ast\Big(\frac{z}{\chi}\Big),\qquad \phi_\ast(v)=\frac{v^2}{2}-3v+4\sqrt{v}.
+\phi_i(z)=\chi^2\,\phi_\ast\Big(\frac{z}{\chi}\Big), 
+$$
+where $\phi_\ast$ is defined by
+$$
+\phi_\ast(v)=\frac{v^2}{2}-3v+4\sqrt{v}.
 $$
 The critical points of $\phi_\ast$ are found from
 $$
 \phi_\ast'(v)=v-3+\frac{2}{\sqrt v}=\frac{(\sqrt v-1)^2(\sqrt v+2)}{\sqrt v}.
 $$
-Since $\sqrt v$ has positive real part, the only critical point is $v=1$, and it is a double one: $\phi_\ast'(1)=\phi_\ast''(1)=0$ and $\phi_\ast'''(1)=\frac32$. So the saddle point is at $z=\chi$, and near it
+Since $\sqrt v$ has positive real part, the only critical point is $v=1$, and it is a double one: $\phi_\ast'(1)=\phi_\ast''(1)=0$ and $\phi_\ast'''(1)=\frac32$. Using $v=z/\chi$, we see that the saddle point is at $z=\chi$, and near it
 $$
 \phi_\ast(v)-\phi_\ast(1)=\frac14(v-1)^3+O\big((v-1)^4\big).
 $$
@@ -1077,6 +1081,8 @@ The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ i
 
 
 \subsubsection{The contours}
+
+We will need to deform the $w$--contour $(-\infty,0]$ to a contour that goes through the saddle point $\chi$. To do this, we will rewrite the integral as a Hankel contour, as shown in Figure \ref{Fig:BBPzoom}. It looks like a hairpin. I have this theory that if more women were in mathematics, it'd be called a hairpin contour. If I said this at a restaurant to colleagues, they might respond with silence and then you could hear a hairpin drop. 
 
 Let $K_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
 $$
@@ -1118,10 +1124,10 @@ both oriented from the lower half--plane to the upper half--plane. Then the doub
 
 \underline{The $w$--contour.} Fix $z\in\mathcal{C}_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\mathcal{C}_z$. By Lemma \ref{lem:jump}, with $w=-y$,
 \begin{align*}
-\int_{-\infty}^0Y^\alpha|w|^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
+\int_{-\infty}^0Y^\alpha\xmabs{w}^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
 &=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\mathcal{C}_0}\mathfrak{k}_Y(w)g(w)\,dw,
 \end{align*}
-where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(|w|^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le|\arg w|\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
+where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le|\arg w|\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
 \end{proof}
 
 Fix $y_0<x_0<\mathfrak{b}$ and apply Lemma \ref{lem:contours} with $\mathfrak{p}_z=\chi+\mu x_0$ and $\mathfrak{p}_w=\chi+\mu y_0$, which is allowed for $\tau$ large. The change of variables is
@@ -1219,7 +1225,7 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
   \end{tikzpicture}
   \xmalt{Two panels. Panel a shows the complex plane of the variables $z$ and $w$, with the real axis horizontal and the origin marked. Two dashed contours are the contours in the definition of the kernel $L$: the negative real axis, traversed to the right, for $w$, and a vertical line $\delta+\ii\mathbb{R}$ just to the right of the origin, traversed upward, for $z$. A dash-dotted contour, labelled $\mathcal{C}_0$, is the intermediate contour in the proof of Lemma lem:contours: it is a hairpin around the negative real axis, coming in from the left just below the axis, turning around the origin, and going back out to the left just above the axis. Two solid contours are the contours after Lemma lem:contours. Both start near the point $\chi=\tau/3$, which is far to the right of the origin on the positive real axis. The contour $\mathcal{C}_w$ consists of two rays going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$, and the contour $\mathcal{C}_z$ consists of two rays going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$; both are traversed upward. The pole $\gamma'$ is marked by a cross on the real axis just to the right of the starting point of $\mathcal{C}_z$. The point $\chi$ is marked by a dot; it is the double critical point of the phase $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$. The region where the real part of $\phi(z)-\phi(\chi)$ is negative is shaded. It has three parts, which all touch the point $\chi$: a bounded part shaped like a teardrop, which contains the origin and has its tip at $\chi$, and two unbounded parts, one going up and to the right from $\chi$ and one going down and to the right. The rays of $\mathcal{C}_z$ lie inside the two unbounded shaded parts, and the rays of $\mathcal{C}_w$ lie in the unshaded region, passing above and below the teardrop. The dashed vertical line crosses the teardrop near the origin and lies in the unshaded region above and below it; the dashed negative real axis is in the unshaded region except near the origin. A small rectangle is drawn around it, and dotted lines join it to panel b, which is a magnification of the rectangle. Panel b shows the plane of the variables $\zeta$ and $\omega$, where $z=\chi+\mu\zeta$ and $w=\chi+\mu\omega$. The origin, which corresponds to $z=\chi$, is marked by a dot without a label. Six lines through the origin, at angles $\pi/6$, $\pi/2$, $5\pi/6$, $7\pi/6$, $3\pi/2$ and $11\pi/6$, divide the plane into six sectors, and the three sectors in which the real part of $\zeta^3$ is negative are shaded: the sector containing the direction $\pi/3$, the sector containing the direction $-\pi/3$, and the sector containing the negative real axis. On the real axis, from left to right, are the point $y_0$, the origin, the point $x_0$ and the pole $\mathfrak{b}$, marked by a cross. The contour $\Sigma_\omega$ consists of the two rays from $y_0$ at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Sigma_\zeta$ consists of the two rays from $x_0$ at angles $\pi/3$ and $-\pi/3$, both traversed upward. So $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$. The rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, and the rays of $\Sigma_\omega$ run off to infinity inside unshaded sectors.}
   \end{image}
-  \caption{The contours in the proof of Theorem \ref{thm:BBP}. Dashed: the contours in \eqref{eq:inlierkernel}. Dash--dotted: the contour $\mathcal{C}_0$ around the cut, from the proof of Lemma \ref{lem:contours}, which replaces the negative real axis and is then opened up into $\mathcal{C}_w$. Solid: the contours $\mathcal{C}_w$ and $\mathcal{C}_z$ of Lemma \ref{lem:contours}, which pass near the double critical point $\chi=\tau/3$ of the phase. Panel (b) is panel (a) magnified near $\chi$ by the factor $1/\mu$, in the variables $z=\chi+\mu\zeta$, $w=\chi+\mu\omega$, so that $\chi$ becomes the origin, the point where the six lines meet. In panel (a) the shaded region is where $\Re\big(\phi(z)-\phi(\chi)\big)<0$, for $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$; near $\chi$ it becomes the three shaded sectors of panel (b), where $\Re\zeta^3<0$. The contours $\mathcal{C}_z$ and $\Sigma_\zeta$ lie in the shaded region and the contours $\mathcal{C}_w$ and $\Sigma_\omega$ in the unshaded region, away from their starting points: the rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, where $e^{\zeta^3/3}$ decays, and the rays of $\Sigma_\omega$ inside unshaded sectors, where $e^{-\omega^3/3}$ decays.}
+  \caption{The contours in the proof of Theorem \ref{thm:BBP}.}
   \label{Fig:BBPzoom}
 \end{figure}
 
@@ -1253,7 +1259,7 @@ On $\mathcal{C}_z$ we have $|\arg z|<\pi/3$ and $|X_1z|\to\infty$ uniformly, so
 $$
 \widetilde{I}_\alpha(X_1z)=(X_1z)^{-\alpha/2}I_\alpha\big(2\sqrt{X_1z}\big)=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{X_1z}}\,(1+o(1)).
 $$
-On $\mathcal{C}_w$ we have $|\arg w|<4\pi/5$ and $|w|\ge \mathfrak{p}_w\sin(\pi/5)$, so $|X_2w|\to\infty$ uniformly and
+On $\mathcal{C}_w$ we have $|\arg w|<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $|X_2w|\to\infty$ uniformly and
 $$
 \mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
 $$
