@@ -1056,6 +1056,26 @@ $$
 $$
 The proof has the same structure as the proof of Theorem \ref{thm:paths}: the contours are moved to pass through a critical point, which is now a double critical point at $\chi$, and the integrand is expanded there. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which first has to be replaced by a contour that can be moved.
 
+\subsubsection{The saddle point}
+
+We first find where the integrand is large and where it is small. Two factors of the $z$--integrand in \eqref{eq:inlierkernel} are exponentially large: the factor $e^{z^2/2-\tau_1z}$, and the Bessel factor, since $X$ is of order $\tau^3$ and $\widetilde{I}_\alpha(Xz)$ equals $e^{2\sqrt{Xz}}$ times a power of $Xz$ when $Xz$ is large. Together they give $e^{\phi_1(z)}$, and the other factors do not affect where the saddle point is. To leading order $\tau_i=3\chi$ and $X_i=4\chi^3$, and then
+$$
+\phi_i(z)=\chi^2\,\phi_\ast\Big(\frac{z}{\chi}\Big),\qquad \phi_\ast(v)=\frac{v^2}{2}-3v+4\sqrt{v}.
+$$
+The critical points of $\phi_\ast$ are found from
+$$
+\phi_\ast'(v)=v-3+\frac{2}{\sqrt v}=\frac{(\sqrt v-1)^2(\sqrt v+2)}{\sqrt v}.
+$$
+Since $\sqrt v$ has positive real part, the only critical point is $v=1$, and it is a double one: $\phi_\ast'(1)=\phi_\ast''(1)=0$ and $\phi_\ast'''(1)=\frac32$. So the saddle point is at $z=\chi$, and near it
+$$
+\phi_\ast(v)-\phi_\ast(1)=\frac14(v-1)^3+O\big((v-1)^4\big).
+$$
+This explains the scaling in Theorem \ref{thm:BBP}. With $z=\chi+\mu\zeta$, the cubic term is $\chi^2\cdot\frac14(\mu\zeta/\chi)^3=\frac{\mu^3}{4\chi}\zeta^3$, which equals $\frac{\zeta^3}{3}$ exactly when $\mu^3=\frac{4\chi}{3}$, that is, $\mu=(4\tau/9)^{1/3}$. So the integrand varies on the scale $\mu$ around $\chi$: this is why the pole is placed at $\gamma'=\chi+\mu\mathfrak{b}$, and why the times are $\tau_i=\tau+3\mu\vartheta_i$, which moves the saddle point from $\chi$ to $\chi+\mu\vartheta_i$. Finally, changing $X$ from $4\chi^3$ to $4\chi^3-\Theta\xi$ changes $2\sqrt{Xz}$ by approximately $-\frac{\Theta\xi}{2\chi^{3/2}}\sqrt z$, whose linear term in $\zeta$ is $-\frac{\mu\Theta}{4\chi^2}\,\xi\zeta$; this equals $-\xi\zeta$ exactly when $\mu\Theta=4\chi^2$, which is the definition of $\Theta$.
+
+The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ is smaller or larger than at the saddle point. It is shown in panel (a) of Figure \ref{Fig:BBPzoom}, where the region in which it is negative is shaded. Near $v=1$ it is the sign of $\Re (v-1)^3$, which is negative in the three sectors around the directions $e^{\pm \ii\pi/3}$ and $-1$, and positive in the three sectors around the directions $1$ and $e^{\pm 2\pi \ii/3}$. On the real axis, $\phi_\ast$ is increasing on $(0,\infty)$, because $\phi_\ast'\ge0$ there, so $\phi_\ast(v)<\phi_\ast(1)$ for $0<v<1$ and $\phi_\ast(v)>\phi_\ast(1)$ for $v>1$. The $z$--integrand is $e^{\phi_1(z)}$, so the $z$--contour should pass through $\chi$ and go off into the shaded region, in the directions $e^{\pm \ii\pi/3}$. The $w$--integrand will turn out to be $e^{-\phi_2(w)}$, so the $w$--contour should pass through $\chi$ and stay in the unshaded region. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which is far from $\chi$, and on it the Bessel factor oscillates instead of decaying. The next step replaces it by a contour that can be moved to $\chi$.
+
+
+
 \subsubsection{The contours}
 
 Let $K_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
