@@ -38,7 +38,7 @@ Accessibility Statement: a \href{https://go.osu.edu/hard-edge-inliers}{webpage v
 \begin{abstract}
 We define a new correlation kernel, which is the multi--time kernel for the hard--edge Pearcey process with inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. 
 
-As $\tau\to+\infty$, with the inlier parameter scaled appropriately, this kernel degenerates to a special case of the extended Airy kernel with parameters of Borodin and P'ech'e. This answers a case of an open problem of Forrester and Liu, and extends it to several times and to inliers.
+As $\tau\to+\infty$, with the inlier parameter scaled appropriately, this kernel degenerates to a special case of the extended Airy kernel with parameters of Borodin and P\'{e}ch\'{e}. This answers a case of an open problem of Forrester and Liu, and extends it to several times and to inliers.
 \end{abstract}
 
 \arXmaketitle
@@ -991,13 +991,11 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \begin{proof}
   Item 1 holds because $x-\eta_\ell=(g-2w)/\sqrt{N}$ and $u-\eta_\ell=(g-2z)/\sqrt{N}$. 
   
-  For item 2, $1-x=2(1+w/\sqrt{N})$ and $(h_{k_i}-N)\log(1+w/\sqrt{N})=\sigma_i w+o(1)$, and the same
-  holds for $u$. 
+  For item 2, $1-x=2(1+w/\sqrt{N})$ and $(h_{k_i}-N)\log(1+w/\sqrt{N})=\sigma_i w+o(1)$, and the same holds for $u$. 
   
   For item 3, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}-\frac{\epsilon^3}{24}-\cdots$ with $\epsilon=-2w/\sqrt{N}$, and $A(-1)$ cancels between $x$ and $u$. 
   
-  Item 4 holds
-  because $1+x=2\xmabs{w}/\sqrt{N}$. 
+  Item 4 holds because $1+x=2\xmabs{w}/\sqrt{N}$. 
   
   Item 5 follows from
   $$
@@ -1325,21 +1323,35 @@ which is the first term of \eqref{eq:limit}. Together with the limit of the doub
 \begin{thebibliography}{99}
 
 
+    \bibitem{ACvM} M. Adler, M. Cafasso and P. van Moerbeke, From the Pearcey to the Airy process, Electron. J. Probab. 16 (2011), 1048--1064.     
+  arXiv:1009.0683.
+
+    \bibitem{ADvM} M. Adler, J. Del\'epine and P. van Moerbeke, Dyson's nonintersecting Brownian motions with a few outliers, Comm. Pure Appl. Math. 62
+  (2009), 334--395. arXiv:0707.0442.
+  
   \bibitem{ADvMV} M. Adler, J. Del\'epine, P. van Moerbeke and P. Vanhaecke, A PDE for non--intersecting Brownian motions and applications, Adv. Math. 226 (2011), 1715--1755. arXiv:0911.0152.
 
+    \bibitem{AFvM} M. Adler, P.~L. Ferrari and P. van Moerbeke, Airy processes with wanderers and new universality classes, Ann. Probab. 38 (2010),
+  714--769. arXiv:0811.1863.
+  
 \bibitem{BBP} J. Baik, G. Ben Arous and S. P\'ech\'e, Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices, Ann. Probab. 33 (2005), 1643--1697.
 
   \bibitem{Beka} F.~A. Berezin and F.~I. Karpelevich, Zonal spherical functions and Laplace operators on some symmetric spaces, Dokl. Akad. Nauk SSSR 118 (1958), 9--12.
   
-  \bibitem{BP} A. Borodin and S. P\'ech\'e, Airy kernel with two sets of parameters in directed percolation and random matrix theory, J. Stat. Phys. 132 (2008), 275--290.
+
   
   \bibitem{BoKu} A. Borodin and J. Kuan, Random surface growth with a wall and Plancherel measures for $O(\infty)$, Comm. Pure Appl. Math. 63 (2010), 831--894. arXiv:0904.2607.
+  
+    \bibitem{BP} A. Borodin and S. P\'ech\'e, Airy kernel with two sets of parameters in directed percolation and random matrix theory, J. Stat. Phys. 132 (2008), 275--290.
 
   \bibitem{CK} M. Cerenzia and J. Kuan, Hard--edge asymptotics of the Jacobi growth process, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), 2329--2355. arXiv:1608.06384.
 
   \bibitem{DV} S. Delvaux and B. Vet\H{o}, The hard edge tacnode process and the hard edge Pearcey process with non--intersecting squared Bessel paths, Random Matrices Theory Appl. 4 (2015), 1550008. arXiv:1412.0831.
 
   \bibitem{DF} P. Desrosiers and P.~J. Forrester, A note on biorthogonal ensembles, J. Approx. Theory 152 (2008), 167--187. arXiv:math-ph/0608052.
+  
+      \bibitem{Forrester} P.~J. Forrester, The spectrum edge of random matrix ensembles, Nuclear Phys. B 402 (1993), 709--728.
+
 
   \bibitem{FL} P.~J. Forrester and D.-Z. Liu, Singular values for products of complex Ginibre matrices with a source: hard edge limit and phase transition, Comm. Math. Phys. 344 (2016), 333--368. arXiv:1503.07955.
 
@@ -1348,21 +1360,30 @@ which is the first term of \eqref{eq:limit}. Together with the limit of the doub
   
   \bibitem{GW} T. Guhr and T. Wettig, An Itzykson--Zuber--like integral and diffusion for complex ordinary and supermatrices, J. Math. Phys. 37 (1996), 6395--6413.
 
+    \bibitem{Johansson} K. Johansson, Discrete polynuclear growth and determinantal processes, Comm. Math. Phys. 242 (2003), 277--329.
 
+    \bibitem{KM} S. Karlin and J. McGregor, Coincidence probabilities, Pacific J. Math. 9 (1959), 1141--1164.
 
   \bibitem{KT} M. Katori and H. Tanemura, Noncolliding squared Bessel processes, J. Stat. Phys. 142 (2011), 592--615. arXiv:1008.0144.
 
   \bibitem{KO} W. K\"onig and N. O'Connell, Eigenvalues of the Laguerre process as non--colliding squared Bessel processes, Electron. Comm. Probab. 6 (2001), 107--114.
 
-
+    \bibitem{KMW1} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths and multiple orthogonal polynomials for modified Bessel weights, Comm. Math. Phys. 286 (2009), 217--275.
+  
   \bibitem{KMW2} A.~B.~J. Kuijlaars, A. Mart\'inez--Finkelshtein and F. Wielonsky, Non--intersecting squared Bessel paths: critical time and double scaling limit, Comm. Math. Phys. 308 (2011), 227--279. arXiv:1011.1278.
 
   \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/}{https://dlmf.nist.gov/}, Release 1.2.8 of 2026-09-15. F.~W.~J. Olver, A.~B. Olde Daalhuis, D.~W. Lozier, B.~I. Schneider, R.~F. Boisvert, C.~W. Clark, B.~R. Miller, B.~V. Saunders, H.~S. Cohl and M.~A. McClain, eds.
 
+    \bibitem{PS} M. Pr\"ahofer and H. Spohn, Scale invariance of the PNG droplet and the Airy process, J. Stat. Phys. 108 (2002), 1071--1106.
 
   \bibitem{Szego} G. Szeg\H{o}, Orthogonal Polynomials, 4th edition, American Mathematical Society Colloquium Publications 23, American Mathematical Society, Providence, RI, 1975.
 
-  
+      \bibitem{TWAiry} C.~A. Tracy and H. Widom, Level--spacing distributions and the Airy kernel, Comm. Math. Phys. 159 (1994), 151--174.
+
+    \bibitem{TWBessel} C.~A. Tracy and H. Widom, Level spacing distributions and the Bessel kernel, Comm. Math. Phys. 161 (1994), 289--309.
+
+    \bibitem{TWPearcey} C.~A. Tracy and H. Widom, The Pearcey process, Comm. Math. Phys. 263 (2006), 381--400.
+    
   \bibitem{Watson} G. N. Watson, A Treatise on the Theory of Bessel Functions, 2nd edition, Cambridge University Press, 1944.
 
 
