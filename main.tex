@@ -320,7 +320,7 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Ku
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
   \begin{multline*}
-  K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
+  K_{\psi}\big(\xmpoint{z,k},\xmpoint{z',k'}\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
   + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $\xminterval{[-1,1]}$ and none of the points $\eta_1,\ldots,\eta_r$.
@@ -508,14 +508,14 @@ For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to
   $$
   \eta_1 = \cdots = \eta_r = -1 - \frac{g}{\sqrt{N}} ,
   $$
-  and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)$ is the
-  probability that none of the distinct sites $(z_1,k_1),\ldots,(z_m,k_m)$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity and
+  and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)$ is the
+  probability that none of the distinct sites $\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity and
   $$
   \lim_{N \to \infty} \frac{h_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
   $$
   Assume that for every pair $i \neq j$, either $\sigma_i \neq \sigma_j$, or $k_i = k_j$ for all $N$. Then
   $$
-  \lim_{N \to \infty} N^{m/4} \, \rho^{\Delta}_m\big((z_1,k_1),\ldots,(z_m,k_m)\big)
+  \lim_{N \to \infty} N^{m/4} \, \rho^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)
   = \det\Big[ 2\sqrt{\nu_i \nu_j} \cdot L^{b,r,g/2}\big(\sigma_i,\nu_i^2 ; \sigma_j,\nu_j^2\big) \Big]_{i,j=1}^m .
   $$
   In particular, the limit does not depend on $a$.
@@ -546,7 +546,7 @@ There is also a natural description of the inliers:
   \begin{proposition}\label{prop:bernoullirule}
   Let $0<\theta\le\frac12$. One step of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with the function $1+\theta(x-1)$ is the following random update. It takes place in a single unit of time. Within a level, all the particles move simultaneously: the new configuration of the level is chosen as a whole. The levels are treated one after another, in the order $k=1,2,3,\ldots$, because the choice on level $k$ depends on the new configuration of level $k-1$ (and on the old configuration of level $k$, but on nothing else).
   \begin{enumerate}
-  \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $|z'_i-z_i|\le1$ for all $i$, assign the weight
+  \item Let $z_1<\cdots<z_m$ be the sites of the particles on level $k$ before the step. To a configuration $z'_1<\cdots<z'_m$ with $\xmabs{z'_i-z_i}\le1$ for all $i$, assign the weight
   \[
   W_k(z,z')=\prod_{i\,:\,z'_i\neq z_i}\theta\,V_k(z_i,z'_i)\ \cdot\ \prod_{\text{runs}}D_k(z,\ell),
   \]
@@ -824,13 +824,13 @@ By the definition of $p^{\alpha}$ at negative time,
   so that $T^{(\theta)}_k(z,z')=\frac{H_k(z')}{H_k(z)}\det\big[M(z_i,z'_j)\big]_{i,j=1}^m$. In words, the entries of $T$ are minors of $M$, so we need $M$ to be totally nonnegative. We will use the fact that a tridiagonal matrix with nonnegative entries whose principal minors are nonnegative is totally nonnegative \cite{GantmacherKrein}.
 
   \underline{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
-  $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $|y-y'|\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
+  $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $\xmabs{y-y'}\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
   x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in\xminterval{(-1,1)}$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
   the leading coefficients of the $\widetilde J^{(k)}_y$ are positive.
 
   \underline{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
   $$
-  \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\Big|\sum_y c_y\widetilde{J}^{(k)}_y(x)\Big|^2w_k(x)\,dx\geq0,
+  \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\xmabs{\sum_y c_y\widetilde{J}^{(k)}_y(x)}^2w_k(x)\,dx\geq0,
   $$
   because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $\xminterval{[-1,1]}$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
 
@@ -865,7 +865,7 @@ By the definition of $p^{\alpha}$ at negative time,
   T^{(\theta)}_k(z,z')=\frac{\Phi_k(z')}{\Phi_k(z)}\det\big[\widehat{M}(z_i,z'_j)\big]_{i,j=1}^m,\qquad \Phi_k(z)=H_k(z)\prod_{i=1}^m\lambda_k(z_i).
   $$
 
-  \underline{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $|z'_i-z_i|\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
+  \underline{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $\xmabs{z'_i-z_i}\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
   $1\le i<m$. If $z'_{i+1}\geq z_i+2$, then for $i'\le i<j$ we have $z'_j\geq z'_{i+1}\geq z_i+2\geq z_{i'}+2$, so $N(i',j)=0$. If $z'_i\le z_{i+1}-2$, then for $j\le i<i'$ we have $z'_j\le
   z'_i\le z_{i+1}-2\le z_{i'}-2$, so $N(i',j)=0$. In either case $N$ is block triangular for the partition $\{1,\ldots,i\}\cup\{i+1,\ldots,m\}$. In the remaining case $z'_{i+1}\le z_i+1$ and
   $z'_i\geq z_{i+1}-1$, and then
@@ -971,7 +971,7 @@ J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Bi
  $$
  by passing to the limit term by term.
 
-We now collect the asymptotics of the remaining factors. Write the two points as $(z_i,k_i)$ and $(z_j,k_j)$, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$.
+We now collect the asymptotics of the remaining factors. Write the two points as $\xmpoint{z_i,k_i}$ and $\xmpoint{z_j,k_j}$, and write $h_{k_i}=N+\sigma_i\sqrt{N}+o(\sqrt{N})$.
 
 
   \begin{lemma}\label{lem:nonexp}
@@ -1014,15 +1014,15 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2 w)\,\widetilde{I}_b(\nu_j^2
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
-  to the double integral in $K_\psi\big((z_i,k_i),(z_j,k_j)\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
+  to the double integral in $K_\psi\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
   the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The holes of a determinantal point process on a discrete set again form a determinantal point process, whose correlation kernel is $\delta-K_\psi$, where $\delta$ is the Kronecker delta of the two sites \cite[equation (37)]{CK}. Hence $\rho^{\Delta}_m$ is the determinant of $\delta-K_\psi$ at the $m$ sites, and the minus sign above cancels against the minus sign in $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
   
     It remains to treat $\delta$ and the single integral
   $$
   S=\id_{k_i\geq k_j}\int_{-1}^{1}\widetilde{J}^{(k_i)}_{z_i}(x)\,\widetilde{J}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
   $$
-  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $(z_i,k_i)$ differs from
-  $(z_j,k_j)$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
+  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $\xmpoint{z_i,k_i}$ differs from
+  $\xmpoint{z_j,k_j}$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
   $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$ and $dx=-\frac{2}{\sqrt N}\,dw$, give
   $$
   S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
@@ -1038,7 +1038,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot p^b_{(\sigma_i-\sigma_j)/2}(\nu_j^2,\nu_i^2)\,\mathbf{1}_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
   $L^{b,r,g/2}(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2)$ with the same prefactor as the double integral. Therefore
   $$
-  N^{1/4}\,\frac{c_j}{c_i}\,\big(\delta-K_\psi\big)\big((z_i,k_i),(z_j,k_j)\big)\to 2\sqrt{\nu_i\nu_j}\cdot L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big),
+  N^{1/4}\,\frac{c_j}{c_i}\,\big(\delta-K_\psi\big)\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)\to 2\sqrt{\nu_i\nu_j}\cdot L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big),
   $$
   and taking the $m\times m$ determinant proves Theorem \ref{thm:Jacobi}.
   
@@ -1120,7 +1120,7 @@ both oriented from the lower half--plane to the upper half--plane. Then the doub
 \end{lemma}
 
 \begin{proof}
-\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $|\widetilde{I}_\alpha(Xz)|\le Ce^{2\sqrt{X|z|}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
+\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $\xmabs{\widetilde{I}_\alpha(Xz)}\le Ce^{2\sqrt{X\xmabs{z}}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
 
 \underline{The $w$--contour.} Fix $z\in\mathcal{C}_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\mathcal{C}_z$. By Lemma \ref{lem:jump}, with $w=-y$,
 \begin{align*}
@@ -1244,7 +1244,7 @@ which follows from $X_i=4\chi_i^3-\Theta\xi_i$ and $\Theta^2\chi_i^{-9/2}=O(\tau
 \phi_i''(\chi_i)&=1-\tfrac12\sqrt{X_i}\,\chi_i^{-3/2}=\tfrac12\varepsilon_i\chi_i^{-3/2}, &
 \phi_i'''(\chi_i)&=\tfrac34\sqrt{X_i}\,\chi_i^{-5/2}=\tfrac{3}{2\chi_i}-\tfrac34\varepsilon_i\chi_i^{-5/2},
 \end{align*}
-and $\phi_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $|z-\chi_i|\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a double critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
+and $\phi_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $\xmabs{z-\chi_i}\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a double critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula (... no comment) and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
 $$
 \phi_i(\chi_i+\mu\varsigma)-\phi_i(\chi_i)=-\frac{\mu\,\varepsilon_i}{\chi_i^{1/2}}\,\varsigma+\frac{\mu^2\varepsilon_i}{4\chi_i^{3/2}}\,\varsigma^2+\frac{\mu^3}{4\chi_i}\,\varsigma^3+O(\tau^{-2/3})
 \ \longrightarrow\ \frac{\varsigma^3}{3}-\xi_i\varsigma ,
