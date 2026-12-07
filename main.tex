@@ -304,7 +304,7 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Ku
   \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
-  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
+  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\xmnorm{J^{(a_k,b)}_z}$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
 
     Fix a level $k$ and write $m=h_k$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
   $$
@@ -981,7 +981,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \item $\displaystyle \frac{(1-x)^{h_{k_i}-N}}{(1-u)^{h_{k_j}-N}}=2^{h_{k_i}-h_{k_j}}\,e^{\sigma_i w-\sigma_j z}\,\big(1+o(1)\big)$;
   \item $\displaystyle N\big(A(x)-A(u)\big)=-\frac{w^2}{2}+\frac{z^2}{2}+O(N^{-1/2})$;
   \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,\xmabs{w}^b\,\big(1+o(1)\big)$;
-  \item $\displaystyle \big\|J^{(a_{k_i},b)}_{z_i}\big\|^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
+  \item $\displaystyle \xmnorm{J^{(a_{k_i},b)}_{z_i}}^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
   \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\widetilde{I}_b(\nu_i^2 w)+o(1)\Big)$, and likewise
   $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
   \item $\displaystyle \frac{dx\,du}{x-u}=\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
@@ -1001,7 +1001,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   
   Item 5 follows from
   $$
-  \big\|J^{(a,b)}_n\big\|^2=\frac{2^{a+b+1}}{2n+a+b+1}\cdot\frac{\Gamma(n+a+1)\Gamma(n+b+1)}{\Gamma(n+1)\Gamma(n+a+b+1)}\sim\frac{2^{a+b}}{n}.
+  \xmnorm{J^{(a,b)}_n}^2=\frac{2^{a+b+1}}{2n+a+b+1}\cdot\frac{\Gamma(n+a+1)\Gamma(n+b+1)}{\Gamma(n+1)\Gamma(n+a+b+1)}\sim\frac{2^{a+b}}{n}.
   $$
   
   Item 6 is Lemma \ref{lem:MH} with $\omega=-2w$, combined with item 5. 
