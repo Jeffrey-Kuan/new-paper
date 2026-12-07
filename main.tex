@@ -188,14 +188,14 @@ This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from
 
   
   
-Consider $n$ such paths on a time interval $[0,1]$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
+Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline}\label{doubleintegral:confluent:a0}
 K_n^{\Pea}(s,x;t,y) = -p^{\alpha}_{t-s}(x,y) \id_{t>s} \\
 - \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p^{\alpha}_{t-1}(w,y)
 p^{\alpha}_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
-where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $(-\infty,0]$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
+where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $\xminterval{(-\infty,0]}$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
 
 \begin{figure}[h!]
   \begin{image}
@@ -219,7 +219,7 @@ where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the poin
   \caption{The contour integrals in \eqref{doubleintegral:confluent:a0}.}
 \end{figure}
   
-The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in(0,\infty)$, and we rescale time and space variables $t$ and $y$ as (this corrects a minor typo in the arXiv version of their paper)
+The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the starting points are $0$ and the endpoints are equal to $b=2qn$ with a free parameter $q\in\xminterval{(0,\infty)}$, and we rescale time and space variables $t$ and $y$ as (this corrects a minor typo in the arXiv version of their paper)
 \begin{equation}\label{spacetimescale} 
 \frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\qquad \frac{2q}{(1+q)^2}yn^{-1/2}
 \end{equation}
@@ -241,7 +241,7 @@ For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alph
 \]
 where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}. 
 
-The nonintersecting squared Bessel paths are the eigenvalues of a matrix--valued process: for integer $\alpha$, they are the eigenvalues of the Laguerre process \cite{KO}, conditioned on its value at time $1$; see also the introduction of \cite{DV}. At a fixed time $t\in(0,1)$ this reduces to the ensemble above: comparing the Karlin--McGregor density of the paths from $0$ to $b_1,\ldots,b_n$ with the density above shows that the positions at time $t$ are distributed as the eigenvalues of $Y\Yct$ with
+The nonintersecting squared Bessel paths are the eigenvalues of a matrix--valued process: for integer $\alpha$, they are the eigenvalues of the Laguerre process \cite{KO}, conditioned on its value at time $1$; see also the introduction of \cite{DV}. At a fixed time $t\in\xminterval{(0,1)}$ this reduces to the ensemble above: comparing the Karlin--McGregor density of the paths from $0$ to $b_1,\ldots,b_n$ with the density above shows that the positions at time $t$ are distributed as the eigenvalues of $Y\Yct$ with
 $$
 \sigma^2=2t(1-t),\qquad \zeta_j=t\sqrt{b_j}.
 $$
@@ -280,7 +280,7 @@ The transition matrices of this process can be written in terms of a determinant
 
 
   
-For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
+For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
   \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (19)]{CK};
   \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
@@ -304,13 +304,13 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
-  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big([-1,1],w_k(x)\,dx\big)$.
+  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\|J^{(a_k,b)}_z\|$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
 
     Fix a level $k$ and write $m=h_k$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
   $$
   H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\widetilde{J}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
   $$
-  which is positive \cite[Section 4]{CK}. For a function $\varphi$ on $[-1,1]$, define the matrix $T^{\varphi}_k$, indexed by configurations of $m$ particles on level $k$, by
+  which is positive \cite[Section 4]{CK}. For a function $\varphi$ on $\xminterval{[-1,1]}$, define the matrix $T^{\varphi}_k$, indexed by configurations of $m$ particles on level $k$, by
   $$
   T^{\varphi}_k(z,z')=\frac{H_k(z')}{H_k(z)}\,\det\Big[\int_{-1}^{1}\varphi(x)\,\widetilde{J}^{(k)}_{z_i}(x)\,\widetilde{J}^{(k)}_{z'_j}(x)\,w_k(x)\,dx\Big]_{i,j=1}^m .
   $$
@@ -323,7 +323,7 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   K_{\psi}\big((z,k),(z',k')\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
   + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
-  where the $u$--contour is a counterclockwise loop which encloses $[-1,1]$ and none of the points $\eta_1,\ldots,\eta_r$.
+  where the $u$--contour is a counterclockwise loop which encloses $\xminterval{[-1,1]}$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
   
   \begin{figure}
@@ -348,14 +348,14 @@ For a function $\psi$ on $[-1,1]$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Sect
   
   This is proved exactly as \cite[Theorem 2.1]{CK}; we only indicate where the function $\psi$ enters. For $\psi=\psi_T$ the statement is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement.
 
-By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in C^1[-1,1]$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
+By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in C^1\xminterval{[-1,1]}$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
 \begin{enumerate}
 \item $E(1)=1$, in \cite[equation (22)]{CK};
 \item the expansion of $(x-1)^jE(x)$ in Jacobi polynomials converges at the points of the contour; this holds because $\psi$ is entire;
 \item $1/E$ is analytic on and inside the contour, so that the functions $\Phi$ of \cite[Proposition 6.1]{CK}, which are contour integrals of $\widetilde{J}^{(k)}_{z}(w)\,E(w)^{-1}(w-1)^{-j-1}$, are given by the residue at $w=1$;
 \item $E$ is analytic at $1$, in the last step of the proof of \cite[Theorem 2.1]{CK}.
 \end{enumerate}
-The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $[-1,1]$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
+The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $\xminterval{[-1,1]}$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
 
 \subsection{Extended Airy Kernel with Parameters}
 
@@ -531,7 +531,7 @@ There is also a natural description of the inliers:
   \begin{proposition}\label{prop:bernoulli}
   Let $0<\theta\le\frac12$.
   \begin{enumerate}
-  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $|z'_i-z_i|\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.   (See also \cite[Proposition 5.1(4)]{CK} for a related sufficient condition.)
+  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $\xmabs{z'_i-z_i}\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.   (See also \cite[Proposition 5.1(4)]{CK} for a related sufficient condition.)
   \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
   a probability measure, and every particle is at most $r$ sites to the right of its densely packed position.
   \end{enumerate}
@@ -767,7 +767,7 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
  p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  \qquad p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
-  The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $(-\infty,0)$ with $f_0(0)=0$, so $f_0(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\mathrm{Re}\,f_0>0$ except near $\zeta=0$. Hence $e^{nf_0(w/(2qn))-nf_0(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $nf_0(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. The phase is evaluated at $\zeta=w/(2qn)$ and at $\zeta=z/(2qn)$, so this happens when $w$ and $z$ are of order $2qn\cdot n^{-1/2}=2q\sqrt n$. We therefore write
+  The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $\xminterval{(-\infty,0)}$ with $f_0(0)=0$, so $f_0(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\mathrm{Re}\,f_0>0$ except near $\zeta=0$. Hence $e^{nf_0(w/(2qn))-nf_0(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $nf_0(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. The phase is evaluated at $\zeta=w/(2qn)$ and at $\zeta=z/(2qn)$, so this happens when $w$ and $z$ are of order $2qn\cdot n^{-1/2}=2q\sqrt n$. We therefore write
   $$
   w=2q\sqrt n\,\widetilde{w}, \qquad z=2q\sqrt n\,\widetilde{z} ,
   $$
@@ -825,20 +825,20 @@ By the definition of $p^{\alpha}$ at negative time,
 
   \underline{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
   $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $|y-y'|\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
-  x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in(-1,1)$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
+  x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in\xminterval{(-1,1)}$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
   the leading coefficients of the $\widetilde J^{(k)}_y$ are positive.
 
   \underline{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
   $$
   \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\Big|\sum_y c_y\widetilde{J}^{(k)}_y(x)\Big|^2w_k(x)\,dx\geq0,
   $$
-  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $[-1,1]$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
+  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $\xminterval{[-1,1]}$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
 
   \underline{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
   $[M(z_i,z'_j)]$ then has a zero block in rows $1,\ldots,p$ and columns $p,\ldots,m$. Since $p+(m-p+1)>m$, its determinant vanishes. The case $z'_p\leq z_p-2$ is the same with rows
   $p,\ldots,m$ and columns $1,\ldots,p$. This proves item (a).
 
-  \underline{Item (b).} Since $\eta_\ell<-1$, we have $\theta_\ell=\frac{1}{1-\eta_\ell}\in(0,\frac12)$, and
+  \underline{Item (b).} Since $\eta_\ell<-1$, we have $\theta_\ell=\frac{1}{1-\eta_\ell}\in\xminterval{(0,\frac12)}$, and
   $$
   \frac{x-\eta_\ell}{1-\eta_\ell}=1+\frac{x-1}{1-\eta_\ell}=\varphi_{\theta_\ell}(x),\qquad\text{so}\qquad \psi_0=\prod_{\ell=1}^{r}\varphi_{\theta_\ell}.
   $$
@@ -951,11 +951,11 @@ We first determine saddle points. This step is essentially identical to the prev
   \caption{Saddle points and contours of integration.}
   \label{Sad2}
 \end{figure}
-The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $(-1,1)$, so $A(x)<A(-1)$ for $x\in(-1,1]$. We deform the $u$--contour to the two rays in the figure, on which $\mathrm{Re}\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
+The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $\xminterval{(-1,1)}$, so $A(x)<A(-1)$ for $x\in\xminterval{(-1,1]}$. We deform the $u$--contour to the two rays in the figure, on which $\mathrm{Re}\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
 $$
 x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} ,
 $$
-in which $N\big(A(x)-A(u)\big)\to-\frac{w^2}{2}+\frac{z^2}{2}$. Here and below, $w$ and $z$ without subscripts are integration variables, and sites are written with subscripts. The interval $x\in[-1,1]$ corresponds to $w\in[-\sqrt{N},0]$. The rays start at $u=-1-\frac{2\delta}{\sqrt N}$ with $0<\delta<\frac g2$, so that the points $\eta_\ell=-1-\frac{g}{\sqrt N}$ stay outside the contour; near $-1$ the $u$--contour corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane, traversed upward.
+in which $N\big(A(x)-A(u)\big)\to-\frac{w^2}{2}+\frac{z^2}{2}$. Here and below, $w$ and $z$ without subscripts are integration variables, and sites are written with subscripts. The interval $x\in\xminterval{[-1,1]}$ corresponds to $w\in\xminterval{[-\sqrt{N},0]}$. The rays start at $u=-1-\frac{2\delta}{\sqrt N}$ with $0<\delta<\frac g2$, so that the points $\eta_\ell=-1-\frac{g}{\sqrt N}$ stay outside the contour; near $-1$ the $u$--contour corresponds to the line $\delta+\ii\mathbb{R}$ in the $z$--plane, traversed upward.
 
 
 To analyze the ``non--exponential'' terms, we use a lemma concerning the asymptotics of the Jacobi polynomial near the saddle point $x=u=-1$:
@@ -1076,17 +1076,17 @@ $$
 $$
 This explains the scaling in Theorem \ref{thm:BBP}. With $z=\chi+\mu\zeta$, the cubic term is $\chi^2\cdot\frac14(\mu\zeta/\chi)^3=\frac{\mu^3}{4\chi}\zeta^3$, which equals $\frac{\zeta^3}{3}$ exactly when $\mu^3=\frac{4\chi}{3}$, that is, $\mu=(4\tau/9)^{1/3}$. So the integrand varies on the scale $\mu$ around $\chi$: this is why the pole is placed at $\gamma'=\chi+\mu\mathfrak{b}$, and why the times are $\tau_i=\tau+3\mu\vartheta_i$, which moves the saddle point from $\chi$ to $\chi+\mu\vartheta_i$. Finally, changing $X$ from $4\chi^3$ to $4\chi^3-\Theta\xi$ changes $2\sqrt{Xz}$ by approximately $-\frac{\Theta\xi}{2\chi^{3/2}}\sqrt z$, whose linear term in $\zeta$ is $-\frac{\mu\Theta}{4\chi^2}\,\xi\zeta$; this equals $-\xi\zeta$ exactly when $\mu\Theta=4\chi^2$, which is the definition of $\Theta$.
 
-The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ is smaller or larger than at the saddle point. It is shown in panel (a) of Figure \ref{Fig:BBPzoom}, where the region in which it is negative is shaded. Near $v=1$ it is the sign of $\Re (v-1)^3$, which is negative in the three sectors around the directions $e^{\pm \ii\pi/3}$ and $-1$, and positive in the three sectors around the directions $1$ and $e^{\pm 2\pi \ii/3}$. On the real axis, $\phi_\ast$ is increasing on $(0,\infty)$, because $\phi_\ast'\ge0$ there, so $\phi_\ast(v)<\phi_\ast(1)$ for $0<v<1$ and $\phi_\ast(v)>\phi_\ast(1)$ for $v>1$. The $z$--integrand is $e^{\phi_1(z)}$, so the $z$--contour should pass through $\chi$ and go off into the shaded region, in the directions $e^{\pm \ii\pi/3}$. The $w$--integrand will turn out to be $e^{-\phi_2(w)}$, so the $w$--contour should pass through $\chi$ and stay in the unshaded region. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which is far from $\chi$, and on it the Bessel factor oscillates instead of decaying. The next step replaces it by a contour that can be moved to $\chi$.
+The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ is smaller or larger than at the saddle point. It is shown in panel (a) of Figure \ref{Fig:BBPzoom}, where the region in which it is negative is shaded. Near $v=1$ it is the sign of $\Re (v-1)^3$, which is negative in the three sectors around the directions $e^{\pm \ii\pi/3}$ and $-1$, and positive in the three sectors around the directions $1$ and $e^{\pm 2\pi \ii/3}$. On the real axis, $\phi_\ast$ is increasing on $\xminterval{(0,\infty)}$, because $\phi_\ast'\ge0$ there, so $\phi_\ast(v)<\phi_\ast(1)$ for $0<v<1$ and $\phi_\ast(v)>\phi_\ast(1)$ for $v>1$. The $z$--integrand is $e^{\phi_1(z)}$, so the $z$--contour should pass through $\chi$ and go off into the shaded region, in the directions $e^{\pm \ii\pi/3}$. The $w$--integrand will turn out to be $e^{-\phi_2(w)}$, so the $w$--contour should pass through $\chi$ and stay in the unshaded region. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which is far from $\chi$, and on it the Bessel factor oscillates instead of decaying. The next step replaces it by a contour that can be moved to $\chi$.
 
 
 
 \subsubsection{The contours}
 
-We will need to deform the $w$--contour $(-\infty,0]$ to a contour that goes through the saddle point $\chi$. To do this, we will rewrite the integral as a Hankel contour, as shown in Figure \ref{Fig:BBPzoom}. It looks like a hairpin. I have this theory that if more women were in mathematics, it'd be called a hairpin contour. If I said this at a restaurant to colleagues, they might respond with silence and then you could hear a hairpin drop. 
+We will need to deform the $w$--contour $\xminterval{(-\infty,0]}$ to a contour that goes through the saddle point $\chi$. To do this, we will rewrite the integral as a Hankel contour, as shown in Figure \ref{Fig:BBPzoom}. It looks like a hairpin. I have this theory that if more women were in mathematics, it'd be called a hairpin contour. If I said this at a restaurant to colleagues, they might respond with silence and then you could hear a hairpin drop. 
 
 Let $K_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
 $$
-\mathfrak{k}_Y(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus(-\infty,0],
+\mathfrak{k}_Y(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus\xminterval{(-\infty,0]},
 $$
 with principal branches.
 
