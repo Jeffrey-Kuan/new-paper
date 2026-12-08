@@ -30,7 +30,7 @@
 \setmainfont{TeX Gyre Heros}
 
 \xmnewsymbol[Y-conjugate-transpose]{\Yct}{Y^*}
-
+\xmnewsymbol[contour]{\Con}{\mathcal{C}}
 
 \title{The multi--time hard--edge Pearcey kernel with inliers}
 \author{Jeffrey Kuan \\ THE Ohio State University}
@@ -1113,32 +1113,32 @@ At $w=-y\pm\ii0$ we have $\sqrt{w}=\pm\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}
 \begin{lemma}\label{lem:contours}
 Let $X,Y>0$, $\tau_1,\tau_2\in\mathbb{R}$, $\gamma'>0$, and let $0<\mathfrak{p}_w<\mathfrak{p}_z<\gamma'$. Put
 $$
-\mathcal{C}_z=\{\mathfrak{p}_z+\varrho e^{\pm \ii\pi/3}:\varrho\ge0\},\qquad \mathcal{C}_w=\{\mathfrak{p}_w+\varrho e^{\pm 4\pi \ii/5}:\varrho\ge0\},
+\Con_z=\{\mathfrak{p}_z+\varrho e^{\pm \ii\pi/3}:\varrho\ge0\},\qquad \Con_w=\{\mathfrak{p}_w+\varrho e^{\pm 4\pi \ii/5}:\varrho\ge0\},
 $$
 both oriented from the lower half--plane to the upper half--plane. Then the double integral in \eqref{eq:inlierkernel}, including the factor $\frac{1}{2\pi \ii}$, equals
 \begin{equation}\label{bbp:deformed}
--\frac{Y^{\alpha/2}}{2\pi^2}\int_{\mathcal{C}_z}dz\int_{\mathcal{C}_w}dw\;\mathfrak{k}_Y(w)\,\widetilde{I}_\alpha(Xz)\,
+-\frac{Y^{\alpha/2}}{2\pi^2}\int_{\Con_z}dz\int_{\Con_w}dw\;\mathfrak{k}_Y(w)\,\widetilde{I}_\alpha(Xz)\,
 \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
 \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $\xmabs{\widetilde{I}_\alpha(Xz)}\le Ce^{2\sqrt{X\xmabs{z}}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\mathcal{C}_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\mathcal{C}_z$.
+\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $\xmabs{\widetilde{I}_\alpha(Xz)}\le Ce^{2\sqrt{X\xmabs{z}}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\Con_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\Con_z$.
 
-\underline{The $w$--contour.} Fix $z\in\mathcal{C}_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\mathcal{C}_z$. By Lemma \ref{lem:jump}, with $w=-y$,
+\underline{The $w$--contour.} Fix $z\in\Con_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\Con_z$. By Lemma \ref{lem:jump}, with $w=-y$,
 \begin{align*}
 \int_{-\infty}^0Y^\alpha\xmabs{w}^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
-&=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\mathcal{C}_0}\mathfrak{k}_Y(w)g(w)\,dw,
+&=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\Con_0}\mathfrak{k}_Y(w)g(w)\,dw,
 \end{align*}
-where $\mathcal{C}_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le\xmabs{\arg w}\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\mathcal{C}_w$ lies to the left of $\mathcal{C}_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\mathcal{C}_0$ can be replaced by $\mathcal{C}_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
+where $\Con_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le\xmabs{\arg w}\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\Con_w$ lies to the left of $\Con_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\Con_0$ can be replaced by $\Con_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
 \end{proof}
 
 Fix $y_0<x_0<\mathfrak{b}$ and apply Lemma \ref{lem:contours} with $\mathfrak{p}_z=\chi+\mu x_0$ and $\mathfrak{p}_w=\chi+\mu y_0$, which is allowed for $\tau$ large. The change of variables is
 \begin{equation}\label{bbp:subst}
 z=\chi+\mu\,\zeta,\qquad w=\chi+\mu\,\omega ,
 \end{equation}
-under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zeta$ and $\Sigma_\omega$ of \eqref{eq:limit}. See Figure \ref{Fig:BBPzoom}. The following hold exactly:
+under which $\Con_z$ and $\Con_w$ become the contours $\Sigma_\zeta$ and $\Sigma_\omega$ of \eqref{eq:limit}. See Figure \ref{Fig:BBPzoom}. The following hold exactly:
 \begin{equation}\label{bbp:exact}
 \frac{w-\gamma'}{z-\gamma'}=\frac{\omega-\mathfrak{b}}{\zeta-\mathfrak{b}},\qquad \frac{dz\,dw}{z-w}=\mu\,\frac{d\zeta\,d\omega}{\zeta-\omega},\qquad z-\chi_1=\mu(\zeta-\vartheta_1),\qquad w-\chi_2=\mu(\omega-\vartheta_2).
 \end{equation}
@@ -1165,7 +1165,7 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
       \draw[mid] (-1.9,-0.24) -- (0,-0.24) arc [start angle=-90, end angle=90, radius=0.24] -- (-0.9,0.24);
       \draw[mid,-{Stealth[length=2.2mm]}] (-0.9,0.24) -- (-1.9,0.24);
       \draw[mid] (-1.9,0.24) -- (-2.866,0.24);
-      \node[below, lab] at (-2.2,-0.3) {$\mathcal{C}_0$};
+      \node[below, lab] at (-2.2,-0.3) {$\Con_0$};
       \draw[old,-{Stealth[length=2.5mm]}] (-2.866,0) -- (-1.3,0);
       \draw[old] (-1.3,0) -- (0,0);
       \node[above, lab] at (-1.75,0.28) {$w\in(-\infty,0]$};
@@ -1176,12 +1176,12 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
       \draw[new] (-0.558,-1.558) -- (1.586,0);
       \draw[new,-{Stealth[length=2.5mm]}] (1.586,0) -- (-0.558,1.558);
       \draw[new] (-0.558,1.558) -- (-2.702,3.115);
-      \node[above right, lab] at (-1.458,2.108) {$\mathcal{C}_w$};
+      \node[above right, lab] at (-1.458,2.108) {$\Con_w$};
       \draw[new,-{Stealth[length=2.5mm]}] (3.641,-3.248) -- (2.704,-1.624);
       \draw[new] (2.704,-1.624) -- (1.766,0);
       \draw[new,-{Stealth[length=2.5mm]}] (1.766,0) -- (2.704,1.624);
       \draw[new] (2.704,1.624) -- (3.641,3.248);
-      \node[right, lab] at (3.253,2.224) {$\mathcal{C}_z$};
+      \node[right, lab] at (3.253,2.224) {$\Con_z$};
       \node[font=\scriptsize] at (1.956,0) {$\times$};
       \fill (1.686,0) circle (1.3pt);
       \draw[thin] (1.266,-0.36) rectangle (2.106,0.36);
@@ -1227,7 +1227,7 @@ under which $\mathcal{C}_z$ and $\mathcal{C}_w$ become the contours $\Sigma_\zet
       \node[lab] at (0,-3.922) {(b) the $\zeta$-- and $\omega$--planes};
     \end{scope}
   \end{tikzpicture}
-  \xmalt{Two panels. Panel a shows the complex plane of the variables $z$ and $w$, with the real axis horizontal and the origin marked. Two dashed contours are the contours in the definition of the kernel $L$: the negative real axis, traversed to the right, for $w$, and a vertical line $\delta+\ii\mathbb{R}$ just to the right of the origin, traversed upward, for $z$. A dash-dotted contour, labelled $\mathcal{C}_0$, is the intermediate contour in the proof of Lemma lem:contours: it is a hairpin around the negative real axis, coming in from the left just below the axis, turning around the origin, and going back out to the left just above the axis. Two solid contours are the contours after Lemma lem:contours. Both start near the point $\chi=\tau/3$, which is far to the right of the origin on the positive real axis. The contour $\mathcal{C}_w$ consists of two rays going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$, and the contour $\mathcal{C}_z$ consists of two rays going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$; both are traversed upward. The pole $\gamma'$ is marked by a cross on the real axis just to the right of the starting point of $\mathcal{C}_z$. The point $\chi$ is marked by a dot; it is the double critical point of the phase $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$. The region where the real part of $\phi(z)-\phi(\chi)$ is negative is shaded. It has three parts, which all touch the point $\chi$: a bounded part shaped like a teardrop, which contains the origin and has its tip at $\chi$, and two unbounded parts, one going up and to the right from $\chi$ and one going down and to the right. The rays of $\mathcal{C}_z$ lie inside the two unbounded shaded parts, and the rays of $\mathcal{C}_w$ lie in the unshaded region, passing above and below the teardrop. The dashed vertical line crosses the teardrop near the origin and lies in the unshaded region above and below it; the dashed negative real axis is in the unshaded region except near the origin. A small rectangle is drawn around it, and dotted lines join it to panel b, which is a magnification of the rectangle. Panel b shows the plane of the variables $\zeta$ and $\omega$, where $z=\chi+\mu\zeta$ and $w=\chi+\mu\omega$. The origin, which corresponds to $z=\chi$, is marked by a dot without a label. Six lines through the origin, at angles $\pi/6$, $\pi/2$, $5\pi/6$, $7\pi/6$, $3\pi/2$ and $11\pi/6$, divide the plane into six sectors, and the three sectors in which the real part of $\zeta^3$ is negative are shaded: the sector containing the direction $\pi/3$, the sector containing the direction $-\pi/3$, and the sector containing the negative real axis. On the real axis, from left to right, are the point $y_0$, the origin, the point $x_0$ and the pole $\mathfrak{b}$, marked by a cross. The contour $\Sigma_\omega$ consists of the two rays from $y_0$ at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Sigma_\zeta$ consists of the two rays from $x_0$ at angles $\pi/3$ and $-\pi/3$, both traversed upward. So $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$. The rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, and the rays of $\Sigma_\omega$ run off to infinity inside unshaded sectors.}
+  \xmalt{Two panels. Panel a shows the complex plane of the variables $z$ and $w$, with the real axis horizontal and the origin marked. Two dashed contours are the contours in the definition of the kernel $L$: the negative real axis, traversed to the right, for $w$, and a vertical line $\delta+\ii\mathbb{R}$ just to the right of the origin, traversed upward, for $z$. A dash-dotted contour, labelled $\Con_0$, is the intermediate contour in the proof of Lemma lem:contours: it is a hairpin around the negative real axis, coming in from the left just below the axis, turning around the origin, and going back out to the left just above the axis. Two solid contours are the contours after Lemma lem:contours. Both start near the point $\chi=\tau/3$, which is far to the right of the origin on the positive real axis. The contour $\Con_w$ consists of two rays going up and to the left and down and to the left, at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Con_z$ consists of two rays going up and to the right and down and to the right, at angles $\pi/3$ and $-\pi/3$; both are traversed upward. The pole $\gamma'$ is marked by a cross on the real axis just to the right of the starting point of $\Con_z$. The point $\chi$ is marked by a dot; it is the double critical point of the phase $\phi(z)=z^2/2-\tau z+2\sqrt{Xz}$ with $X=4\chi^3$. The region where the real part of $\phi(z)-\phi(\chi)$ is negative is shaded. It has three parts, which all touch the point $\chi$: a bounded part shaped like a teardrop, which contains the origin and has its tip at $\chi$, and two unbounded parts, one going up and to the right from $\chi$ and one going down and to the right. The rays of $\Con_z$ lie inside the two unbounded shaded parts, and the rays of $\Con_w$ lie in the unshaded region, passing above and below the teardrop. The dashed vertical line crosses the teardrop near the origin and lies in the unshaded region above and below it; the dashed negative real axis is in the unshaded region except near the origin. A small rectangle is drawn around it, and dotted lines join it to panel b, which is a magnification of the rectangle. Panel b shows the plane of the variables $\zeta$ and $\omega$, where $z=\chi+\mu\zeta$ and $w=\chi+\mu\omega$. The origin, which corresponds to $z=\chi$, is marked by a dot without a label. Six lines through the origin, at angles $\pi/6$, $\pi/2$, $5\pi/6$, $7\pi/6$, $3\pi/2$ and $11\pi/6$, divide the plane into six sectors, and the three sectors in which the real part of $\zeta^3$ is negative are shaded: the sector containing the direction $\pi/3$, the sector containing the direction $-\pi/3$, and the sector containing the negative real axis. On the real axis, from left to right, are the point $y_0$, the origin, the point $x_0$ and the pole $\mathfrak{b}$, marked by a cross. The contour $\Sigma_\omega$ consists of the two rays from $y_0$ at angles $4\pi/5$ and $-4\pi/5$, and the contour $\Sigma_\zeta$ consists of the two rays from $x_0$ at angles $\pi/3$ and $-\pi/3$, both traversed upward. So $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$, and $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$. The rays of $\Sigma_\zeta$ run off to infinity inside shaded sectors, and the rays of $\Sigma_\omega$ run off to infinity inside unshaded sectors.}
   \end{image}
   \caption{The contours in the proof of Theorem \ref{thm:BBP}.}
   \label{Fig:BBPzoom}
@@ -1259,11 +1259,11 @@ e^{\phi_1(z)-\phi_1(\chi_1)}\to e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta
 \end{equation}
 
 \subsubsection{The Bessel factors}
-On $\mathcal{C}_z$ we have $\xmabs{\arg z}<\pi/3$ and $\xmabs{X_1z}\to\infty$ uniformly, so
+On $\Con_z$ we have $\xmabs{\arg z}<\pi/3$ and $\xmabs{X_1z}\to\infty$ uniformly, so
 $$
 \widetilde{I}_\alpha(X_1z)=(X_1z)^{-\alpha/2}I_\alpha\big(2\sqrt{X_1z}\big)=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{X_1z}}\,(1+o(1)).
 $$
-On $\mathcal{C}_w$ we have $\xmabs{\arg w}<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $\xmabs{X_2w}\to\infty$ uniformly and
+On $\Con_w$ we have $\xmabs{\arg w}<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $\xmabs{X_2w}\to\infty$ uniformly and
 $$
 \mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
 $$
@@ -1290,7 +1290,7 @@ $$
 $$
 and $X_i\chi_i=4\chi^4(1+o(1))$ together with \eqref{bbp:relations} gives $\frac{\mu}{2}(X_1\chi_1X_2\chi_2)^{-1/4}=\frac{\mu}{4\chi^2}(1+o(1))=\frac{1}{\Theta}(1+o(1))$. So $\Theta\,(\mathfrak{h}_2/\mathfrak{h}_1)$ times the double integral in \eqref{eq:inlierkernel} tends to the double integral in \eqref{eq:limit}.
 
-The exchange of limit and integration requires majorants on $\mathcal{C}_z\times\mathcal{C}_w$, which we do not write out, as in the proofs of Theorems \ref{thm:paths} and \ref{thm:Jacobi}.
+The exchange of limit and integration requires majorants on $\Con_z\times\Con_w$, which we do not write out, as in the proofs of Theorems \ref{thm:paths} and \ref{thm:Jacobi}.
 
 \subsubsection{The single term}
 Let $\tau_2>\tau_1$, that is $\vartheta:=\vartheta_2-\vartheta_1>0$, and put $\mathfrak{t}=(\tau_2-\tau_1)/2=\frac32(\chi_2-\chi_1)=\frac32\mu\vartheta$. Since $\sqrt{X_1X_2}/\mathfrak{t}\to\infty$ and $I_\alpha(v)=e^{v}(2\pi v)^{-1/2}(1+o(1))$,
