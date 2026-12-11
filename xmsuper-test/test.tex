@@ -1,5 +1,5 @@
 % Listening test for a superscript that is a label, not a power.
-% Two candidate ways of marking it (A and B) next to the unmarked formula.
+% Two candidate readings (A and B) next to the unmarked formula.
 \DocumentMetadata{lang=en, pdfversion=2.0, pdfstandard=UA-2, testphase=latest, tagging-setup={math/setup=mathml-SE}}
 \documentclass{article}
 \usepackage{TailorSwiftBot_Dec_2026}
@@ -9,66 +9,48 @@
 \author{Listening test}
 \date{}
 
-% \xmsuperA{<base>}^{<upper>}_{<lower>}: superscript first, then subscript
-\NewDocumentCommand \xmsuperA { m e{^_} }
+% \xmsuperA[<spoken base>]{<base>}^{<upper>}_{<lower>}
+%   read: base, superscript, upper, subscript, lower.
+% The base is marked without a group of its own, so the scripts stay on the
+% base itself and the print does not change; the empty group at the end
+% keeps the symbol together when the base has an accent.  A base with an
+% accent cannot carry the mark, so its spoken name is given in brackets.
+\NewDocumentCommand \xmsuperA { o m e{^_} }
   {%
-    \IfNoValueTF {#2}
-      {#1\IfValueT{#3}{_{#3}}}%
+    \IfNoValueTF {#3}
+      {#2\IfValueT{#4}{_{#4}}}%
       {%
-        \IfNoValueTF {#3}
-          {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}}}}%
-          {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+        \IfNoValueTF {#1}
+          {%
+            \IfNoValueTF {#4}
+              {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{#2}^{\MathMLarg{u}{{#3}}}{}}}}%
+              {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{#2}^{\MathMLarg{u}{{#3}}}_{\MathMLarg{s}{{#4}}}{}}}}%
+          }%
+          {%
+            \IfNoValueTF {#4}
+              {\MathMLintent{superscript:infix(#1,$u)}{{#2^{\MathMLarg{u}{{#3}}}{}}}}%
+              {\MathMLintent{subscript:infix(superscript:infix(#1,$u),$s)}{{#2^{\MathMLarg{u}{{#3}}}_{\MathMLarg{s}{{#4}}}{}}}}%
+          }%
       }%
   }
-% \xmsuperB: subscript first, then superscript
-\NewDocumentCommand \xmsuperB { m e{^_} }
+% \xmsuperB: read: base, subscript, lower, superscript, upper.
+\NewDocumentCommand \xmsuperB { o m e{^_} }
   {%
-    \IfNoValueTF {#2}
-      {#1\IfValueT{#3}{_{#3}}}%
+    \IfNoValueTF {#3}
+      {#2\IfValueT{#4}{_{#4}}}%
       {%
-        \IfNoValueTF {#3}
-          {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}}}}%
-          {\MathMLintent{superscript:infix(subscript:infix($b,$s),$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+        \IfNoValueTF {#1}
+          {%
+            \IfNoValueTF {#4}
+              {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{#2}^{\MathMLarg{u}{{#3}}}{}}}}%
+              {\MathMLintent{superscript:infix(subscript:infix($b,$s),$u)}{{\MathMLarg{b}{#2}^{\MathMLarg{u}{{#3}}}_{\MathMLarg{s}{{#4}}}{}}}}%
+          }%
+          {%
+            \IfNoValueTF {#4}
+              {\MathMLintent{superscript:infix(#1,$u)}{{#2^{\MathMLarg{u}{{#3}}}{}}}}%
+              {\MathMLintent{superscript:infix(subscript:infix(#1,$s),$u)}{{#2^{\MathMLarg{u}{{#3}}}_{\MathMLarg{s}{{#4}}}{}}}}%
+          }%
       }%
-  }
-
-% Two ways of holding an accented base (\widetilde{J}): the plain wrapping
-% loses the marking when the base is an accent with a subscript.
-% C1: an empty group after the base, inside the wrapping
-\NewDocumentCommand \xmsuperCi { m e{^_} }
-  {%
-    \IfNoValueTF {#3}
-      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1{}}}^{\MathMLarg{u}{{#2}}}}}}%
-      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{#1{}}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
-  }
-% C2: the base made an ordinary atom
-\NewDocumentCommand \xmsuperCii { m e{^_} }
-  {%
-    \IfNoValueTF {#3}
-      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{\mathord{#1}}}^{\MathMLarg{u}{{#2}}}}}}%
-      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{\mathord{#1}}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
-  }
-
-% C3: the base marked without a group of its own, so that the scripts stay
-% on the base itself (print unchanged); an empty group at the end keeps the
-% whole symbol together when the base is an accent.
-\NewDocumentCommand \xmsuperCiii { m e{^_} }
-  {%
-    \IfNoValueTF {#3}
-      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{#1}^{\MathMLarg{u}{{#2}}}{}}}}%
-      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{#1}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}{}}}}%
-  }
-% C4: as C3, with the mark put on the core of the base (if the build has it)
-\ExplSyntaxOn
-\cs_if_exist:NTF \luamml_attribute_core:een
-  { \cs_new_protected:Npn \xmsuperbasecore #1 { \luamml_attribute_core:een { arg } { b } {#1} } }
-  { \cs_new_protected:Npn \xmsuperbasecore #1 { #1 } }
-\ExplSyntaxOff
-\NewDocumentCommand \xmsuperCiv { m e{^_} }
-  {%
-    \IfNoValueTF {#3}
-      {\MathMLintent{superscript:infix($b,$u)}{{\xmsuperbasecore{#1}^{\MathMLarg{u}{{#2}}}{}}}}%
-      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\xmsuperbasecore{#1}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}{}}}}%
   }
 
 \begin{document}
@@ -82,41 +64,33 @@ Marked: $\xmsuperA{L}^{\alpha}$ and $\xmsuperA{P}^{\psi}$ and $\xmsuperA{\mathca
 
 \section{With a subscript}
 
-Unmarked: $p^{\alpha}_{t}$ and $T^{\varphi}_{k}$ and $\widetilde{J}^{(k)}_{z}$.
+Unmarked: $p^{\alpha}_{t}$ and $T^{\varphi}_{k}$ and $J^{(a,b)}_{n}$.
 
-Variant A: $\xmsuperA{p}^{\alpha}_{t}$ and $\xmsuperA{T}^{\varphi}_{k}$ and $\xmsuperA{\widetilde{J}}^{(k)}_{z}$.
+Variant A: $\xmsuperA{p}^{\alpha}_{t}$ and $\xmsuperA{T}^{\varphi}_{k}$ and $\xmsuperA{J}^{(a,b)}_{n}$.
 
-Variant B: $\xmsuperB{p}^{\alpha}_{t}$ and $\xmsuperB{T}^{\varphi}_{k}$ and $\xmsuperB{\widetilde{J}}^{(k)}_{z}$.
+Variant B: $\xmsuperB{p}^{\alpha}_{t}$ and $\xmsuperB{T}^{\varphi}_{k}$ and $\xmsuperB{J}^{(a,b)}_{n}$.
+
+\section{A base with an accent, with its spoken name}
+
+Unmarked: $\widetilde{J}^{(k)}_{z}$ and $\widetilde{J}^{(k)}$ and $\hat{x}^{\alpha}_{t}$.
+
+Variant A: $\xmsuperA[J-tilde]{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperA[J-tilde]{\widetilde{J}}^{(k)}$ and $\xmsuperA[x-hat]{\hat{x}}^{\alpha}_{t}$.
+
+Variant B: $\xmsuperB[J-tilde]{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperB[J-tilde]{\widetilde{J}}^{(k)}$ and $\xmsuperB[x-hat]{\hat{x}}^{\alpha}_{t}$.
 
 \section{Inside a formula}
 
 Unmarked:
-\[ p^{\alpha}_{t-s}(x,y) = \frac{1}{2(t-s)} L^{\alpha,r,\gamma'}(\tau,X;\tau,Y) \]
+\[ p^{\alpha}_{t-s}(x,y) = \frac{1}{2(t-s)} L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)\, \widetilde{J}^{(k)}_{z}(x) \]
 
 Variant A:
-\[ \xmfunction{\xmsuperA{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperA{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y) \]
+\[ \xmfunction{\xmsuperA{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperA{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y)\, \xmfunction{\xmsuperA[J-tilde]{\widetilde{J}}^{(k)}_{z}}(x) \]
 
 Variant B:
-\[ \xmfunction{\xmsuperB{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperB{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y) \]
+\[ \xmfunction{\xmsuperB{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperB{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y)\, \xmfunction{\xmsuperB[J-tilde]{\widetilde{J}}^{(k)}_{z}}(x) \]
 
 \section{A real power, for comparison}
 
 Unmarked: $x^{2}$ and $e^{-t}$ and $z^{\alpha}_{1}$.
-
-\section{Accented base (construction test)}
-
-Unmarked: $\widetilde{J}^{(k)}_{z}$ and $\widetilde{J}^{(k)}$ and $\hat{x}^{\alpha}_{t}$ and $p^{\alpha}_{t}$ and $T^{\varphi}_{k}$.
-
-Plain wrapping: $\xmsuperA{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperA{\widetilde{J}}^{(k)}$ and $\xmsuperA{\hat{x}}^{\alpha}_{t}$ and $\xmsuperA{p}^{\alpha}_{t}$ and $\xmsuperA{T}^{\varphi}_{k}$.
-
-Construction 1: $\xmsuperCi{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCi{\widetilde{J}}^{(k)}$ and $\xmsuperCi{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCi{p}^{\alpha}_{t}$ and $\xmsuperCi{T}^{\varphi}_{k}$.
-
-Construction 2: $\xmsuperCii{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCii{\widetilde{J}}^{(k)}$ and $\xmsuperCii{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCii{p}^{\alpha}_{t}$ and $\xmsuperCii{T}^{\varphi}_{k}$.
-
-Construction 3: $\xmsuperCiii{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCiii{\widetilde{J}}^{(k)}$ and $\xmsuperCiii{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCiii{p}^{\alpha}_{t}$ and $\xmsuperCiii{T}^{\varphi}_{k}$.
-
-Construction 4: $\xmsuperCiv{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCiv{\widetilde{J}}^{(k)}$ and $\xmsuperCiv{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCiv{p}^{\alpha}_{t}$ and $\xmsuperCiv{T}^{\varphi}_{k}$.
-
-Construction 3 in a formula: $\xmfunction{\xmsuperCiii{p}^{\alpha}_{t-s}}(x,y)\,\xmsuperCiii{\widetilde{J}}^{(k)}_{z}(x)$.
 
 \end{document}
