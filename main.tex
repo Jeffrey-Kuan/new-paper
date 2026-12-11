@@ -21,7 +21,7 @@
 \usepackage{bbm}
 \usepackage{unicode-math}
 \newcommand{\id}{\mathbb{1}}
-\newcommand{\ii}{\mathbf{i}}
+\xmnewsymbol[imaginary-unit]{\ii}{\mathbf{i}}
 \newcommand{\Or}{\mathcal O}
 \renewcommand{\d}{\mathop{}\!d}
 \DeclareMathOperator{\Pea}{P}
@@ -31,6 +31,11 @@
 
 \xmnewsymbol[Y-conjugate-transpose]{\Yct}{Y^*}
 \xmnewsymbol[contour]{\Con}{\mathcal{C}}
+\xmnewsymbol[modified-Bessel-I]{\BesI}{I}
+\xmnewsymbol[modified-Bessel-K]{\BesK}{K}
+\xmnewsymbol[Bessel-J]{\BesJ}{\mathcal{J}}
+\xmnewsymbol[indicator]{\ind}{\mathbf{1}}
+\xmnewsymbol[real-part]{\RealPart}{\Re}
 
 \title{The multi--time hard--edge Pearcey kernel with inliers}
 \author{Jeffrey Kuan \\ THE Ohio State University}
@@ -175,31 +180,31 @@ I would like to thank B\'{a}lint Vet\H{o} for pointing out the concrete connecti
 \subsection{Nonintersecting Squared Bessel Paths}
 Fix $\alpha>-1$. Define
 \[
-p_t^{\alpha}(x,y) = \frac{1}{2t}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} I_{\alpha}\left( \frac{\sqrt{xy}}{t} \right),
+\xmfunction{p_t^{\alpha}}(x,y) = \frac{1}{2t}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} \xmfunction{\BesI_{\alpha}}\left( \frac{\sqrt{xy}}{t} \right),
 \]
-which is the transition density of the squared Bessel process. Here, $I_{\alpha}$ is the modified Bessel function of the first kind, defined by 
+which is the transition density of the squared Bessel process. Here, $\BesI_{\alpha}$ is the modified Bessel function of the first kind, defined by 
 \[
-I_{\alpha}(z) = \sum_{k=0}^{\infty} \frac{(z/2)^{2k+\alpha}}{k! \Gamma(k+\alpha+1)}
+\xmfunction{\BesI_{\alpha}}(z) = \sum_{k=0}^{\infty} \frac{(z/2)^{2k+\alpha}}{k! \Gamma(k+\alpha+1)}
 \]
-We will also define the usual Bessel function $\mathcal{J}_\alpha$  of the first kind: 
+We will also define the usual Bessel function $\BesJ_\alpha$  of the first kind: 
 $$
-\mathcal{J}_{\alpha}(v) = \sum_{k=0}^{\infty} \frac{(-1)^k (v/2)^{2k+\alpha}}{k!\, \Gamma(k+\alpha+1)}
+\xmfunction{\BesJ_{\alpha}}(v) = \sum_{k=0}^{\infty} \frac{(-1)^k (v/2)^{2k+\alpha}}{k!\, \Gamma(k+\alpha+1)}
 $$ 
 for $v>0$. 
 
-The kernel below also involves $p^{\alpha}_t(x,y)$ at a negative time and with a negative first argument. This is not a transition density: it is the formula above, continued analytically. Explicitly, for $\tau>0$, $w<0$ and $y>0$ we set
+The kernel below also involves $\xmfunction{p^{\alpha}_t}(x,y)$ at a negative time and with a negative first argument. This is not a transition density: it is the formula above, continued analytically. Explicitly, for $\tau>0$, $w<0$ and $y>0$ we set
 $$
-p^{\alpha}_{-\tau}(w,y) = -\frac{e^{-\ii\alpha\pi}}{2\tau}\left(\frac{y}{\xmabs{w}}\right)^{\alpha/2} e^{(w+y)/(2\tau)}\, \mathcal{J}_{\alpha}\left(\frac{\sqrt{\xmabs{w}y}}{\tau}\right).
+\xmfunction{p^{\alpha}_{-\tau}}(w,y) = -\frac{e^{-\ii\alpha\pi}}{2\tau}\left(\frac{y}{\xmabs{w}}\right)^{\alpha/2} e^{(w+y)/(2\tau)}\, \xmfunction{\BesJ_{\alpha}}\left(\frac{\sqrt{\xmabs{w}y}}{\tau}\right).
 $$
-This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from an identity of Chapman--Kolmogorov type for negative time spans. Note that $p^{\alpha}_{-\tau}(w,y)\,w^{\alpha}$ is real when $w^{\alpha}=e^{\ii\alpha\pi}\xmabs{w}^{\alpha}$.
+This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from an identity of Chapman--Kolmogorov type for negative time spans. Note that $\xmfunction{p^{\alpha}_{-\tau}}(w,y)\,w^{\alpha}$ is real when $w^{\alpha}=e^{\ii\alpha\pi}\xmabs{w}^{\alpha}$.
 
   
   
 Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). Nonintersecting squared Bessel paths were studied by means of multiple orthogonal polynomials in \cite{KMW1,KMW2}. In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline}\label{doubleintegral:confluent:a0}
-K_n^{\Pea}(s,x;t,y) = -p^{\alpha}_{t-s}(x,y) \id_{t>s} \\
-- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ p^{\alpha}_{t-1}(w,y)
-p^{\alpha}_{1-s}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
+K_n^{\Pea}(s,x;t,y) = -\xmfunction{p^{\alpha}_{t-s}}(x,y) \ind_{t>s} \\
+- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ \xmfunction{p^{\alpha}_{t-1}}(w,y)
+\xmfunction{p^{\alpha}_{1-s}}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
 where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $\xminterval{(-\infty,0]}$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
@@ -233,10 +238,10 @@ The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the st
 respectively. Then the rescaled kernel becomes
   \begin{equation}\label{rescaledKPea}\begin{aligned}
   \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
-  =&-p_{\frac{t-s}2}(x,y)\id_{t>s}\\
+  =&-\xmfunction{p_{\frac{t-s}2}}(x,y)\ind_{t>s}\\
   &-\left(\frac yx\right)^{\alpha/2}\frac1{4q\sqrt n\pi\ii}\int_\Gamma\d z\int_{-\infty}^0\d w\left(\frac wz\right)^{\alpha/2}
   \exp\left(\frac{w+\frac{2qy}{(1+q)^2\sqrt n}}{\frac{2q}{1+q}-\frac{2qt}{(1+q)^2\sqrt n}}-\frac{\frac{2qx}{(1+q)^2\sqrt n}+z}{\frac{2q}{1+q}-\frac{2qs}{(1+q)^2\sqrt n}}\right)\\
-  &\quad\times I_\alpha\left(-2\sqrt{w\frac y{2q\sqrt n}}(1+\Or(n^{-1/2}))\right)I_\alpha\left(2\sqrt{\frac x{2q\sqrt n}z}(1+\Or(n^{-1/2}))\right)\\
+  &\quad\times \xmfunction{\BesI_\alpha}\left(-2\sqrt{w\frac y{2q\sqrt n}}(1+\Or(n^{-1/2}))\right)\xmfunction{\BesI_\alpha}\left(2\sqrt{\frac x{2q\sqrt n}z}(1+\Or(n^{-1/2}))\right)\\
   &\quad\times\exp\left(\frac{z-w}2\right)\left(\frac{1-\frac w{2qn}}{1-\frac z{2qn}}\right)^n\frac1{z-w}+\Or(n^{-1/2}).
   \end{aligned}\end{equation}
 
@@ -244,7 +249,7 @@ respectively. Then the rescaled kernel becomes
 \subsection{Wishart Matrices}\label{WM}
 For this subsection, let $\alpha$ be a non--negative integer. Let $N=n,M=n+\alpha$,  and let $G$ be an $N\times M$ matrix with i.i.d. standard complex Gaussian entries, with $\mathbb{E}\xmabs{G_{jk}}^2=1$. Let $\Xi$ be a fixed $N\times M$ matrix with singular values $\zeta_1,\ldots,\zeta_N$, and define $Y=\Xi+\sigma G$. The eigenvalues $x_1,\ldots,x_N$ of the product $ Y \Yct$ have joint density
 \[
-\frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ I_{\alpha}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
+\frac{1}{Z} \Delta(x) \prod_{k=1}^N x_k^{\alpha/2} e^{-x_k/\sigma^2} \det\left[ \xmfunction{\BesI_{\alpha}}\left( \frac{2\zeta_j \sqrt{x_k} }{\sigma^2}\right)\right]_{j,k=1}^N
 \]
 where $Z$ is a normalization constant and $\Delta(x)$ is the Vandermonde determinant defined by $\Delta(x)=\prod_{1\le i<j\le N}(x_j-x_i)$. The formula holds for distinct $\zeta_j$ and is still valid in the usual confluent limit. The formula goes back to \cite{Beka,GW}. 
 
@@ -287,7 +292,7 @@ The transition matrices of this process can be written in terms of a determinant
 
 
   
-For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
+For a function $\psi$ on $\xminterval{[-1,1]}$ with $\xmfunction{\psi}(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
   \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (19)]{CK};
   \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
@@ -308,7 +313,7 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Ku
 
   For a time $T \geq 0$, let $\psi = \psi_0 \cdot \psi_T$, that is,
   $$
-  \psi(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
+  \xmfunction{\psi}(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
   Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\xmnorm{J^{(a_k,b)}_z}$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
@@ -327,8 +332,8 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\psi(1)=1$, Cerenzia and Ku
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
   \begin{multline*}
-  K_{\psi}\big(\xmpoint{z,k},\xmpoint{z',k'}\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\psi(x)}{\psi(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
-  + \id_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
+  K_{\psi}\big(\xmpoint{z,k},\xmpoint{z',k'}\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\xmfunction{\psi}(x)}{\xmfunction{\psi}(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
+  + \ind_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $\xminterval{[-1,1]}$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
@@ -362,7 +367,7 @@ By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi
 \item $1/E$ is analytic on and inside the contour, so that the functions $\Phi$ of \cite[Proposition 6.1]{CK}, which are contour integrals of $\widetilde{J}^{(k)}_{z}(w)\,E(w)^{-1}(w-1)^{-j-1}$, are given by the residue at $w=1$;
 \item $E$ is analytic at $1$, in the last step of the proof of \cite[Theorem 2.1]{CK}.
 \end{enumerate}
-The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $\xminterval{[-1,1]}$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\psi(x)/\psi(u)$.
+The function $\psi=\psi_0\psi_T$ is entire, $\xmfunction{\psi}(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $\xminterval{[-1,1]}$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\xmfunction{\psi}(x)/\xmfunction{\psi}(u)$.
 
 \subsection{Extended Airy Kernel with Parameters}
 
@@ -373,7 +378,7 @@ The function $\psi=\psi_0\psi_T$ is entire, $\psi(1)=1$, and its zeros are $\eta
 For $\mathfrak{b}\in\mathbb{R}$ and $\vartheta_1,\vartheta_2,\xi_1,\xi_2\in\mathbb{R}$ define
 \begin{multline}\label{eq:limit}
 \mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)
-= -\mathbf{1}_{\vartheta_2>\vartheta_1}\,\mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2)\\
+= -\ind_{\vartheta_2>\vartheta_1}\,\mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2)\\
 +\frac{1}{(2\pi\ii)^2}\int_{\Sigma_\zeta}d\zeta\int_{\Sigma_\omega}d\omega\;
 \frac{e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta_1)}}{e^{(\omega-\vartheta_2)^3/3-\xi_2(\omega-\vartheta_2)}}
 \left(\frac{\omega-\mathfrak{b}}{\zeta-\mathfrak{b}}\right)^{r}\frac{1}{\zeta-\omega},
@@ -387,7 +392,7 @@ and, for real numbers $y_0<x_0<\mathfrak{b}$,
 \Sigma_\zeta=\{x_0+\varrho e^{\pm \ii\pi/3}:\varrho\ge0\},\qquad
 \Sigma_\omega=\{y_0+\varrho e^{\pm 4\pi \ii/5}:\varrho\ge0\},
 \]
-both oriented from the lower half--plane to the upper half--plane; see Figure \ref{Fig:BBPcontours}. So $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$, and $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$. The integral converges absolutely because $\Re\zeta^3\to-\infty$ on $\Sigma_\zeta$ and $\Re\omega^3\to+\infty$ on $\Sigma_\omega$, and it does not depend on $x_0,y_0$. (The rays of $\Sigma_\omega$ may be rotated to any direction $e^{\pm \ii\theta}$ with $\pi/2<\theta<5\pi/6$; the direction $4\pi/5$ is the one used in the proof.)
+both oriented from the lower half--plane to the upper half--plane; see Figure \ref{Fig:BBPcontours}. So $\Sigma_\zeta$ passes to the left of $\mathfrak{b}$, and $\Sigma_\omega$ lies to the left of $\Sigma_\zeta$. The integral converges absolutely because $\RealPart\zeta^3\to-\infty$ on $\Sigma_\zeta$ and $\RealPart\omega^3\to+\infty$ on $\Sigma_\omega$, and it does not depend on $x_0,y_0$. (The rays of $\Sigma_\omega$ may be rotated to any direction $e^{\pm \ii\theta}$ with $\pi/2<\theta<5\pi/6$; the direction $4\pi/5$ is the one used in the proof.)
 
 \begin{figure}[h!]
   \begin{image}
@@ -449,14 +454,14 @@ We will first define the new kernel.
 \begin{definition}
   For $\alpha > -1$, let
   $$
-  \widetilde{I}_\alpha(v) = \sum_{k=0}^{\infty} \frac{v^k}{k!\,\Gamma(k+\alpha+1)} ,
+  \xmfunction{\widetilde{I}_\alpha}(v) = \sum_{k=0}^{\infty} \frac{v^k}{k!\,\Gamma(k+\alpha+1)} ,
   $$
-  so that $I_\alpha(2\sqrt{v}) = v^{\alpha/2}\, \widetilde{I}_\alpha(v)$. For an integer $r \geq 0$, $\gamma' > 0$, $\tau_1, \tau_2 \in \mathbb{R}$ and $X,Y>0$, define
+  so that $\xmfunction{\BesI_\alpha}(2\sqrt{v}) = v^{\alpha/2}\, \xmfunction{\widetilde{I}_\alpha}(v)$. For an integer $r \geq 0$, $\gamma' > 0$, $\tau_1, \tau_2 \in \mathbb{R}$ and $X,Y>0$, define
   \begin{multline}\label{eq:inlierkernel}
   L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)
-  = -p^{\alpha}_{(\tau_2-\tau_1)/2}(X,Y)\,\mathbf{1}_{\tau_2>\tau_1} \\
+  = -\xmfunction{p^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1} \\
   + \frac{1}{2\pi i} \int_{\delta + i\mathbb{R}} dz \int_{-\infty}^{0} dw \;
-  Y^{\alpha} \xmabs{w}^{\alpha}\, \widetilde{I}_\alpha(Yw)\, \widetilde{I}_\alpha(Xz)\,
+  Y^{\alpha} \xmabs{w}^{\alpha}\, \xmfunction{\widetilde{I}_\alpha}(Yw)\, \xmfunction{\widetilde{I}_\alpha}(Xz)\,
   \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
   \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w} ,
   \end{multline}
@@ -680,8 +685,8 @@ Theorem \ref{thm:BBP} generalizes an open problem of Forrester and Liu. In \cite
 Since this proof is a standard asymptotic analysis, we can keep it ``short and sweet.'' 
 
 The large factors combine into a single phase. With $b_j=2qn$, the $w$--dependent factors in \eqref{rescaledKPea} satisfy
-  $e^{w/(2q)}\big(1-\frac{w}{2qn}\big)^n=e^{nf_0(w/(2qn))}$, where $f_0(\zeta)=\zeta+\log(1-\zeta)$, and similarly for $z$ with $e^{-nf_0(z/(2qn))}$. The function $f_0$ has a double zero at
-  $\zeta=0$, with $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, and a logarithmic singularity at the endpoint $\zeta=1$. The inlier endpoints $c=\gamma\sqrt{n}$ sit at
+  $e^{w/(2q)}\big(1-\frac{w}{2qn}\big)^n=e^{n\xmfunction{f_0}(w/(2qn))}$, where $\xmfunction{f_0}(\zeta)=\zeta+\log(1-\zeta)$, and similarly for $z$ with $e^{-n\xmfunction{f_0}(z/(2qn))}$. The function $f_0$ has a double zero at
+  $\zeta=0$, with $\xmfunction{f_0}(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, and a logarithmic singularity at the endpoint $\zeta=1$. The inlier endpoints $c=\gamma\sqrt{n}$ sit at
   $\zeta=\frac{\gamma}{2q\sqrt n}$, which tends to the saddle point. The saddle point is plotted in Figure \ref{Zoomedin}.
 
 \begin{figure}[h!]
@@ -762,9 +767,9 @@ The large factors combine into a single phase. With $b_j=2qn$, the $w$--dependen
     \end{figure}
     
     
-We next treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}_{ct}(cx,cy)=p^{\alpha}_t(x,y)$. Write $s_n,t_n$ for the two times in Theorem \ref{thm:paths}. Since $t_n-s_n=c_n\cdot\frac{\tau_2-\tau_1}{2}$,
+We next treat the transition density term. For $c>0$ we have $c\cdot \xmfunction{p^{\alpha}_{ct}}(cx,cy)=\xmfunction{p^{\alpha}_t}(x,y)$. Write $s_n,t_n$ for the two times in Theorem \ref{thm:paths}. Since $t_n-s_n=c_n\cdot\frac{\tau_2-\tau_1}{2}$,
   $$
-  c_n\,p^{\alpha}_{t_n-s_n}(c_nX,c_nY)\,\id_{t_n>s_n}=p^{\alpha}_{(\tau_2-\tau_1)/2}(X,Y)\,\id_{\tau_2>\tau_1}
+  c_n\,\xmfunction{p^{\alpha}_{t_n-s_n}}(c_nX,c_nY)\,\ind_{t_n>s_n}=\xmfunction{p^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1}
   $$
   for every $n$, so it remains to treat the double integral. Put $\kappa=\frac{q}{1+q}$ and
   $$
@@ -772,13 +777,13 @@ We next treat the transition density term. For $c>0$ we have $c\cdot p^{\alpha}_
   $$
 By the definition of $p^{\alpha}$ at negative time,
   $$
- p_{t-1}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{wy}{4(1-t)^2}\Big),  \qquad p_{1-s}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \widetilde{I}_{\alpha}\Big(\frac{xz}{4(1-s)^2}\Big).
+ \xmfunction{p_{t-1}}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \xmfunction{\widetilde{I}_{\alpha}}\Big(\frac{wy}{4(1-t)^2}\Big),  \qquad \xmfunction{p_{1-s}}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \xmfunction{\widetilde{I}_{\alpha}}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
-  The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $\xminterval{(-\infty,0)}$ with $f_0(0)=0$, so $f_0(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\mathrm{Re}\,f_0>0$ except near $\zeta=0$. Hence $e^{nf_0(w/(2qn))-nf_0(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $f_0(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $nf_0(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. The phase is evaluated at $\zeta=w/(2qn)$ and at $\zeta=z/(2qn)$, so this happens when $w$ and $z$ are of order $2qn\cdot n^{-1/2}=2q\sqrt n$. We therefore write
+  The figure shows where the double integral concentrates. The function $f_0$ is real and increasing on $\xminterval{(-\infty,0)}$ with $\xmfunction{f_0}(0)=0$, so $\xmfunction{f_0}(\zeta)<0$ for $\zeta<0$, which is the $w$--contour. We deform the $z$--contour to the two rays in the figure, which still enclose the endpoint $\zeta=1$ and the inlier point $\zeta=\frac{\gamma}{2q\sqrt n}$, and on which $\RealPart\,f_0>0$ except near $\zeta=0$. Hence $e^{n\xmfunction{f_0}(w/(2qn))-n\xmfunction{f_0}(z/(2qn))}$ is exponentially small unless both variables are close to the saddle point. Near that point, $\xmfunction{f_0}(\zeta)=-\frac{\zeta^2}{2}+O(\zeta^3)$, so $n\xmfunction{f_0}(\zeta)$ is of order $1$ exactly when $\zeta$ is of order $n^{-1/2}$. The phase is evaluated at $\zeta=w/(2qn)$ and at $\zeta=z/(2qn)$, so this happens when $w$ and $z$ are of order $2qn\cdot n^{-1/2}=2q\sqrt n$. We therefore write
   $$
   w=2q\sqrt n\,\widetilde{w}, \qquad z=2q\sqrt n\,\widetilde{z} ,
   $$
- with $\widetilde{w}$ and $\widetilde{z}$ of order $1$. Then $w/(2qn)=\widetilde{w}/\sqrt n$, and $nf_0(\widetilde{w}/\sqrt n)-nf_0(\widetilde{z}/\sqrt n)\to-\frac{\widetilde{w}^2}{2}+\frac{\widetilde{z}^2}{2}$. From now on we drop the tildes and write $w$ and $z$ for the new variables. Write $\gamma'=\gamma/(2q)$; in the new variables the inlier point is $z=\gamma'$. The double integral of $c_nK_n^{\Pea}$ becomes
+ with $\widetilde{w}$ and $\widetilde{z}$ of order $1$. Then $w/(2qn)=\widetilde{w}/\sqrt n$, and $n\xmfunction{f_0}(\widetilde{w}/\sqrt n)-n\xmfunction{f_0}(\widetilde{z}/\sqrt n)\to-\frac{\widetilde{w}^2}{2}+\frac{\widetilde{z}^2}{2}$. From now on we drop the tildes and write $w$ and $z$ for the new variables. Write $\gamma'=\gamma/(2q)$; in the new variables the inlier point is $z=\gamma'$. The double integral of $c_nK_n^{\Pea}$ becomes
  
 
   $$
@@ -787,10 +792,10 @@ By the definition of $p^{\alpha}$ at negative time,
   where $G_n$ is the product of the following factors:
   \begin{enumerate}[label=\arabic*.]
   \item the inlier factor $\displaystyle\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}$;
-  \item the bulk factor, combined with part of the exponential, $\displaystyle e^{\sqrt n(w-z)}\Big(\frac{1-w/\sqrt n}{1-z/\sqrt n}\Big)^{n-r}=e^{nf_0(w/\sqrt n)-nf_0(z/\sqrt n)}\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}$;
+  \item the bulk factor, combined with part of the exponential, $\displaystyle e^{\sqrt n(w-z)}\Big(\frac{1-w/\sqrt n}{1-z/\sqrt n}\Big)^{n-r}=e^{n\xmfunction{f_0}(w/\sqrt n)-n\xmfunction{f_0}(z/\sqrt n)}\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}$;
  \item the time factor $\displaystyle e^{\tau_2w/d_2-\tau_1z/d_1}$;
   \item the factor $\displaystyle e^{(Y/d_2-X/d_1)/((1+q)\sqrt n)}$;
-  \item the Bessel factors $\displaystyle -Y^{\alpha}\xmabs{w}^{\alpha}\,\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\,\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)$;
+  \item the Bessel factors $\displaystyle -Y^{\alpha}\xmabs{w}^{\alpha}\,\xmfunction{\widetilde{I}_\alpha}\Big(\frac{Yw}{d_2^2}\Big)\,\xmfunction{\widetilde{I}_\alpha}\Big(\frac{Xz}{d_1^2}\Big)$;
   \item the constant $\displaystyle d_1^{-1-\alpha}d_2^{-1-\alpha}$.
   \end{enumerate}
   Here items 2, 3 and 4 together are the exponential factor $e^{(w+y)/(2(1-t))-(x+z)/(2(1-s))+(z-w)/2}$ in the new variables: since $\frac{1}{2\kappa}=\frac{1+q}{2q}$ and $(1+q)\sqrt n\,(1-d_2)=\tau_2$, its $w$--part is $\sqrt n\,w+\frac{\tau_2w}{d_2}+\frac{Y}{(1+q)\sqrt n\,d_2}$, and similarly for $z$. Item 6 collects the constants: the Jacobian and $\frac{1}{w-z}$ give $c_n\cdot 2q\sqrt n=(2\kappa)^2$, the prefactors give $(2\kappa d_1)^{-1-\alpha}(2\kappa d_2)^{-1-\alpha}$, and $y^\alpha\xmabs{w}^\alpha$ gives $(2\kappa)^{2\alpha}Y^\alpha\xmabs{w}^\alpha$; all powers of $2\kappa$ cancel. Items 1 and 6 are exact for every $n$.
@@ -798,17 +803,17 @@ By the definition of $p^{\alpha}$ at negative time,
   \begin{lemma}\label{lem:nonexppaths}
   For fixed $w<0$ and $z\in\mathbb{C}\setminus\{\gamma'\}$, as $n\to\infty$:
   \begin{enumerate}[label=\arabic*.]
-  \item $\displaystyle e^{nf_0(w/\sqrt n)-nf_0(z/\sqrt n)}\to e^{-w^2/2+z^2/2}$ and $\displaystyle\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}\to1$;
+  \item $\displaystyle e^{n\xmfunction{f_0}(w/\sqrt n)-n\xmfunction{f_0}(z/\sqrt n)}\to e^{-w^2/2+z^2/2}$ and $\displaystyle\Big(\frac{1-z/\sqrt n}{1-w/\sqrt n}\Big)^{r}\to1$;
   \item $d_1,d_2\to1$, so $e^{\tau_2w/d_2-\tau_1z/d_1}\to e^{\tau_2w-\tau_1z}$, and the factor in item 4 tends to $1$;
-  \item $\displaystyle\widetilde{I}_\alpha\Big(\frac{Yw}{d_2^2}\Big)\to\widetilde{I}_\alpha(Yw)$ and $\displaystyle\widetilde{I}_\alpha\Big(\frac{Xz}{d_1^2}\Big)\to\widetilde{I}_\alpha(Xz)$, and $d_1^{-1-\alpha}d_2^{-1-\alpha}\to 1$.
+  \item $\displaystyle\xmfunction{\widetilde{I}_\alpha}\Big(\frac{Yw}{d_2^2}\Big)\to\xmfunction{\widetilde{I}_\alpha}(Yw)$ and $\displaystyle\xmfunction{\widetilde{I}_\alpha}\Big(\frac{Xz}{d_1^2}\Big)\to\xmfunction{\widetilde{I}_\alpha}(Xz)$, and $d_1^{-1-\alpha}d_2^{-1-\alpha}\to 1$.
   \end{enumerate}
   Hence
   $$
-  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}\xmabs{w}^{\alpha}\,\widetilde{I}_\alpha(Yw)\,\widetilde{I}_\alpha(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
+  G_n(w,z)\to G_\infty(w,z)=-Y^{\alpha}\xmabs{w}^{\alpha}\,\xmfunction{\widetilde{I}_\alpha}(Yw)\,\xmfunction{\widetilde{I}_\alpha}(Xz)\,\frac{e^{z^2/2-\tau_1z}}{e^{w^2/2-\tau_2w}}\Big(\frac{w-\gamma'}{z-\gamma'}\Big)^{r}.
   $$
   \end{lemma}
   \begin{proof}
-  For item 1, $nf_0(\zeta/\sqrt n)=-\frac{\zeta^2}{2}+O(n^{-1/2})$ for fixed $\zeta$, since $f_0(\zeta)=-\frac{\zeta^2}{2}-\frac{\zeta^3}{3}-\cdots$. Item 2 holds because  $1-d_i=O(n^{-1/2})$. Item 3 holds because $\widetilde{I}_\alpha$ is entire.
+  For item 1, $n\xmfunction{f_0}(\zeta/\sqrt n)=-\frac{\zeta^2}{2}+O(n^{-1/2})$ for fixed $\zeta$, since $\xmfunction{f_0}(\zeta)=-\frac{\zeta^2}{2}-\frac{\zeta^3}{3}-\cdots$. Item 2 holds because  $1-d_i=O(n^{-1/2})$. Item 3 holds because $\widetilde{I}_\alpha$ is entire.
   \end{proof}
 
   On the rays of Figure \ref{Zoomedin}, the upper ray is traversed inward and the lower ray outward, so the $z$--contour runs downward through $0$. By Cauchy's theorem the limiting rays can be replaced by $-\ii\mathbb{R}$, and then by $\delta+\ii\mathbb{R}$ traversed upward, for $0\le\delta<\gamma'$. Reversing the orientation and writing $\frac{1}{w-z}=-\frac{1}{z-w}$ turns
@@ -885,7 +890,7 @@ By the definition of $p^{\alpha}$ at negative time,
   \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
   \underline{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
-  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\mathbf{1}_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. In the notation of \cite{CK}, the function $\Phi_k$ is $d^{(k)}(1,\ldots,1)$ up to a constant factor, since both are the factor that turns $\det[\widehat{M}(z_i,z'_j)]$, respectively the determinant in \cite[Proposition 5.1]{CK}, into the stochastic matrix $T^{(\theta)}_k$. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\mathbf{1}_{y\prec z'}=W_k(z,z')\,\mathbf{1}_{y\prec z'}$, which is item 2.
+  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\ind_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. In the notation of \cite{CK}, the function $\Phi_k$ is $d^{(k)}(1,\ldots,1)$ up to a constant factor, since both are the factor that turns $\det[\widehat{M}(z_i,z'_j)]$, respectively the determinant in \cite[Proposition 5.1]{CK}, into the stochastic matrix $T^{(\theta)}_k$. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\ind_{y\prec z'}=W_k(z,z')\,\ind_{y\prec z'}$, which is item 2.
 
   On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
 
@@ -958,7 +963,7 @@ We first determine saddle points. This step is essentially identical to the prev
   \caption{Saddle points and contours of integration.}
   \label{Sad2}
 \end{figure}
-The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $\xminterval{(-1,1)}$, so $A(x)<A(-1)$ for $x\in\xminterval{(-1,1]}$. We deform the $u$--contour to the two rays in the figure, on which $\mathrm{Re}\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
+The figure shows where the double integral concentrates. The function $A$ is real and decreasing on $\xminterval{(-1,1)}$, so $A(x)<A(-1)$ for $x\in\xminterval{(-1,1]}$. We deform the $u$--contour to the two rays in the figure, on which $\RealPart\,A(u)>A(-1)$ except near $u=-1$. Hence $e^{N(A(x)-A(u))}$ is exponentially small unless both $x$ and $u$ are close to $-1$. Near that point, $A(-1+\epsilon)=A(-1)-\frac{\epsilon^2}{8}+O(\epsilon^3)$, so $N\big(A(x)-A(-1)\big)$ is of order $1$ exactly when $x+1$ is of order $N^{-1/2}$. This justifies the change of variables
 $$
 x=-1-\frac{2w}{\sqrt{N}}, \qquad u=-1-\frac{2z}{\sqrt{N}} ,
 $$
@@ -969,10 +974,10 @@ To analyze the ``non--exponential'' terms, we use a lemma concerning the asympto
   \begin{lemma}[Mehler--Heine]\label{lem:MH}
   Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
   $$
-  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \widetilde{I}_b\Big(-\frac{\nu^2 \omega}{2}\Big) .
+  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \xmfunction{\widetilde{I}_b}\Big(-\frac{\nu^2 \omega}{2}\Big) .
   $$
   \end{lemma}
- This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\mathcal{J}_a(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
+ This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\xmfunction{\BesJ_a}(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
  $$
 J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
  $$
@@ -989,7 +994,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \item $\displaystyle N\big(A(x)-A(u)\big)=-\frac{w^2}{2}+\frac{z^2}{2}+O(N^{-1/2})$;
   \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,\xmabs{w}^b\,\big(1+o(1)\big)$;
   \item $\displaystyle \xmnorm{J^{(a_{k_i},b)}_{z_i}}^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
-  \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\widetilde{I}_b(\nu_i^2 w)+o(1)\Big)$, and likewise
+  \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\xmfunction{\widetilde{I}_b}(\nu_i^2 w)+o(1)\Big)$, and likewise
   $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
   \item $\displaystyle \frac{dx\,du}{x-u}=\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
   \end{enumerate}
@@ -1016,7 +1021,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
 
   Multiplying the factors in Lemma \ref{lem:nonexp}, the powers of $N$ combine to $N^{b/2+1/4}\cdot N^{-b/2}\cdot N^{-1/2}=N^{-1/4}$, and the powers of $2$ combine to $2\cdot 2^{h_{k_i}-h_{k_j}+(a_{k_i}-a_{k_j})/2}$. Hence the neighbourhood of $-1$ contributes
   $$
-  -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2 w)\,\widetilde{I}_b(\nu_j^2
+  -N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot\frac{1}{2\pi\ii}\int_{\delta+\ii\mathbb{R}}dz\int_{-\infty}^{0}dw\;\nu_i^{2b}\xmabs{w}^b\,\xmfunction{\widetilde{I}_b}(\nu_i^2 w)\,\xmfunction{\widetilde{I}_b}(\nu_j^2
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
   to the double integral in $K_\psi\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
@@ -1024,23 +1029,23 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   
     It remains to treat $\delta$ and the single integral
   $$
-  S=\id_{k_i\geq k_j}\int_{-1}^{1}\widetilde{J}^{(k_i)}_{z_i}(x)\,\widetilde{J}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
+  S=\ind_{k_i\geq k_j}\int_{-1}^{1}\widetilde{J}^{(k_i)}_{z_i}(x)\,\widetilde{J}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
   $$
-  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\mathbf{1}_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $\xmpoint{z_i,k_i}$ differs from
+  If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\ind_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $\xmpoint{z_i,k_i}$ differs from
   $\xmpoint{z_j,k_j}$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
   $x=-1$. With the same substitution $x=-1-2w/\sqrt{N}$, items 4--6 of Lemma \ref{lem:nonexp}, together with $(1-x)^{h_{k_i}-h_{k_j}}=2^{h_{k_i}-h_{k_j}}e^{(\sigma_i-\sigma_j)w}(1+o(1))$ and $dx=-\frac{2}{\sqrt N}\,dw$, give
   $$
-  S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}\xmabs{w}^b\,\widetilde{I}_b(\nu_i^2w)\,\widetilde{I}_b(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
+  S=N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\int_{-\infty}^{0}\nu_i^{2b}\xmabs{w}^b\,\xmfunction{\widetilde{I}_b}(\nu_i^2w)\,\xmfunction{\widetilde{I}_b}(\nu_j^2w)\,e^{(\sigma_i-\sigma_j)w}\,dw+o(N^{-1/4}).
   $$
-  Write $X=\nu_j^2$, $Y=\nu_i^2$ and $s=\sigma_i-\sigma_j>0$. Since $\widetilde{I}_b(-v)=v^{-b/2}\mathcal{J}_b(2\sqrt{v})$, the substitution $w=-y^2$ and Weber's second exponential integral  \cite[Section 13.31]{Watson}
+  Write $X=\nu_j^2$, $Y=\nu_i^2$ and $s=\sigma_i-\sigma_j>0$. Since $\xmfunction{\widetilde{I}_b}(-v)=v^{-b/2}\xmfunction{\BesJ_b}(2\sqrt{v})$, the substitution $w=-y^2$ and Weber's second exponential integral  \cite[Section 13.31]{Watson}
   $$
-  \int_0^\infty \mathcal{J}_b(\alpha y)\,\mathcal{J}_b(\beta y)\,e^{-sy^2}\,y\,dy=\frac{1}{2s}\,e^{-(\alpha^2+\beta^2)/(4s)}\,I_b\Big(\frac{\alpha\beta}{2s}\Big)
+  \int_0^\infty \xmfunction{\BesJ_b}(\alpha y)\,\xmfunction{\BesJ_b}(\beta y)\,e^{-sy^2}\,y\,dy=\frac{1}{2s}\,e^{-(\alpha^2+\beta^2)/(4s)}\,\xmfunction{\BesI_b}\Big(\frac{\alpha\beta}{2s}\Big)
   $$
   give
   $$
-  \int_{-\infty}^{0}Y^{b}\xmabs{w}^b\,\widetilde{I}_b(Yw)\,\widetilde{I}_b(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,I_b\Big(\frac{2\sqrt{XY}}{s}\Big)=p^{b}_{s/2}(X,Y).
+  \int_{-\infty}^{0}Y^{b}\xmabs{w}^b\,\xmfunction{\widetilde{I}_b}(Yw)\,\xmfunction{\widetilde{I}_b}(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,\xmfunction{\BesI_b}\Big(\frac{2\sqrt{XY}}{s}\Big)=\xmfunction{p^{b}_{s/2}}(X,Y).
   $$
-  Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot p^b_{(\sigma_i-\sigma_j)/2}(\nu_j^2,\nu_i^2)\,\mathbf{1}_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
+  Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot \xmfunction{p^b_{(\sigma_i-\sigma_j)/2}}(\nu_j^2,\nu_i^2)\,\ind_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
   $L^{b,r,g/2}(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2)$ with the same prefactor as the double integral. Therefore
   $$
   N^{1/4}\,\frac{c_j}{c_i}\,\big(\delta-K_\psi\big)\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)\to 2\sqrt{\nu_i\nu_j}\cdot L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big),
@@ -1063,29 +1068,29 @@ The proof has the same structure as the proof of Theorem \ref{thm:paths}: the co
 
 \subsubsection{The saddle point}
 
-We first find where the integrand is large and where it is small. Two factors of the $z$--integrand in \eqref{eq:inlierkernel} are exponentially large: the factor $e^{z^2/2-\tau_1z}$,  and the Bessel factor. Indeed, the expansion of $I_\alpha$ for large argument \cite[(10.40.1)]{DLMF} gives, for any $\epsilon>0$,
+We first find where the integrand is large and where it is small. Two factors of the $z$--integrand in \eqref{eq:inlierkernel} are exponentially large: the factor $e^{z^2/2-\tau_1z}$,  and the Bessel factor. Indeed, the expansion of $\BesI_\alpha$ for large argument \cite[(10.40.1)]{DLMF} gives, for any $\epsilon>0$,
   \begin{equation}\label{bbp:Iasym}
-  \widetilde{I}_\alpha(v)=v^{-\alpha/2}I_\alpha\big(2\sqrt{v}\big)=\frac{v^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{v}}\,(1+o(1))
+  \xmfunction{\widetilde{I}_\alpha}(v)=v^{-\alpha/2}\xmfunction{\BesI_\alpha}\big(2\sqrt{v}\big)=\frac{v^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{2\sqrt{v}}\,(1+o(1))
   \end{equation}
   as $v\to\infty$ in the sector $\xmabs{\arg v}\le\pi-\epsilon$. Since $X$ is of order $\tau^3$ and $z$ will be of order $\tau$, the exponent $2\sqrt{Xz}$ is of order $\tau^2$, which is the same order as $z^2/2-\tau_1z$. Together they give $e^{\phi_1(z)}$, and the other factors do not affect where the saddle point is. To leading order $\tau_i=3\chi$ and $X_i=4\chi^3$, and then
 $$
-\phi_i(z)=\chi^2\,\phi_\ast\Big(\frac{z}{\chi}\Big), 
+\phi_i(z)=\chi^2\,\xmfunction{\phi_\ast}\Big(\frac{z}{\chi}\Big), 
 $$
 where $\phi_\ast$ is defined by
 $$
-\phi_\ast(v)=\frac{v^2}{2}-3v+4\sqrt{v}.
+\xmfunction{\phi_\ast}(v)=\frac{v^2}{2}-3v+4\sqrt{v}.
 $$
 The critical points of $\phi_\ast$ are found from
 $$
-\phi_\ast'(v)=v-3+\frac{2}{\sqrt v}=\frac{(\sqrt v-1)^2(\sqrt v+2)}{\sqrt v}.
+\xmfunction{\phi_\ast'}(v)=v-3+\frac{2}{\sqrt v}=\frac{(\sqrt v-1)^2(\sqrt v+2)}{\sqrt v}.
 $$
-Since $\sqrt v$ has positive real part, the only critical point is $v=1$, and it is a double one: $\phi_\ast'(1)=\phi_\ast''(1)=0$ and $\phi_\ast'''(1)=\frac32$. Using $v=z/\chi$, we see that the saddle point is at $z=\chi$, and near it
+Since $\sqrt v$ has positive real part, the only critical point is $v=1$, and it is a double one: $\xmfunction{\phi_\ast'}(1)=\xmfunction{\phi_\ast''}(1)=0$ and $\xmfunction{\phi_\ast'''}(1)=\frac32$. Using $v=z/\chi$, we see that the saddle point is at $z=\chi$, and near it
 $$
-\phi_\ast(v)-\phi_\ast(1)=\frac14(v-1)^3+O\big((v-1)^4\big).
+\xmfunction{\phi_\ast}(v)-\xmfunction{\phi_\ast}(1)=\frac14(v-1)^3+O\big((v-1)^4\big).
 $$
 This explains the scaling in Theorem \ref{thm:BBP}. With $z=\chi+\mu\zeta$, the cubic term is $\chi^2\cdot\frac14(\mu\zeta/\chi)^3=\frac{\mu^3}{4\chi}\zeta^3$, which equals $\frac{\zeta^3}{3}$ exactly when $\mu^3=\frac{4\chi}{3}$, that is, $\mu=(4\tau/9)^{1/3}$. So the integrand varies on the scale $\mu$ around $\chi$: this is why the pole is placed at $\gamma'=\chi+\mu\mathfrak{b}$, and why the times are $\tau_i=\tau+3\mu\vartheta_i$, which moves the saddle point from $\chi$ to $\chi+\mu\vartheta_i$. Finally, changing $X$ from $4\chi^3$ to $4\chi^3-\Theta\xi$ changes $2\sqrt{Xz}$ by approximately $-\frac{\Theta\xi}{2\chi^{3/2}}\sqrt z$, whose linear term in $\zeta$ is $-\frac{\mu\Theta}{4\chi^2}\,\xi\zeta$; this equals $-\xi\zeta$ exactly when $\mu\Theta=4\chi^2$, which is the definition of $\Theta$.
 
-The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ is smaller or larger than at the saddle point. It is shown in panel (a) of Figure \ref{Fig:BBPzoom}, where the region in which it is negative is shaded. Near $v=1$ it is the sign of $\Re (v-1)^3$, which is negative in the three sectors around the directions $e^{\pm \ii\pi/3}$ and $-1$, and positive in the three sectors around the directions $1$ and $e^{\pm 2\pi \ii/3}$. On the real axis, $\phi_\ast$ is increasing on $\xminterval{(0,\infty)}$, because $\phi_\ast'\ge0$ there, so $\phi_\ast(v)<\phi_\ast(1)$ for $0<v<1$ and $\phi_\ast(v)>\phi_\ast(1)$ for $v>1$. The $z$--integrand is $e^{\phi_1(z)}$, so the $z$--contour should pass through $\chi$ and go off into the shaded region, in the directions $e^{\pm \ii\pi/3}$. The $w$--integrand will turn out to be $e^{-\phi_2(w)}$, so the $w$--contour should pass through $\chi$ and stay in the unshaded region. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which is far from $\chi$, and on it the Bessel factor oscillates instead of decaying. The next step replaces it by a contour that can be moved to $\chi$.
+The sign of $\RealPart\big(\xmfunction{\phi_\ast}(v)-\xmfunction{\phi_\ast}(1)\big)$ tells us where $e^{\phi}$ is smaller or larger than at the saddle point. It is shown in panel (a) of Figure \ref{Fig:BBPzoom}, where the region in which it is negative is shaded. Near $v=1$ it is the sign of $\RealPart (v-1)^3$, which is negative in the three sectors around the directions $e^{\pm \ii\pi/3}$ and $-1$, and positive in the three sectors around the directions $1$ and $e^{\pm 2\pi \ii/3}$. On the real axis, $\phi_\ast$ is increasing on $\xminterval{(0,\infty)}$, because $\phi_\ast'\ge0$ there, so $\xmfunction{\phi_\ast}(v)<\xmfunction{\phi_\ast}(1)$ for $0<v<1$ and $\xmfunction{\phi_\ast}(v)>\xmfunction{\phi_\ast}(1)$ for $v>1$. The $z$--integrand is $e^{\phi_1(z)}$, so the $z$--contour should pass through $\chi$ and go off into the shaded region, in the directions $e^{\pm \ii\pi/3}$. The $w$--integrand will turn out to be $e^{-\phi_2(w)}$, so the $w$--contour should pass through $\chi$ and stay in the unshaded region. The $w$--contour in \eqref{eq:inlierkernel} is the negative real axis, which is far from $\chi$, and on it the Bessel factor oscillates instead of decaying. The next step replaces it by a contour that can be moved to $\chi$.
 
 
 
@@ -1093,25 +1098,25 @@ The sign of $\Re\big(\phi_\ast(v)-\phi_\ast(1)\big)$ tells us where $e^{\phi}$ i
 
 We will need to deform the $w$--contour $\xminterval{(-\infty,0]}$ to a contour that goes through the saddle point $\chi$. To do this, we will rewrite the integral as a Hankel contour, as shown in Figure \ref{Fig:BBPzoom}. It looks like a hairpin. I have this theory that if more women were in mathematics, it could be called a hairpin contour. If I said this at a restaurant to colleagues, they might respond with silence and then you could hear a hairpin drop. 
 
-Let $K_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
+Let $\BesK_\alpha$ be the modified Bessel function of the second kind. For $Y>0$ let
 $$
-\mathfrak{k}_Y(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus\xminterval{(-\infty,0]},
+\mathfrak{k}_Y(w)=w^{\alpha/2}\xmfunction{\BesK_\alpha}\big(2\sqrt{Yw}\big),\qquad w\in\mathbb{C}\setminus\xminterval{(-\infty,0]},
 $$
 with principal branches.
 
 \begin{lemma}\label{lem:jump}
 For $y>0$ and $Y>0$,
 $$
-Y^{\alpha}y^{\alpha}\,\widetilde{I}_\alpha(-Yy)=\frac{\ii}{\pi}\,Y^{\alpha/2}\Big(\mathfrak{k}_Y(-y+\ii 0)-\mathfrak{k}_Y(-y-\ii 0)\Big).
+Y^{\alpha}y^{\alpha}\,\xmfunction{\widetilde{I}_\alpha}(-Yy)=\frac{\ii}{\pi}\,Y^{\alpha/2}\Big(\mathfrak{k}_Y(-y+\ii 0)-\mathfrak{k}_Y(-y-\ii 0)\Big).
 $$
 \end{lemma}
 
 \begin{proof}
 This is a restatement of the connection formula \cite[(10.27.9)]{DLMF},
 $$
-\pi \ii\,\mathcal{J}_\alpha(v)=e^{-\ii\alpha\pi/2}\xmfunction{K_\alpha}(-\ii v)-e^{\ii\alpha\pi/2}K_\alpha(\ii v),\qquad v>0.
+\pi \ii\,\xmfunction{\BesJ_\alpha}(v)=e^{-\ii\alpha\pi/2}\xmfunction{\BesK_\alpha}(-\ii v)-e^{\ii\alpha\pi/2}\xmfunction{\BesK_\alpha}(\ii v),\qquad v>0.
 $$
-At $w=-y\pm\ii0$ we have $\sqrt{w}=\pm\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}$, so $\mathfrak{k}_Y(-y\pm\ii0)=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}K_\alpha(\pm\ii v)$ with $v=2\sqrt{Yy}$, and the formula gives $\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)=-\pi \ii\,y^{\alpha/2}\mathcal{J}_\alpha(v)$. Since $\widetilde{I}_\alpha(-x)=x^{-\alpha/2}\mathcal{J}_\alpha(2\sqrt x)$ for $x>0$, the left side of the lemma is $Y^{\alpha/2}y^{\alpha/2}\mathcal{J}_\alpha(v)$, which proves the claim.
+At $w=-y\pm\ii0$ we have $\sqrt{w}=\pm\ii\sqrt y$ and $w^{\alpha/2}=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}$, so $\mathfrak{k}_Y(-y\pm\ii0)=y^{\alpha/2}e^{\pm\ii\alpha\pi/2}\xmfunction{\BesK_\alpha}(\pm\ii v)$ with $v=2\sqrt{Yy}$, and the formula gives $\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)=-\pi \ii\,y^{\alpha/2}\xmfunction{\BesJ_\alpha}(v)$. Since $\xmfunction{\widetilde{I}_\alpha}(-x)=x^{-\alpha/2}\xmfunction{\BesJ_\alpha}(2\sqrt x)$ for $x>0$, the left side of the lemma is $Y^{\alpha/2}y^{\alpha/2}\xmfunction{\BesJ_\alpha}(v)$, which proves the claim.
 \end{proof}
 
 
@@ -1122,21 +1127,21 @@ $$
 $$
 both oriented from the lower half--plane to the upper half--plane. Then the double integral in \eqref{eq:inlierkernel}, including the factor $\frac{1}{2\pi \ii}$, equals
 \begin{equation}\label{bbp:deformed}
--\frac{Y^{\alpha/2}}{2\pi^2}\int_{\Con_z}dz\int_{\Con_w}dw\;\mathfrak{k}_Y(w)\,\widetilde{I}_\alpha(Xz)\,
+-\frac{Y^{\alpha/2}}{2\pi^2}\int_{\Con_z}dz\int_{\Con_w}dw\;\mathfrak{k}_Y(w)\,\xmfunction{\widetilde{I}_\alpha}(Xz)\,
 \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
 \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $\xmabs{\widetilde{I}_\alpha(Xz)}\le Ce^{2\sqrt{X\xmabs{z}}}$, and $\Re z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\Con_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\Con_z$.
+\underline{The $z$--contour.} For $w\le0$ fixed, the integrand of \eqref{eq:inlierkernel} is analytic in $z$ except for poles at $z=\gamma'$ and $z=w$. We have $\xmabs{\xmfunction{\widetilde{I}_\alpha}(Xz)}\le Ce^{2\sqrt{X\xmabs{z}}}$, and $\RealPart z^2\to-\infty$ quadratically in the sectors $\pi/4+\epsilon\le\xmabs{\arg z}\le 3\pi/4-\epsilon$, which contain both the vertical directions and the directions $e^{\pm \ii\pi/3}$. The region between $\delta+\ii\mathbb{R}$ and $\Con_z$ meets the real axis in the segment between $\delta$ and $\mathfrak{p}_z$, which contains neither $\gamma'$ nor any $w\le0$. So $\delta+\ii\mathbb{R}$ can be replaced by $\Con_z$.
 
 \underline{The $w$--contour.} Fix $z\in\Con_z$ and let $g(w)=e^{-w^2/2+\tau_2w}(w-\gamma')^r/(z-w)$, which is analytic for $w$ to the left of $\Con_z$. By Lemma \ref{lem:jump}, with $w=-y$,
 \begin{align*}
-\int_{-\infty}^0Y^\alpha\xmabs{w}^\alpha\,\widetilde{I}_\alpha(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
+\int_{-\infty}^0Y^\alpha\xmabs{w}^\alpha\,\xmfunction{\widetilde{I}_\alpha}(Yw)\,g(w)\,dw&=\frac{\ii}{\pi}Y^{\alpha/2}\int_0^\infty\big(\mathfrak{k}_Y(-y+\ii0)-\mathfrak{k}_Y(-y-\ii0)\big)g(-y)\,dy\\
 &=-\frac{\ii}{\pi}Y^{\alpha/2}\int_{\Con_0}\mathfrak{k}_Y(w)g(w)\,dw,
 \end{align*}
-where $\Con_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $K_\alpha$ decays in the right half--plane and $\Re\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le\xmabs{\arg w}\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\Con_w$ lies to the left of $\Con_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\Con_0$ can be replaced by $\Con_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
+where $\Con_0$ runs from $-\infty$ to $0$ along the lower side of the cut and back to $-\infty$ along the upper side. Near $w=0$, $\mathfrak{k}_Y(w)=O(\xmabs{w}^{\min(\alpha,0)})$ (with a logarithm when $\alpha=0$), which is integrable since $\alpha>-1$. The function $\mathfrak{k}_Y$ is analytic in the cut plane, and it is bounded outside any neighbourhood of $w=0$, since $\BesK_\alpha$ decays in the right half--plane and $\RealPart\sqrt{Yw}>0$ there. The factor $e^{-w^2/2}$ decays in the sectors $3\pi/4+\epsilon\le\xmabs{\arg w}\le\pi$, which contain the directions $e^{\pm4\pi \ii/5}$, and $\Con_w$ lies to the left of $\Con_z$ because $\mathfrak{p}_w<\mathfrak{p}_z$. So $\Con_0$ can be replaced by $\Con_w$, with the stated orientation. Finally $\frac{1}{2\pi \ii}\cdot\big(-\frac{\ii}{\pi}\big)=-\frac{1}{2\pi^2}$.
 \end{proof}
 
 Fix $y_0<x_0<\mathfrak{b}$ and apply Lemma \ref{lem:contours} with $\mathfrak{p}_z=\chi+\mu x_0$ and $\mathfrak{p}_w=\chi+\mu y_0$, which is allowed for $\tau$ large. The change of variables is
@@ -1266,12 +1271,12 @@ e^{\phi_1(z)-\phi_1(\chi_1)}\to e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta
 \subsubsection{The Bessel factors}
 On $\Con_z$ we have $\xmabs{\arg z}<\pi/3$ and $\xmabs{X_1z}\to\infty$ uniformly, so \eqref{bbp:Iasym} applies with $v=X_1z$. On $\Con_w$ we have $\xmabs{\arg w}<4\pi/5$ and $\xmabs{w}\ge \mathfrak{p}_w\sin(\pi/5)$, so $\xmabs{X_2w}\to\infty$ uniformly and
 $$
-\mathfrak{k}_{X_2}(w)=w^{\alpha/2}K_\alpha\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
+\mathfrak{k}_{X_2}(w)=w^{\alpha/2}\xmfunction{\BesK_\alpha}\big(2\sqrt{X_2w}\big)=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-2\sqrt{X_2w}}\,(1+o(1)).
 $$
-  This is the leading term of the expansion of $K_\alpha$ for large argument \cite[(10.40.2)]{DLMF}, which holds as $v\to\infty$ in the sector $\xmabs{\arg
+  This is the leading term of the expansion of $\BesK_\alpha$ for large argument \cite[(10.40.2)]{DLMF}, which holds as $v\to\infty$ in the sector $\xmabs{\arg
   v}\le\frac{3\pi}{2}-\epsilon$, for any $\epsilon>0$. Hence
 \begin{align}
-\widetilde{I}_\alpha(X_1z)\,e^{z^2/2-\tau_1z}&=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{\phi_1(z)}\,(1+o(1)),\label{bbp:zfactor}\\
+\xmfunction{\widetilde{I}_\alpha}(X_1z)\,e^{z^2/2-\tau_1z}&=\frac{(X_1z)^{-\alpha/2-1/4}}{2\sqrt\pi}\,e^{\phi_1(z)}\,(1+o(1)),\label{bbp:zfactor}\\
 \mathfrak{k}_{X_2}(w)\,e^{-w^2/2+\tau_2w}&=\frac{\sqrt\pi}{2}\,w^{\alpha/2}(X_2w)^{-1/4}\,e^{-\phi_2(w)}\,(1+o(1)).\label{bbp:wfactor}
 \end{align}
 For fixed $\zeta,\omega$ the algebraic factors may be evaluated at $z=\chi_1$, $w=\chi_2$, up to $1+o(1)$.
@@ -1295,13 +1300,13 @@ and $X_i\chi_i=4\chi^4(1+o(1))$ together with \eqref{bbp:relations} gives $\frac
 The exchange of limit and integration requires majorants on $\Con_z\times\Con_w$, which we do not write out, as in the proofs of Theorems \ref{thm:paths} and \ref{thm:Jacobi}.
 
 \subsubsection{The single term}
-Let $\tau_2>\tau_1$, that is $\vartheta:=\vartheta_2-\vartheta_1>0$, and put $\mathfrak{t}=(\tau_2-\tau_1)/2=\frac32(\chi_2-\chi_1)=\frac32\mu\vartheta$. Since $\sqrt{X_1X_2}/\mathfrak{t}\to\infty$ and $I_\alpha(v)=e^{v}(2\pi v)^{-1/2}(1+o(1))$,
+Let $\tau_2>\tau_1$, that is $\vartheta:=\vartheta_2-\vartheta_1>0$, and put $\mathfrak{t}=(\tau_2-\tau_1)/2=\frac32(\chi_2-\chi_1)=\frac32\mu\vartheta$. Since $\sqrt{X_1X_2}/\mathfrak{t}\to\infty$ and $\xmfunction{\BesI_\alpha}(v)=e^{v}(2\pi v)^{-1/2}(1+o(1))$,
 $$
-p^\alpha_{\mathfrak{t}}(X_1,X_2)=\Big(\frac{X_2}{X_1}\Big)^{\alpha/2}\frac{(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\exp\Big(-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}\Big)(1+o(1)).
+\xmfunction{p^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{X_2}{X_1}\Big)^{\alpha/2}\frac{(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\exp\Big(-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}\Big)(1+o(1)).
 $$
 Therefore
 $$
-\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,p^\alpha_{\mathfrak{t}}(X_1,X_2)=\Big(\frac{\chi_1}{\chi_2}\Big)^{\alpha/2}\frac{\Theta\,(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\;e^{\mathcal{E}}\,(1+o(1)),\qquad
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{p^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{\chi_1}{\chi_2}\Big)^{\alpha/2}\frac{\Theta\,(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\;e^{\mathcal{E}}\,(1+o(1)),\qquad
 \mathcal{E}=\phi_2(\chi_2)-\phi_1(\chi_1)-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}.
 $$
 \underline{The prefactor.} The factor $(\chi_1/\chi_2)^{\alpha/2}$ tends to $1$. By \eqref{bbp:relations}, $\Theta(X_1X_2)^{-1/4}=\frac{\Theta}{2\chi^{3/2}}(1+o(1))=\frac{2\chi^{1/2}}{\mu}(1+o(1))$, and $8\pi \mathfrak{t}=12\pi \mu\vartheta$, so the prefactor tends to
@@ -1322,7 +1327,7 @@ $9(\upsilon_1^2+\upsilon_2^2)(\upsilon_1+\upsilon_2)^2-8(\upsilon_1^2+\upsilon_1
 \end{align*}
 For the error terms: in $\mathcal{E}_0$ the relative error is $O(\tau^{-2/3})$; in $\mathcal{E}_1$ the factor $\upsilon_2-\upsilon_1=O(\tau^{-1/6})$ multiplies $\varepsilon_i=O(\tau^{1/6})$; in $\mathcal{E}_2$, $\varepsilon_1-\varepsilon_2=\frac{\Theta(\xi_1-\xi_2)}{4\chi^{3/2}}+O(\tau^{-1/2})$ and $\upsilon_2^2-\upsilon_1^2=\mu\vartheta$. Hence
 $$
-\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,p^\alpha_{(\tau_2-\tau_1)/2}(X_1,X_2)\to \mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2),
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{p^\alpha_{(\tau_2-\tau_1)/2}}(X_1,X_2)\to \mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2),
 $$
 which is the first term of \eqref{eq:limit}. Together with the limit of the double integral, this proves Theorem \ref{thm:BBP}.
 
