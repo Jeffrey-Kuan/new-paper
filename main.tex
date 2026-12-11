@@ -126,7 +126,7 @@ With those two approaches, one would expect that a multi--time hard--edge Pearce
 
 Finally, we show that this new kernel converges to a special case of a kernel in \cite{BP}, when the time and inlier parameter are taken to infinity together. Intuitively, this means the system evolves long enough that it no longer feels the hard edge boundary. This resolves a case of an open problem posed in \cite{FL}.
 
-The kernel $L^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown below in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
+The kernel $\xmsuper{L}^{\alpha,r,\gamma'}$ arises as a scaling limit of two finite systems and contains several known kernels as special cases, as shown below in Figure \ref{Fig2}. A dashed arrow is a scaling limit proved in this paper. A solid arrow points from a kernel to a special case of it.
 
 
 \begin{figure}[h!]
@@ -180,7 +180,7 @@ I would like to thank B\'{a}lint Vet\H{o} for pointing out the concrete connecti
 \subsection{Nonintersecting Squared Bessel Paths}
 Fix $\alpha>-1$. Define
 \[
-\xmfunction{p_t^{\alpha}}(x,y) = \frac{1}{2t}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} \xmfunction{\BesI_{\alpha}}\left( \frac{\sqrt{xy}}{t} \right),
+\xmfunction{\xmsuper{p}_t^{\alpha}}(x,y) = \frac{1}{2t}\left( \frac{y}{x}\right)^{\alpha/2} e^{-(x+y)/(2t)} \xmfunction{\BesI_{\alpha}}\left( \frac{\sqrt{xy}}{t} \right),
 \]
 which is the transition density of the squared Bessel process. Here, $\BesI_{\alpha}$ is the modified Bessel function of the first kind, defined by 
 \[
@@ -192,19 +192,19 @@ $$
 $$ 
 for $v>0$. 
 
-The kernel below also involves $\xmfunction{p^{\alpha}_t}(x,y)$ at a negative time and with a negative first argument. This is not a transition density: it is the formula above, continued analytically. Explicitly, for $\tau>0$, $w<0$ and $y>0$ we set
+The kernel below also involves $\xmfunction{\xmsuper{p}^{\alpha}_t}(x,y)$ at a negative time and with a negative first argument. This is not a transition density: it is the formula above, continued analytically. Explicitly, for $\tau>0$, $w<0$ and $y>0$ we set
 $$
-\xmfunction{p^{\alpha}_{-\tau}}(w,y) = -\frac{e^{-\ii\alpha\pi}}{2\tau}\left(\frac{y}{\xmabs{w}}\right)^{\alpha/2} e^{(w+y)/(2\tau)}\, \xmfunction{\BesJ_{\alpha}}\left(\frac{\sqrt{\xmabs{w}y}}{\tau}\right).
+\xmfunction{\xmsuper{p}^{\alpha}_{-\tau}}(w,y) = -\frac{e^{-\ii\alpha\pi}}{2\tau}\left(\frac{y}{\xmabs{w}}\right)^{\alpha/2} e^{(w+y)/(2\tau)}\, \xmfunction{\BesJ_{\alpha}}\left(\frac{\sqrt{\xmabs{w}y}}{\tau}\right).
 $$
-This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from an identity of Chapman--Kolmogorov type for negative time spans. Note that $\xmfunction{p^{\alpha}_{-\tau}}(w,y)\,w^{\alpha}$ is real when $w^{\alpha}=e^{\ii\alpha\pi}\xmabs{w}^{\alpha}$.
+This is the continuation used in \cite[equation (5.5)]{DV}, where it arises from an identity of Chapman--Kolmogorov type for negative time spans. Note that $\xmfunction{\xmsuper{p}^{\alpha}_{-\tau}}(w,y)\,w^{\alpha}$ is real when $w^{\alpha}=e^{\ii\alpha\pi}\xmabs{w}^{\alpha}$.
 
   
   
 Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 and ending at $b_1,\ldots,b_n$, conditioned not to intersect. (In contrast, to say, a red path and a blue path along a line which intersect to form a purple circle). Nonintersecting squared Bessel paths were studied by means of multiple orthogonal polynomials in \cite{KMW1,KMW2}. In \cite{DV}, they prove that this process is determinantal with correlation kernel given by the double contour integral
 \begin{multline}\label{doubleintegral:confluent:a0}
-K_n^{\Pea}(s,x;t,y) = -\xmfunction{p^{\alpha}_{t-s}}(x,y) \ind_{t>s} \\
-- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ \xmfunction{p^{\alpha}_{t-1}}(w,y)
-\xmfunction{p^{\alpha}_{1-s}}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
+\xmsuper{K}_n^{\Pea}(s,x;t,y) = -\xmfunction{\xmsuper{p}^{\alpha}_{t-s}}(x,y) \ind_{t>s} \\
+- \frac1{2\pi\ii}\int_{-\infty}^0\d w\int_{\Gamma_z}\d z\ \xmfunction{\xmsuper{p}^{\alpha}_{t-1}}(w,y)
+\xmfunction{\xmsuper{p}^{\alpha}_{1-s}}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
 where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $\xminterval{(-\infty,0]}$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
@@ -237,7 +237,7 @@ The authors of  \cite[Definition 2.19]{DV} take a scaling limit where all the st
 \end{equation}
 respectively. Then the rescaled kernel becomes
   \begin{equation}\label{rescaledKPea}\begin{aligned}
-  \frac{2q}{(1+q)^2n^{1/2}}&K_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
+  \frac{2q}{(1+q)^2n^{1/2}}&\xmsuper{K}_n^{\Pea}\left(\frac1{1+q}+\frac q{(1+q)^2}sn^{-1/2},\frac{2q}{(1+q)^2}xn^{-1/2};\frac1{1+q}+\frac q{(1+q)^2}tn^{-1/2},\frac{2q}{(1+q)^2}yn^{-1/2}\right)\\
   =&-\xmfunction{p_{\frac{t-s}2}}(x,y)\ind_{t>s}\\
   &-\left(\frac yx\right)^{\alpha/2}\frac1{4q\sqrt n\pi\ii}\int_\Gamma\d z\int_{-\infty}^0\d w\left(\frac wz\right)^{\alpha/2}
   \exp\left(\frac{w+\frac{2qy}{(1+q)^2\sqrt n}}{\frac{2q}{1+q}-\frac{2qt}{(1+q)^2\sqrt n}}-\frac{\frac{2qx}{(1+q)^2\sqrt n}+z}{\frac{2q}{1+q}-\frac{2qs}{(1+q)^2\sqrt n}}\right)\\
@@ -264,19 +264,19 @@ In particular, the $r$ inliers ending at $\gamma\sqrt n$ correspond to $r$ small
 
 
 \subsection{Interacting Particle Systems }
-Fix $a,b>-1$. The Jacobi polynomial $J^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
- $$\int_{-1}^{1}J^{(a,b)}_m(x)J^{(a,b)}_n(x)(1-x)^{a}(1+x)^{b}dx=0\quad(m\ne n),\qquad J^{(a,b)}_n(1)=\binom{n+a}{n}.$$
+Fix $a,b>-1$. The Jacobi polynomial $\xmsuper{J}^{(a,b)}_n(x)$  is a degree $n$ polynomial, and they are orthogonal with respect to the weight $(1-x)^a(1+x)^b$, in the sense that 
+ $$\int_{-1}^{1}\xmsuper{J}^{(a,b)}_m(x)\xmsuper{J}^{(a,b)}_n(x)(1-x)^{a}(1+x)^{b}dx=0\quad(m\ne n),\qquad \xmsuper{J}^{(a,b)}_n(1)=\binom{n+a}{n}.$$
  
-The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$. Let $z_1^{(k)} < \ldots < z_{\lfloor \frac{k+1}{2} \rfloor}^{(k)}$ denote the locations of the particles on the k--th horizontal level. The particles on adjacent levels interlace. For $m \geq 1$, levels $2m-1$ and $2m$ both have $m$ particles, and
+The Jacobi growth process is an interacting particle system on $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$. At each horizontal level $\mathbb{Z}_{\geq 0} \times \{k\}$, there are exactly $\lfloor \frac{k+1}{2} \rfloor$ particles; in other words, the number of particles at the horizontal levels are $1,1,2,2,3,3,4,\ldots$. Let $\xmsuper{z}_1^{(k)} < \ldots < \xmsuper{z}_{\lfloor \frac{k+1}{2} \rfloor}^{(k)}$ denote the locations of the particles on the k--th horizontal level. The particles on adjacent levels interlace. For $m \geq 1$, levels $2m-1$ and $2m$ both have $m$ particles, and
   $$
-  z^{(2m-1)}_1 \leq z^{(2m)}_1 < z^{(2m-1)}_2 \leq z^{(2m)}_2 < \cdots < z^{(2m-1)}_m \leq z^{(2m)}_m ,
+  \xmsuper{z}^{(2m-1)}_1 \leq \xmsuper{z}^{(2m)}_1 < \xmsuper{z}^{(2m-1)}_2 \leq \xmsuper{z}^{(2m)}_2 < \cdots < \xmsuper{z}^{(2m-1)}_m \leq \xmsuper{z}^{(2m)}_m ,
   $$
   while level $2m+1$ has $m+1$ particles, and
   $$
-  z^{(2m+1)}_1 \leq z^{(2m)}_1 < z^{(2m+1)}_2 \leq z^{(2m)}_2 < \cdots \leq z^{(2m)}_m < z^{(2m+1)}_{m+1} .
+  \xmsuper{z}^{(2m+1)}_1 \leq \xmsuper{z}^{(2m)}_1 < \xmsuper{z}^{(2m+1)}_2 \leq \xmsuper{z}^{(2m)}_2 < \cdots \leq \xmsuper{z}^{(2m)}_m < \xmsuper{z}^{(2m+1)}_{m+1} .
   $$
 
-  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $J^{(a,b)}_z(x)/J^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $R_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
+  On odd levels, the jump rates are the coefficients in the three--term recurrence for the polynomials $\xmsuper{J}^{(a,b)}_z(x)/\xmsuper{J}^{(a,b)}_z(1)$; on even levels the same two functions appear with the roles of left and right exchanged and a shift by one site, $L_{k}(z)=R_{k-1}(z)$ and $R_{k}(z)=L_{k-1}(z+1)$ for even $k$. We can express this in symbols as well. A particle at site $z$ on level $k$ attempts to jump to $z+1$ at rate $R_k(z)$ and to $z-1$ at rate $L_k(z)$, where for odd $k$
   $$
   R_k(z) = \frac{2(z+a+b+1)(z+a+1)}{(2z+a+b+1)(2z+a+b+2)}, \qquad
   L_k(z) = \frac{2z(z+b)}{(2z+a+b)(2z+a+b+1)},
@@ -292,23 +292,23 @@ The transition matrices of this process can be written in terms of a determinant
 
 
   
-For a function $\psi$ on $\xminterval{[-1,1]}$ with $\xmfunction{\psi}(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $P^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
+For a function $\psi$ on $\xminterval{[-1,1]}$ with $\xmfunction{\psi}(1)=1$, Cerenzia and Kuan \cite[Section 4 and equation (29)]{CK} define a signed measure $\xmsuper{P}^{\psi}$ on interlacing particle configurations on the first $k$ levels, for every $k$. It is determined by two properties:
   \begin{itemize}
-  \item the distribution of level $k$ is given by an explicit determinant formula $P^{\psi}_k$ \cite[equation (19)]{CK};
+  \item the distribution of level $k$ is given by an explicit determinant formula $\xmsuper{P}^{\psi}_k$ \cite[equation (19)]{CK};
   \item conditionally on level $k$, the configuration on the levels below is distributed according to the cotransition probabilities of \cite[Section 4]{CK}, which do not depend on $\psi$.
   \end{itemize}
-  These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi growth process acts on these measures in a simple way: if the initial condition has distribution $P^{\psi}$, then at time $T$ the configuration has distribution $P^{\psi \cdot \psi_T}$,
+  These measures are consistent as $k$ varies, so they define a signed measure on configurations on all levels. When $\psi \equiv 1$, this is the densely packed configuration. The Jacobi growth process acts on these measures in a simple way: if the initial condition has distribution $\xmsuper{P}^{\psi}$, then at time $T$ the configuration has distribution $\xmsuper{P}^{\psi \cdot \psi_T}$,
   where $\psi_T(x)=e^{T(x-1)}$ \cite[equation (30)]{CK}.
 
   \begin{definition}
-  Fix an integer $r\geq 0$ and $\eta_1,\ldots,\eta_r < -1$. The \textit{initial condition with inliers at $\eta_1,\ldots,\eta_r$} is the random configuration with distribution $P^{\psi_0}$,
+  Fix an integer $r\geq 0$ and $\eta_1,\ldots,\eta_r < -1$. The \textit{initial condition with inliers at $\eta_1,\ldots,\eta_r$} is the random configuration with distribution $\xmsuper{P}^{\psi_0}$,
   where
   $$
   \psi_0(x) = \prod_{\ell=1}^{r} \frac{x-\eta_\ell}{1-\eta_\ell} .
   $$
   \end{definition}
 
-  By Proposition \ref{prop:bernoulli} below, $P^{\psi_0}$ is a probability measure. For $r=0$ this is the densely packed initial condition. For $r \geq 1$ the initial condition is random, and on every
+  By Proposition \ref{prop:bernoulli} below, $\xmsuper{P}^{\psi_0}$ is a probability measure. For $r=0$ this is the densely packed initial condition. For $r \geq 1$ the initial condition is random, and on every
   level each particle is at distance at most $r$ to the right of its densely packed position. The name is by analogy with the nonintersecting paths: Theorem \ref{thm:Jacobi} shows that when $\eta_\ell$ approaches $-1$ at the right rate, these initial conditions have the same effect on the limiting kernel as the inlier endpoints.
 
   For a time $T \geq 0$, let $\psi = \psi_0 \cdot \psi_T$, that is,
@@ -316,24 +316,24 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\xmfunction{\psi}(1)=1$, Ce
   \xmfunction{\psi}(x) = e^{T(x-1)} \prod_{\ell=1}^{r} \frac{x - \eta_\ell}{1-\eta_\ell} .
   $$
   Let $h_k = \lfloor \frac{k+1}{2} \rfloor$ denote the number of particles on level $k$, and let $a_k = a$ for odd $k$ and $a_k = a+1$ for even $k$. 
-  Let $\widetilde{J}^{(k)}_z = J^{(a_k,b)}_z/\xmnorm{J^{(a_k,b)}_z}$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $L^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
+  Let $\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_z = \xmsuper{J}^{(a_k,b)}_z/\xmnorm{\xmsuper{J}^{(a_k,b)}_z}$ denote the orthonormal Jacobi polynomials for the weight $w_k(x)=(1-x)^{a_k}(1+x)^b$, where the norm is in $\xmsuper{L}^2\big(\xminterval{[-1,1]},w_k(x)\,dx\big)$.
 
     Fix a level $k$ and write $m=h_k$. For sites $z_1<\cdots<z_m$ in $\mathbb{Z}_{\geq 0}$, let
   $$
-  H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\widetilde{J}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
+  H_k(z_1,\ldots,z_m)=\lim_{x_1,\ldots,x_m\to 1}\frac{\det\big[\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{z_{m+1-i}}(x_j)\big]_{i,j=1}^m}{\det\big[x_j^{m-i}\big]_{i,j=1}^m} ,
   $$
-  which is positive \cite[Section 4]{CK}. For a function $\varphi$ on $\xminterval{[-1,1]}$, define the matrix $T^{\varphi}_k$, indexed by configurations of $m$ particles on level $k$, by
+  which is positive \cite[Section 4]{CK}. For a function $\varphi$ on $\xminterval{[-1,1]}$, define the matrix $\xmsuper{T}^{\varphi}_k$, indexed by configurations of $m$ particles on level $k$, by
   $$
-  T^{\varphi}_k(z,z')=\frac{H_k(z')}{H_k(z)}\,\det\Big[\int_{-1}^{1}\varphi(x)\,\widetilde{J}^{(k)}_{z_i}(x)\,\widetilde{J}^{(k)}_{z'_j}(x)\,w_k(x)\,dx\Big]_{i,j=1}^m .
+  \xmsuper{T}^{\varphi}_k(z,z')=\frac{H_k(z')}{H_k(z)}\,\det\Big[\int_{-1}^{1}\varphi(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{z_i}(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{z'_j}(x)\,w_k(x)\,dx\Big]_{i,j=1}^m .
   $$
-  This is the matrix $T^{\varphi}_n$ of \cite[Section 5]{CK}, written with orthonormal polynomials. Its row sums are $\varphi(1)^m$, and $T^{\varphi_1}_kT^{\varphi_2}_k=T^{\varphi_1\varphi_2}_k$ \cite[Proposition 5.1]{CK}. For $\varphi(x)=e^{t(x-1)}$ it is the transition matrix of level $k$ of the Jacobi growth process at time $t$, when that level is observed alone.
+  This is the matrix $\xmsuper{T}^{\varphi}_n$ of \cite[Section 5]{CK}, written with orthonormal polynomials. Its row sums are $\varphi(1)^m$, and $\xmsuper{T}^{\varphi_1}_k\xmsuper{T}^{\varphi_2}_k=\xmsuper{T}^{\varphi_1\varphi_2}_k$ \cite[Proposition 5.1]{CK}. For $\varphi(x)=e^{t(x-1)}$ it is the transition matrix of level $k$ of the Jacobi growth process at time $t$, when that level is observed alone.
   
   \begin{proposition}\label{prop:jacobikernel}
   Start the Jacobi growth process from the initial condition with inliers at $\eta_1,\ldots,\eta_r$. Then at time $T$, the particle locations form a determinantal point process on
   $\mathbb{Z}_{\geq 0} \times \mathbb{Z}_+$ with correlation kernel
   \begin{multline*}
-  K_{\psi}\big(\xmpoint{z,k},\xmpoint{z',k'}\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\xmfunction{\psi}(x)}{\xmfunction{\psi}(u)} \, \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
-  + \ind_{k \geq k'} \int_{-1}^1 \widetilde{J}^{(k)}_z(x) \widetilde{J}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
+  K_{\psi}\big(\xmpoint{z,k},\xmpoint{z',k'}\big) = \frac{1}{2\pi \ii} \int_{-1}^1 dx \oint du \, \frac{\xmfunction{\psi}(x)}{\xmfunction{\psi}(u)} \, \xmsuper[J-tilde]{\widetilde{J}}^{(k)}_z(x) \xmsuper[J-tilde]{\widetilde{J}}^{(k')}_{z'}(u) \frac{(1-x)^{h_k + a_k}(1+x)^b}{(1-u)^{h_{k'}} (x-u)} \\
+  + \ind_{k \geq k'} \int_{-1}^1 \xmsuper[J-tilde]{\widetilde{J}}^{(k)}_z(x) \xmsuper[J-tilde]{\widetilde{J}}^{(k')}_{z'}(x) (1-x)^{h_k - h_{k'} + a_k}(1+x)^b \, dx ,
   \end{multline*}
   where the $u$--contour is a counterclockwise loop which encloses $\xminterval{[-1,1]}$ and none of the points $\eta_1,\ldots,\eta_r$.
   \end{proposition}
@@ -360,11 +360,11 @@ For a function $\psi$ on $\xminterval{[-1,1]}$ with $\xmfunction{\psi}(1)=1$, Ce
   
   This is proved exactly as \cite[Theorem 2.1]{CK}; we only indicate where the function $\psi$ enters. For $\psi=\psi_T$ the statement is \cite[Theorem 2.1]{CK}, written with orthonormal polynomials; the two forms of the kernel differ by a conjugation, which does not change the correlation functions. The proof in \cite[Section 6]{CK} applies to $\psi=\psi_0\psi_T$ once the contour is chosen as in the statement.
 
-By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $P^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in C^1\xminterval{[-1,1]}$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
+By \cite[Section 5]{CK}, the configuration at time $T$ has distribution $\xmsuper{P}^{\psi}$, and by \cite[Lemma 4.1 and equations (19), (29)]{CK}, which hold for every $\psi\in \xmsuper{C}^1\xminterval{[-1,1]}$, its restriction to the first $n$ levels is the product of determinants \cite[equation (32)]{CK} with $\psi$ in place of $\psi_\gamma$. The kernel is then computed in \cite[Proposition 6.1]{CK} and in the lemma that follows it, where the function is called $E$. These proofs use four properties of $E$:
 \begin{enumerate}
 \item $E(1)=1$, in \cite[equation (22)]{CK};
 \item the expansion of $(x-1)^jE(x)$ in Jacobi polynomials converges at the points of the contour; this holds because $\psi$ is entire;
-\item $1/E$ is analytic on and inside the contour, so that the functions $\Phi$ of \cite[Proposition 6.1]{CK}, which are contour integrals of $\widetilde{J}^{(k)}_{z}(w)\,E(w)^{-1}(w-1)^{-j-1}$, are given by the residue at $w=1$;
+\item $1/E$ is analytic on and inside the contour, so that the functions $\Phi$ of \cite[Proposition 6.1]{CK}, which are contour integrals of $\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{z}(w)\,E(w)^{-1}(w-1)^{-j-1}$, are given by the residue at $w=1$;
 \item $E$ is analytic at $1$, in the last step of the proof of \cite[Theorem 2.1]{CK}.
 \end{enumerate}
 The function $\psi=\psi_0\psi_T$ is entire, $\xmfunction{\psi}(1)=1$, and its zeros are $\eta_1,\ldots,\eta_r$. Hence all four properties hold when the contour encloses $\xminterval{[-1,1]}$ and none of the points $\eta_\ell$, and the result is \cite[equation (13)]{CK} with $e^{\gamma(x-u)}$ replaced by $\xmfunction{\psi}(x)/\xmfunction{\psi}(u)$.
@@ -372,12 +372,12 @@ The function $\psi=\psi_0\psi_T$ is entire, $\xmfunction{\psi}(1)=1$, and its ze
 \subsection{Extended Airy Kernel with Parameters}
 
 
- The kernel $L^{\alpha,r,\gamma'}$ will be compared with a kernel from the soft edge, which we now recall. Baik, Ben Arous and P\'ech\'e \cite{BBP} studied the largest eigenvalue of a complex sample covariance matrix whose covariance has $r$ eigenvalues different from the others. When these $r$ eigenvalues are below a critical value, the largest eigenvalue has Tracy--Widom fluctuations, governed by the Airy kernel \cite{TWAiry}; when they are above it, the $r$ largest eigenvalues separate from the rest. At the critical value there is a transition, governed by the Airy kernel multiplied by a rational factor inside its double contour integral, with a real parameter measuring the distance to criticality. Borodin and P\'ech\'e \cite{BP} extended this kernel to several times, with two sets of real parameters, as a limit in a directed percolation model. Closely related kernels appear for nonintersecting Brownian motions with outliers \cite{ADvM,AFvM}. We will only need their kernel with one set of parameters, all equal, which is the following.
+ The kernel $\xmsuper{L}^{\alpha,r,\gamma'}$ will be compared with a kernel from the soft edge, which we now recall. Baik, Ben Arous and P\'ech\'e \cite{BBP} studied the largest eigenvalue of a complex sample covariance matrix whose covariance has $r$ eigenvalues different from the others. When these $r$ eigenvalues are below a critical value, the largest eigenvalue has Tracy--Widom fluctuations, governed by the Airy kernel \cite{TWAiry}; when they are above it, the $r$ largest eigenvalues separate from the rest. At the critical value there is a transition, governed by the Airy kernel multiplied by a rational factor inside its double contour integral, with a real parameter measuring the distance to criticality. Borodin and P\'ech\'e \cite{BP} extended this kernel to several times, with two sets of real parameters, as a limit in a directed percolation model. Closely related kernels appear for nonintersecting Brownian motions with outliers \cite{ADvM,AFvM}. We will only need their kernel with one set of parameters, all equal, which is the following.
   
   
 For $\mathfrak{b}\in\mathbb{R}$ and $\vartheta_1,\vartheta_2,\xi_1,\xi_2\in\mathbb{R}$ define
 \begin{multline}\label{eq:limit}
-\mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)
+\xmsuper{\mathcal{A}}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)
 = -\ind_{\vartheta_2>\vartheta_1}\,\mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2)\\
 +\frac{1}{(2\pi\ii)^2}\int_{\Sigma_\zeta}d\zeta\int_{\Sigma_\omega}d\omega\;
 \frac{e^{(\zeta-\vartheta_1)^3/3-\xi_1(\zeta-\vartheta_1)}}{e^{(\omega-\vartheta_2)^3/3-\xi_2(\omega-\vartheta_2)}}
@@ -429,9 +429,9 @@ both oriented from the lower half--plane to the upper half--plane; see Figure \r
   \label{Fig:BBPcontours}
 \end{figure}
 
-  When $r=0$ the parameter $\mathfrak{b}$ plays no role, and $\mathcal{A}^{0,\mathfrak{b}}$ is the extended Airy kernel \cite{PS,Johansson}:
+  When $r=0$ the parameter $\mathfrak{b}$ plays no role, and $\xmsuper{\mathcal{A}}^{0,\mathfrak{b}}$ is the extended Airy kernel \cite{PS,Johansson}:
   $$
-  \mathcal{A}^{0,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)=
+  \xmsuper{\mathcal{A}}^{0,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)=
   \begin{cases}
   \displaystyle\int_0^\infty e^{-\lambda(\vartheta_1-\vartheta_2)}\operatorname{Ai}(\xi_1+\lambda)\operatorname{Ai}(\xi_2+\lambda)\,d\lambda, &
   \vartheta_1\ge\vartheta_2,\\[2mm]
@@ -439,7 +439,7 @@ both oriented from the lower half--plane to the upper half--plane; see Figure \r
   \vartheta_1<\vartheta_2.
   \end{cases}
   $$
-  For general $r$, the kernel $\mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)$ is the kernel
+  For general $r$, the kernel $\xmsuper{\mathcal{A}}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)$ is the kernel
   $K_{\mathrm{Ai};X,Y}(\vartheta_1,\xi_1;\vartheta_2,\xi_2)$ of \cite[Definition 1]{BP} with $X=\{\mathfrak{b},\ldots,\mathfrak{b}\}$ ($r$ times) and $Y=\emptyset$, after accounting for the orientation of their contours. At equal times $\vartheta_1=\vartheta_2$ it is the kernel of \cite{BBP} with all $r$ parameters equal to $\mathfrak{b}$; at different times the parameter appears as $\mathfrak{b}-\vartheta_i$ at time $\vartheta_i$.
 
 
@@ -458,14 +458,14 @@ We will first define the new kernel.
   $$
   so that $\xmfunction{\BesI_\alpha}(2\sqrt{v}) = v^{\alpha/2}\, \xmfunction{\widetilde{I}_\alpha}(v)$. For an integer $r \geq 0$, $\gamma' > 0$, $\tau_1, \tau_2 \in \mathbb{R}$ and $X,Y>0$, define
   \begin{multline}\label{eq:inlierkernel}
-  L^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)
-  = -\xmfunction{p^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1} \\
+  \xmsuper{L}^{\alpha,r,\gamma'}(\tau_1,X;\tau_2,Y)
+  = -\xmfunction{\xmsuper{p}^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1} \\
   + \frac{1}{2\pi i} \int_{\delta + i\mathbb{R}} dz \int_{-\infty}^{0} dw \;
   Y^{\alpha} \xmabs{w}^{\alpha}\, \xmfunction{\widetilde{I}_\alpha}(Yw)\, \xmfunction{\widetilde{I}_\alpha}(Xz)\,
   \frac{e^{z^2/2 - \tau_1 z}}{e^{w^2/2 - \tau_2 w}}
   \left( \frac{w - \gamma'}{z - \gamma'} \right)^{r} \frac{1}{z-w} ,
   \end{multline}
-  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $L^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in a special case of \cite[Theorem 1.3]{FL}, as the limit of a non--central Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
+  where $0 \leq \delta < \gamma'$ and the $z$--contour is oriented upward. The integral converges absolutely and does not depend on $\delta$. When $r=0$ this is the hard--edge Pearcey kernel.   At equal times $\tau_1=\tau_2=\tau$, the kernel $\xmsuper{L}^{\alpha,r,\gamma'}(\tau,X;\tau,Y)$ already appears in a special case of \cite[Theorem 1.3]{FL}, as the limit of a non--central Wishart ensemble in which all but finitely many squared singular values of the source sit at the critical value and the remaining ones are smaller by a factor of order $\sqrt{N}$; there these exceptional values are called outliers. The two kernels agree after the change of variables $u=-w$, $v=-z$, $\sigma_j=\gamma'$, up to transposition of the arguments and a conjugation, neither of which changes the correlation functions.
 \end{definition}
 
 \begin{figure}[h!]
@@ -504,8 +504,8 @@ The main results are that this kernel arises in the limit for both the noninters
   $$
   Then for all $\tau_1,\tau_2 \in \mathbb{R}$ and $X,Y>0$,
   $$
-  \lim_{n \to \infty} c_n \, K_n^{\Pea}\left( \frac{1}{1+q} + \frac{q \tau_1}{(1+q)^2\sqrt{n}}, c_n X ; \frac{1}{1+q} + \frac{q\tau_2}{(1+q)^2\sqrt{n}}, c_n Y \right)
-  = L^{\alpha,r,\gamma/(2q)}(\tau_1,X;\tau_2,Y) .
+  \lim_{n \to \infty} c_n \, \xmsuper{K}_n^{\Pea}\left( \frac{1}{1+q} + \frac{q \tau_1}{(1+q)^2\sqrt{n}}, c_n X ; \frac{1}{1+q} + \frac{q\tau_2}{(1+q)^2\sqrt{n}}, c_n Y \right)
+  = \xmsuper{L}^{\alpha,r,\gamma/(2q)}(\tau_1,X;\tau_2,Y) .
   $$
   \end{theorem}
   
@@ -520,15 +520,15 @@ For a single time and integer $\alpha$, Theorem \ref{thm:paths} is equivalent to
   $$
   \eta_1 = \cdots = \eta_r = -1 - \frac{g}{\sqrt{N}} ,
   $$
-  and run it until time $T = N/2$. Let $\rho^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\rho^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)$ is the
+  and run it until time $T = N/2$. Let $\xmsuper{\rho}^{\Delta}_m$ denote the $m$--th correlation function of the holes, that is, $\xmsuper{\rho}^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)$ is the
   probability that none of the distinct sites $\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}$ is occupied by a particle. Let the sites and levels depend on $N$ in such a way that each $k_i$ has constant parity and
   $$
   \lim_{N \to \infty} \frac{h_{k_i} - N}{\sqrt{N}} = \sigma_i , \qquad \lim_{N \to \infty} \frac{z_i}{N^{1/4}} = \nu_i > 0 .
   $$
   Assume that for every pair $i \neq j$, either $\sigma_i \neq \sigma_j$, or $k_i = k_j$ for all $N$. Then
   $$
-  \lim_{N \to \infty} N^{m/4} \, \rho^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)
-  = \det\Big[ 2\sqrt{\nu_i \nu_j} \cdot L^{b,r,g/2}\big(\sigma_i,\nu_i^2 ; \sigma_j,\nu_j^2\big) \Big]_{i,j=1}^m .
+  \lim_{N \to \infty} N^{m/4} \, \xmsuper{\rho}^{\Delta}_m\big(\xmpoint{z_1,k_1},\ldots,\xmpoint{z_m,k_m}\big)
+  = \det\Big[ 2\sqrt{\nu_i \nu_j} \cdot \xmsuper{L}^{b,r,g/2}\big(\sigma_i,\nu_i^2 ; \sigma_j,\nu_j^2\big) \Big]_{i,j=1}^m .
   $$
   In particular, the limit does not depend on $a$.
 
@@ -543,13 +543,13 @@ There is also a natural description of the inliers:
   \begin{proposition}\label{prop:bernoulli}
   Let $0<\theta\le\frac12$.
   \begin{enumerate}
-  \item For every level $k$, the matrix $T^{(\theta)}_k=T^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $T^{(\theta)}_k(z,z')>0$ only if $\xmabs{z'_i-z_i}\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.   (See also \cite[Proposition 5.1(4)]{CK} for a related sufficient condition.)
-  \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $P^{\psi_0}$ is
+  \item For every level $k$, the matrix $\xmsuper{T}^{(\theta)}_k=\xmsuper{T}^{\varphi_\theta}_k$ with $\varphi_\theta(x)=1+\theta(x-1)$ is a stochastic matrix, and $\xmsuper{T}^{(\theta)}_k(z,z')>0$ only if $\xmabs{z'_i-z_i}\le 1$ for every $i$, where $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$.   (See also \cite[Proposition 5.1(4)]{CK} for a related sufficient condition.)
+  \item Let $\eta_1,\ldots,\eta_r<-1$ and $\theta_\ell=\frac{1}{1-\eta_\ell}$. The initial condition with inliers at $\eta_1,\ldots,\eta_r$ is obtained from the densely packed configuration by applying, in any order, the $r$ steps of the Markov chain on interlacing configurations of \cite[Section 5]{CK} with parameters $\theta_1,\ldots,\theta_r$. In particular $\xmsuper{P}^{\psi_0}$ is
   a probability measure, and every particle is at most $r$ sites to the right of its densely packed position.
   \end{enumerate}
   \end{proposition}
   
-    For a level $k$ and $z\in\mathbb{Z}_{\geq0}$ let $A_k(z)$ be the coefficient of $J^{(a_k,b)}_z$ in $xJ^{(a_k,b)}_z(x)$, that is,
+    For a level $k$ and $z\in\mathbb{Z}_{\geq0}$ let $A_k(z)$ be the coefficient of $\xmsuper{J}^{(a_k,b)}_z$ in $x\xmsuper{J}^{(a_k,b)}_z(x)$, that is,
   $$
   A_k(z)=\frac{b^2-a_k^2}{(2z+a_k+b)(2z+a_k+b+2)}\quad(z\geq1),\qquad A_k(0)=\frac{b-a_k}{a_k+b+2},
   $$
@@ -673,9 +673,9 @@ In words: each particle steps to the right or to the left with weights $\theta R
  \end{gather*}
  Then $\gamma'>0$ and $X_1,X_2>0$ for all sufficiently large $\tau$, and
  $$
- \lim_{\tau\to+\infty}\ \Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,L^{\alpha,r,\gamma'}(\tau_1,X_1;\tau_2,X_2)=\mathcal{A}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2),
+ \lim_{\tau\to+\infty}\ \Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmsuper{L}^{\alpha,r,\gamma'}(\tau_1,X_1;\tau_2,X_2)=\xmsuper{\mathcal{A}}^{r,\mathfrak{b}}(\vartheta_1,\xi_1;\vartheta_2,\xi_2),
  $$
- where $L^{\alpha,r,\gamma'}$ is the kernel \eqref{eq:inlierkernel} and $\mathcal{A}^{r,\mathfrak{b}}$ is the kernel \eqref{eq:limit}. The factor $\mathfrak{h}_2/\mathfrak{h}_1$ is a conjugation, which does not change the correlation functions, and $\Theta$ is the Jacobian of the change of variables from $X$ to $\xi$. The limit does not depend on $\alpha$.
+ where $\xmsuper{L}^{\alpha,r,\gamma'}$ is the kernel \eqref{eq:inlierkernel} and $\xmsuper{\mathcal{A}}^{r,\mathfrak{b}}$ is the kernel \eqref{eq:limit}. The factor $\mathfrak{h}_2/\mathfrak{h}_1$ is a conjugation, which does not change the correlation functions, and $\Theta$ is the Jacobian of the change of variables from $X$ to $\xi$. The limit does not depend on $\alpha$.
  \end{theorem}
   
 Theorem \ref{thm:BBP} generalizes an open problem of Forrester and Liu. In \cite{FL}, the transition from their critical kernel to the Airy kernel is listed among the problems for future research; when there are no additional matrix factors, their critical kernel is the hard--edge Pearcey kernel at a single time. Theorem \ref{thm:BBP} proves this transition in that case and extends it in two directions: to several times, where the limit is the extended Airy kernel, and to $r$ inliers, where the limit is the extended Airy kernel with parameters of Borodin and P\'ech\'e \cite{BP}, which at equal times is the kernel of Baik, Ben Arous and P\'ech\'e \cite{BBP}. That the hard--edge Pearcey kernel interpolates between the Airy and Bessel \cite{Forrester,TWBessel} kernels was already indicated in \cite{KMW2}, and the opposite transition, to the Bessel kernel as $\tau\to-\infty$, is proved in \cite{FL}. For the Pearcey process \cite{TWPearcey} without a hard edge, the transition to the Airy process was proved in \cite{ACvM}, and it was expected in \cite{ADvMV} that the process with inliers tends to the Airy process with outliers; Theorem \ref{thm:BBP} is the hard--edge counterpart of that statement.
@@ -767,15 +767,15 @@ The large factors combine into a single phase. With $b_j=2qn$, the $w$--dependen
     \end{figure}
     
     
-We next treat the transition density term. For $c>0$ we have $c\cdot \xmfunction{p^{\alpha}_{ct}}(cx,cy)=\xmfunction{p^{\alpha}_t}(x,y)$. Write $s_n,t_n$ for the two times in Theorem \ref{thm:paths}. Since $t_n-s_n=c_n\cdot\frac{\tau_2-\tau_1}{2}$,
+We next treat the transition density term. For $c>0$ we have $c\cdot \xmfunction{\xmsuper{p}^{\alpha}_{ct}}(cx,cy)=\xmfunction{\xmsuper{p}^{\alpha}_t}(x,y)$. Write $s_n,t_n$ for the two times in Theorem \ref{thm:paths}. Since $t_n-s_n=c_n\cdot\frac{\tau_2-\tau_1}{2}$,
   $$
-  c_n\,\xmfunction{p^{\alpha}_{t_n-s_n}}(c_nX,c_nY)\,\ind_{t_n>s_n}=\xmfunction{p^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1}
+  c_n\,\xmfunction{\xmsuper{p}^{\alpha}_{t_n-s_n}}(c_nX,c_nY)\,\ind_{t_n>s_n}=\xmfunction{\xmsuper{p}^{\alpha}_{(\tau_2-\tau_1)/2}}(X,Y)\,\ind_{\tau_2>\tau_1}
   $$
   for every $n$, so it remains to treat the double integral. Put $\kappa=\frac{q}{1+q}$ and
   $$
   d_1=1-\frac{\tau_1}{(1+q)\sqrt n},\qquad d_2=1-\frac{\tau_2}{(1+q)\sqrt n},\qquad\text{so that}\qquad 1-s_n=\kappa d_1,\quad 1-t_n=\kappa d_2 .
   $$
-By the definition of $p^{\alpha}$ at negative time,
+By the definition of $\xmsuper{p}^{\alpha}$ at negative time,
   $$
  \xmfunction{p_{t-1}}(w,y) w^{\alpha}=-\frac{e^{(w+y)/(2(1-t))} y^{\alpha} \xmabs{w}^{\alpha}}{(2(1-t))^{1+\alpha}} \xmfunction{\widetilde{I}_{\alpha}}\Big(\frac{wy}{4(1-t)^2}\Big),  \qquad \xmfunction{p_{1-s}}(x,z) z^{-\alpha}=\frac{e^{-(x+z)/(2(1-s))}}{(2(1-s))^{1+\alpha}} \xmfunction{\widetilde{I}_{\alpha}}\Big(\frac{xz}{4(1-s)^2}\Big).
  $$
@@ -783,7 +783,7 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
   w=2q\sqrt n\,\widetilde{w}, \qquad z=2q\sqrt n\,\widetilde{z} ,
   $$
- with $\widetilde{w}$ and $\widetilde{z}$ of order $1$. Then $w/(2qn)=\widetilde{w}/\sqrt n$, and $n\xmfunction{f_0}(\widetilde{w}/\sqrt n)-n\xmfunction{f_0}(\widetilde{z}/\sqrt n)\to-\frac{\widetilde{w}^2}{2}+\frac{\widetilde{z}^2}{2}$. From now on we drop the tildes and write $w$ and $z$ for the new variables. Write $\gamma'=\gamma/(2q)$; in the new variables the inlier point is $z=\gamma'$. The double integral of $c_nK_n^{\Pea}$ becomes
+ with $\widetilde{w}$ and $\widetilde{z}$ of order $1$. Then $w/(2qn)=\widetilde{w}/\sqrt n$, and $n\xmfunction{f_0}(\widetilde{w}/\sqrt n)-n\xmfunction{f_0}(\widetilde{z}/\sqrt n)\to-\frac{\widetilde{w}^2}{2}+\frac{\widetilde{z}^2}{2}$. From now on we drop the tildes and write $w$ and $z$ for the new variables. Write $\gamma'=\gamma/(2q)$; in the new variables the inlier point is $z=\gamma'$. The double integral of $c_n\xmsuper{K}_n^{\Pea}$ becomes
  
 
   $$
@@ -831,20 +831,20 @@ By the definition of $p^{\alpha}$ at negative time,
   
   Fix a level $k$, write $m=h_k$, and let $M$ be the matrix indexed by $\mathbb{Z}_{\geq0}$ with entries
   $$
-  M(y,y')=\int_{-1}^{1}\varphi_\theta(x)\,\widetilde{J}^{(k)}_{y}(x)\,\widetilde{J}^{(k)}_{y'}(x)\,w_k(x)\,dx ,
+  M(y,y')=\int_{-1}^{1}\varphi_\theta(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y}(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y'}(x)\,w_k(x)\,dx ,
   $$
-  so that $T^{(\theta)}_k(z,z')=\frac{H_k(z')}{H_k(z)}\det\big[M(z_i,z'_j)\big]_{i,j=1}^m$. In words, the entries of $T$ are minors of $M$, so we need $M$ to be totally nonnegative. We will use the fact that a tridiagonal matrix with nonnegative entries whose principal minors are nonnegative is totally nonnegative \cite{GantmacherKrein}.
+  so that $\xmsuper{T}^{(\theta)}_k(z,z')=\frac{H_k(z')}{H_k(z)}\det\big[M(z_i,z'_j)\big]_{i,j=1}^m$. In words, the entries of $T$ are minors of $M$, so we need $M$ to be totally nonnegative. We will use the fact that a tridiagonal matrix with nonnegative entries whose principal minors are nonnegative is totally nonnegative \cite{GantmacherKrein}.
 
-  \underline{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\widetilde{J}^{(k)}_y$ is a combination of
-  $\widetilde{J}^{(k)}_{y-1},\widetilde{J}^{(k)}_y,\widetilde{J}^{(k)}_{y+1}$, so $M(y,y')=0$ for $\xmabs{y-y'}\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
-  x\,\widetilde{J}^{(k)}_y(x)^2w_k(x)\,dx\in\xminterval{(-1,1)}$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\widetilde{J}^{(k)}_y\widetilde{J}^{(k)}_{y+1}w_k\,dx>0$, since
-  the leading coefficients of the $\widetilde J^{(k)}_y$ are positive.
+  \underline{$M$ is tridiagonal with nonnegative entries.} By the three--term recurrence, $x\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y$ is a combination of
+  $\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y-1},\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y+1}$, so $M(y,y')=0$ for $\xmabs{y-y'}\geq2$. The diagonal entries are $M(y,y)=1-\theta+\theta A_k(y)$, where $A_k(y)=\int
+  x\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y(x)^2w_k(x)\,dx\in\xminterval{(-1,1)}$, so $M(y,y)>1-2\theta\geq0$. The off--diagonal entries are $\theta\int x\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y+1}w_k\,dx>0$, since
+  the leading coefficients of the $\xmsuper[J-tilde]{\widetilde J}^{(k)}_y$ are positive.
 
   \underline{$M$ is totally nonnegative.} For finitely supported $(c_y)$,
   $$
-  \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\xmabs{\sum_y c_y\widetilde{J}^{(k)}_y(x)}^2w_k(x)\,dx\geq0,
+  \sum_{y,y'}c_y\,M(y,y')\,c_{y'}=\int_{-1}^{1}\varphi_\theta(x)\,\xmabs{\sum_y c_y\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y(x)}^2w_k(x)\,dx\geq0,
   $$
-  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $\xminterval{[-1,1]}$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $T^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $T^{(\theta)}_k$ is stochastic.
+  because $\varphi_\theta(x)\geq1-2\theta\geq0$ on $\xminterval{[-1,1]}$. Hence every principal minor of $M$ is nonnegative. Therefore, by the aforementioned result from \cite{GantmacherKrein}, we have  $\det[M(z_i,z'_j)]\geq0$ whenever $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$. Since $H_k>0$, every entry of $\xmsuper{T}^{(\theta)}_k$ is nonnegative. Its row sums are $\varphi_\theta(1)^m=1$, so $\xmsuper{T}^{(\theta)}_k$ is stochastic.
 
   \underline{Each particle moves by at most one site.} Suppose $z'_p\geq z_p+2$ for some $p$. For $i\leq p\leq j$ we have $z'_j\geq z'_p\geq z_p+2\geq z_i+2$, so $M(z_i,z'_j)=0$. The matrix
   $[M(z_i,z'_j)]$ then has a zero block in rows $1,\ldots,p$ and columns $p,\ldots,m$. Since $p+(m-p+1)>m$, its determinant vanishes. The case $z'_p\leq z_p-2$ is the same with rows
@@ -854,16 +854,16 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
   \frac{x-\eta_\ell}{1-\eta_\ell}=1+\frac{x-1}{1-\eta_\ell}=\varphi_{\theta_\ell}(x),\qquad\text{so}\qquad \psi_0=\prod_{\ell=1}^{r}\varphi_{\theta_\ell}.
   $$
-  By item (a), each matrix $T^{(\theta_\ell)}_k$ is stochastic with nonnegative entries, so the Markov chain of \cite[Section 5]{CK} with function $\varphi_{\theta_\ell}$ is defined. One step
-  of it maps $P^{\psi}$ to $P^{\psi\varphi_{\theta_\ell}}$ \cite[Section 5]{CK}. Starting from the densely packed configuration, which is $P^{1}$, the $r$ steps produce
-  $P^{\varphi_{\theta_1}\cdots\varphi_{\theta_r}}=P^{\psi_0}$, in any order since the product is commutative. Each step maps probability measures to probability measures, so $P^{\psi_0}$ is
-  a probability measure. In one step, the new configuration of level $k$ is chosen with probability proportional to $T^{(\theta_\ell)}_k(z,z')$ times factors from the levels below, so by item (a) each particle moves by at most one site. After $r$ steps, each particle is at most $r$ sites from its densely packed position. Since $z^{(k)}_i\geq i-1$ for every configuration and $z^{(k)}_i=i-1$ in the densely packed configuration, the displacement is to the right.
+  By item (a), each matrix $\xmsuper{T}^{(\theta_\ell)}_k$ is stochastic with nonnegative entries, so the Markov chain of \cite[Section 5]{CK} with function $\varphi_{\theta_\ell}$ is defined. One step
+  of it maps $\xmsuper{P}^{\psi}$ to $\xmsuper{P}^{\psi\varphi_{\theta_\ell}}$ \cite[Section 5]{CK}. Starting from the densely packed configuration, which is $\xmsuper{P}^{1}$, the $r$ steps produce
+  $\xmsuper{P}^{\varphi_{\theta_1}\cdots\varphi_{\theta_r}}=\xmsuper{P}^{\psi_0}$, in any order since the product is commutative. Each step maps probability measures to probability measures, so $\xmsuper{P}^{\psi_0}$ is
+  a probability measure. In one step, the new configuration of level $k$ is chosen with probability proportional to $\xmsuper{T}^{(\theta_\ell)}_k(z,z')$ times factors from the levels below, so by item (a) each particle moves by at most one site. After $r$ steps, each particle is at most $r$ sites from its densely packed position. Since $\xmsuper{z}^{(k)}_i\geq i-1$ for every configuration and $\xmsuper{z}^{(k)}_i=i-1$ in the densely packed configuration, the displacement is to the right.
 
 
 \subsubsection{Proof of Proposition \ref{prop:bernoullirule}}
 
   Fix a level $k$, and let $M$ be the tridiagonal matrix from the proof of Proposition \ref{prop:bernoulli}, so that $M(y,y)=s_k(y)$ and $M(y,y+1)=M(y+1,y)=\theta\beta_k(y)$ with
-  $\beta_k(y)=\int_{-1}^{1}x\,\widetilde{J}^{(k)}_y(x)\,\widetilde{J}^{(k)}_{y+1}(x)\,w_k(x)\,dx>0$. The product of the two off--diagonal entries of a tridiagonal matrix does not change under conjugation by a diagonal matrix, and $R_k(y)L_k(y+1)=\beta_k(y)^2$. For odd $k$ this holds because $R_k$ and $L_k$ are the recurrence coefficients of $J^{(a,b)}_y/J^{(a,b)}_y(1)$, which is a rescaling of $\widetilde{J}^{(k)}_y$. For even $k$, the recurrence coefficients of $J^{(a+1,b)}_y/J^{(a+1,b)}_y(1)$ are given by the odd--level formulas with $a$ replaced by $a+1$, and a direct computation shows that their product equals $R_k(y)L_k(y+1)$.
+  $\beta_k(y)=\int_{-1}^{1}x\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_{y+1}(x)\,w_k(x)\,dx>0$. The product of the two off--diagonal entries of a tridiagonal matrix does not change under conjugation by a diagonal matrix, and $R_k(y)L_k(y+1)=\beta_k(y)^2$. For odd $k$ this holds because $R_k$ and $L_k$ are the recurrence coefficients of $\xmsuper{J}^{(a,b)}_y/\xmsuper{J}^{(a,b)}_y(1)$, which is a rescaling of $\xmsuper[J-tilde]{\widetilde{J}}^{(k)}_y$. For even $k$, the recurrence coefficients of $\xmsuper{J}^{(a+1,b)}_y/\xmsuper{J}^{(a+1,b)}_y(1)$ are given by the odd--level formulas with $a$ replaced by $a+1$, and a direct computation shows that their product equals $R_k(y)L_k(y+1)$.
 
 
   
@@ -874,7 +874,7 @@ By the definition of $p^{\alpha}$ at negative time,
   $$
   and for $z_1<\cdots<z_m$ and $z'_1<\cdots<z'_m$,
   $$
-  T^{(\theta)}_k(z,z')=\frac{\Phi_k(z')}{\Phi_k(z)}\det\big[\widehat{M}(z_i,z'_j)\big]_{i,j=1}^m,\qquad \Phi_k(z)=H_k(z)\prod_{i=1}^m\lambda_k(z_i).
+  \xmsuper{T}^{(\theta)}_k(z,z')=\frac{\Phi_k(z')}{\Phi_k(z)}\det\big[\widehat{M}(z_i,z'_j)\big]_{i,j=1}^m,\qquad \Phi_k(z)=H_k(z)\prod_{i=1}^m\lambda_k(z_i).
   $$
 
   \underline{The minor is $W_k(z,z')$.} Let $N(i,j)=\widehat{M}(z_i,z'_j)$, and suppose $\xmabs{z'_i-z_i}\le1$ for all $i$; otherwise $\det N=0$ by the proof of Proposition \ref{prop:bernoulli}. Fix
@@ -890,9 +890,9 @@ By the definition of $p^{\alpha}$ at negative time,
   \underline{The weights are nonnegative.} The entries $\theta R_k$, $\theta L_k$ and $s_k\geq1-2\theta$ are nonnegative. Each $D_k(z,\ell)$ is a principal minor of $\widehat{M}$, hence of $M$, since conjugation by a diagonal matrix does not change principal minors; these are nonnegative by the proof of Proposition \ref{prop:bernoulli}.
 
   \underline{The update rule.} In the construction of \cite[Section 5]{CK}, given the old configuration $z$ of level $k$ and the new configuration $y$ of level $k-1$, the new configuration $z'$
-  of level $k$ has probability proportional to $T^{(\theta)}_k(z,z')\,\Lambda^k_{k-1}(z',y)$, where $\Lambda^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\Lambda^k_{k-1}(z',y)=c_{k-1}(y)\,\ind_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. In the notation of \cite{CK}, the function $\Phi_k$ is $d^{(k)}(1,\ldots,1)$ up to a constant factor, since both are the factor that turns $\det[\widehat{M}(z_i,z'_j)]$, respectively the determinant in \cite[Proposition 5.1]{CK}, into the stochastic matrix $T^{(\theta)}_k$. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\ind_{y\prec z'}=W_k(z,z')\,\ind_{y\prec z'}$, which is item 2.
+  of level $k$ has probability proportional to $\xmsuper{T}^{(\theta)}_k(z,z')\,\xmsuper{\Lambda}^k_{k-1}(z',y)$, where $\xmsuper{\Lambda}^k_{k-1}$ is the cotransition probability. The cotransition probabilities have the form $\xmsuper{\Lambda}^k_{k-1}(z',y)=c_{k-1}(y)\,\ind_{y\prec z'}/\Phi_k(z')$, where $y\prec z'$ means that $y$ and $z'$ interlace \cite[Section 4, (17)]{CK}. In the notation of \cite{CK}, the function $\Phi_k$ is $\xmsuper{d}^{(k)}(1,\ldots,1)$ up to a constant factor, since both are the factor that turns $\det[\widehat{M}(z_i,z'_j)]$, respectively the determinant in \cite[Proposition 5.1]{CK}, into the stochastic matrix $\xmsuper{T}^{(\theta)}_k$. Hence, as a function of $z'$, the probability is proportional to $\det[\widehat{M}(z_i,z'_j)]\,\ind_{y\prec z'}=W_k(z,z')\,\ind_{y\prec z'}$, which is item 2.
 
-  On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\widetilde{J}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $J^{(a,b)}_z/J^{(a,b)}_z(1)$, we have $\lambda_1(z)=\widetilde{J}^{(1)}_0(1)/\widetilde{J}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
+  On level $1$ there is no level below, and $m=1$. Here $H_1(z)=\xmsuper[J-tilde]{\widetilde{J}}^{(1)}_z(1)$, and since $R_1,L_1$ are the recurrence coefficients of $\xmsuper{J}^{(a,b)}_z/\xmsuper{J}^{(a,b)}_z(1)$, we have $\lambda_1(z)=\xmsuper[J-tilde]{\widetilde{J}}^{(1)}_0(1)/\xmsuper[J-tilde]{\widetilde{J}}^{(1)}_z(1)$, so $\Phi_1$ is constant. The transition probabilities are therefore the entries of $\widehat{M}$, and the row sums are $s_1(z)+\theta R_1(z)+\theta L_1(z)=1-\theta+\theta\big(A_1(z)+R_1(z)+L_1(z)\big)=1$.
 
 
 
@@ -974,12 +974,12 @@ To analyze the ``non--exponential'' terms, we use a lemma concerning the asympto
   \begin{lemma}[Mehler--Heine]\label{lem:MH}
   Fix $a,b>-1$, and let $z_N \in \mathbb{Z}_{\geq 0}$ satisfy $z_N / N^{1/4} \to \nu > 0$. Then for every $\omega \in \mathbb{C}$,
   $$
-  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, J^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \xmfunction{\widetilde{I}_b}\Big(-\frac{\nu^2 \omega}{2}\Big) .
+  \lim_{N\to\infty} (-1)^{z_N} N^{-b/4}\, \xmsuper{J}^{(a,b)}_{z_N}\Big(-1 + \frac{\omega}{\sqrt{N}}\Big) = \nu^{b}\, \xmfunction{\widetilde{I}_b}\Big(-\frac{\nu^2 \omega}{2}\Big) .
   $$
   \end{lemma}
- This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}J^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\xmfunction{\BesJ_a}(y)$, transferred to the endpoint $-1$ by the symmetry $J^{(a,b)}_n(-x)=(-1)^nJ^{(b,a)}_n(x)$; it also follows directly from the explicit formula
+ This is the Mehler--Heine formula \cite[Theorem 8.1.1]{Szego}, $\lim_{n\to\infty}n^{-a}\xmsuper{J}^{(a,b)}_n\big(\cos\frac{y}{n}\big)=\big(\frac{y}{2}\big)^{-a}\xmfunction{\BesJ_a}(y)$, transferred to the endpoint $-1$ by the symmetry $\xmsuper{J}^{(a,b)}_n(-x)=(-1)^n\xmsuper{J}^{(b,a)}_n(x)$; it also follows directly from the explicit formula
  $$
-J^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
+\xmsuper{J}^{(a,b)}_n(x)=\sum_{j=0}^{n}\binom{n+a}{j}\binom{n+b}{n-j}\Big(\frac{x+1}{2}\Big)^{j}\Big(\frac{x-1}{2}\Big)^{n-j}
  $$
  by passing to the limit term by term.
 
@@ -993,9 +993,9 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   \item $\displaystyle \frac{(1-x)^{h_{k_i}-N}}{(1-u)^{h_{k_j}-N}}=2^{h_{k_i}-h_{k_j}}\,e^{\sigma_i w-\sigma_j z}\,\big(1+o(1)\big)$;
   \item $\displaystyle N\big(A(x)-A(u)\big)=-\frac{w^2}{2}+\frac{z^2}{2}+O(N^{-1/2})$;
   \item $\displaystyle (1-x)^{a_{k_i}}(1+x)^b=2^{a_{k_i}+b}\,N^{-b/2}\,\xmabs{w}^b\,\big(1+o(1)\big)$;
-  \item $\displaystyle \xmnorm{J^{(a_{k_i},b)}_{z_i}}^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
-  \item $\displaystyle \widetilde{J}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\xmfunction{\widetilde{I}_b}(\nu_i^2 w)+o(1)\Big)$, and likewise
-  $\widetilde{J}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
+  \item $\displaystyle \xmnorm{\xmsuper{J}^{(a_{k_i},b)}_{z_i}}^{-1}=2^{-(a_{k_i}+b)/2}\,\nu_i^{1/2}\,N^{1/8}\,\big(1+o(1)\big)$;
+  \item $\displaystyle \xmsuper[J-tilde]{\widetilde{J}}^{(k_i)}_{z_i}(x)=(-1)^{z_i}\,2^{-(a_{k_i}+b)/2}\,N^{b/4+1/8}\,\Big(\nu_i^{b+1/2}\,\xmfunction{\widetilde{I}_b}(\nu_i^2 w)+o(1)\Big)$, and likewise
+  $\xmsuper[J-tilde]{\widetilde{J}}^{(k_j)}_{z_j}(u)$ with $(z_j,k_j,\nu_j,z)$ in place of $(z_i,k_i,\nu_i,w)$;
   \item $\displaystyle \frac{dx\,du}{x-u}=\frac{2}{\sqrt{N}}\cdot\frac{dw\,dz}{z-w}$ exactly.
   \end{enumerate}
   \end{lemma}
@@ -1011,7 +1011,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   
   Item 5 follows from
   $$
-  \xmnorm{J^{(a,b)}_n}^2=\frac{2^{a+b+1}}{2n+a+b+1}\cdot\frac{\Gamma(n+a+1)\Gamma(n+b+1)}{\Gamma(n+1)\Gamma(n+a+b+1)}\sim\frac{2^{a+b}}{n}.
+  \xmnorm{\xmsuper{J}^{(a,b)}_n}^2=\frac{2^{a+b+1}}{2n+a+b+1}\cdot\frac{\Gamma(n+a+1)\Gamma(n+b+1)}{\Gamma(n+1)\Gamma(n+a+b+1)}\sim\frac{2^{a+b}}{n}.
   $$
   
   Item 6 is Lemma \ref{lem:MH} with $\omega=-2w$, combined with item 5. 
@@ -1025,11 +1025,11 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   z)\,\frac{e^{z^2/2-\sigma_j z}}{e^{w^2/2-\sigma_i w}}\Big(\frac{w-g/2}{z-g/2}\Big)^{r}\frac{1}{z-w}+o(N^{-1/4})
   $$
   to the double integral in $K_\psi\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)$, where $c_i=(-1)^{z_i}\,2^{h_{k_i}+a_{k_i}/2}\,\nu_i^{-b}$. This is $-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}$ times
-  the double--integral part of $L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The holes of a determinantal point process on a discrete set again form a determinantal point process, whose correlation kernel is $\delta-K_\psi$, where $\delta$ is the Kronecker delta of the two sites \cite[equation (37)]{CK}. Hence $\rho^{\Delta}_m$ is the determinant of $\delta-K_\psi$ at the $m$ sites, and the minus sign above cancels against the minus sign in $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
+  the double--integral part of $\xmsuper{L}^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big)$ in \eqref{eq:inlierkernel}. The holes of a determinantal point process on a discrete set again form a determinantal point process, whose correlation kernel is $\delta-K_\psi$, where $\delta$ is the Kronecker delta of the two sites \cite[equation (37)]{CK}. Hence $\xmsuper{\rho}^{\Delta}_m$ is the determinant of $\delta-K_\psi$ at the $m$ sites, and the minus sign above cancels against the minus sign in $\delta-K_\psi$. Neither the factor $c_i/c_j$ nor the exchange of $i$ and $j$ changes the determinant, since $\det[c_iM_{ji}/c_j]=\det[M_{ij}]$. 
   
     It remains to treat $\delta$ and the single integral
   $$
-  S=\ind_{k_i\geq k_j}\int_{-1}^{1}\widetilde{J}^{(k_i)}_{z_i}(x)\,\widetilde{J}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
+  S=\ind_{k_i\geq k_j}\int_{-1}^{1}\xmsuper[J-tilde]{\widetilde{J}}^{(k_i)}_{z_i}(x)\,\xmsuper[J-tilde]{\widetilde{J}}^{(k_j)}_{z_j}(x)\,(1-x)^{h_{k_i}-h_{k_j}+a_{k_i}}(1+x)^b\,dx .
   $$
   If $k_i=k_j$, then $\delta-S=\delta_{z_i,z_j}-\delta_{z_i,z_j}=0$ by orthonormality, which agrees with $\ind_{\tau_2>\tau_1}=0$ in $L$ at equal times. Otherwise $\sigma_i\neq\sigma_j$ by assumption, and since $h_k$ is increasing in $k$, for large $N$ we have $k_i>k_j$ exactly when $\sigma_i>\sigma_j$, and the site $\xmpoint{z_i,k_i}$ differs from
   $\xmpoint{z_j,k_j}$, so $\delta=0$. Suppose $\sigma_i>\sigma_j$. The factor $(1-x)^{h_{k_i}-h_{k_j}}$, with $h_{k_i}-h_{k_j}=(\sigma_i-\sigma_j)\sqrt{N}+o(\sqrt N)$, concentrates the integral near
@@ -1043,12 +1043,12 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   $$
   give
   $$
-  \int_{-\infty}^{0}Y^{b}\xmabs{w}^b\,\xmfunction{\widetilde{I}_b}(Yw)\,\xmfunction{\widetilde{I}_b}(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,\xmfunction{\BesI_b}\Big(\frac{2\sqrt{XY}}{s}\Big)=\xmfunction{p^{b}_{s/2}}(X,Y).
+  \int_{-\infty}^{0}Y^{b}\xmabs{w}^b\,\xmfunction{\widetilde{I}_b}(Yw)\,\xmfunction{\widetilde{I}_b}(Xw)\,e^{sw}\,dw=\frac{1}{s}\Big(\frac{Y}{X}\Big)^{b/2}e^{-(X+Y)/s}\,\xmfunction{\BesI_b}\Big(\frac{2\sqrt{XY}}{s}\Big)=\xmfunction{\xmsuper{p}^{b}_{s/2}}(X,Y).
   $$
-  Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot \xmfunction{p^b_{(\sigma_i-\sigma_j)/2}}(\nu_j^2,\nu_i^2)\,\ind_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
-  $L^{b,r,g/2}(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2)$ with the same prefactor as the double integral. Therefore
+  Hence $\delta-S=-N^{-1/4}\,\frac{c_i}{c_j}\,2\sqrt{\nu_i\nu_j}\cdot \xmfunction{\xmsuper{p}^b_{(\sigma_i-\sigma_j)/2}}(\nu_j^2,\nu_i^2)\,\ind_{\sigma_i>\sigma_j}+o(N^{-1/4})$, which is the first term of
+  $\xmsuper{L}^{b,r,g/2}(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2)$ with the same prefactor as the double integral. Therefore
   $$
-  N^{1/4}\,\frac{c_j}{c_i}\,\big(\delta-K_\psi\big)\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)\to 2\sqrt{\nu_i\nu_j}\cdot L^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big),
+  N^{1/4}\,\frac{c_j}{c_i}\,\big(\delta-K_\psi\big)\big(\xmpoint{z_i,k_i},\xmpoint{z_j,k_j}\big)\to 2\sqrt{\nu_i\nu_j}\cdot \xmsuper{L}^{b,r,g/2}\big(\sigma_j,\nu_j^2;\sigma_i,\nu_i^2\big),
   $$
   and taking the $m\times m$ determinant proves Theorem \ref{thm:Jacobi}.
   
@@ -1258,7 +1258,7 @@ which follows from $X_i=4\chi_i^3-\Theta\xi_i$ and $\Theta^2\chi_i^{-9/2}=O(\tau
 \phi_i''(\chi_i)&=1-\tfrac12\sqrt{X_i}\,\chi_i^{-3/2}=\tfrac12\varepsilon_i\chi_i^{-3/2}, &
 \phi_i'''(\chi_i)&=\tfrac34\sqrt{X_i}\,\chi_i^{-5/2}=\tfrac{3}{2\chi_i}-\tfrac34\varepsilon_i\chi_i^{-5/2},
 \end{align*}
-and $\phi_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $\xmabs{z-\chi_i}\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a second--order critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula (... no comment) and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
+and $\xmsuper{\phi}_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $\xmabs{z-\chi_i}\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a second--order critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula (... no comment) and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
 $$
 \phi_i(\chi_i+\mu\varsigma)-\phi_i(\chi_i)=-\frac{\mu\,\varepsilon_i}{\chi_i^{1/2}}\,\varsigma+\frac{\mu^2\varepsilon_i}{4\chi_i^{3/2}}\,\varsigma^2+\frac{\mu^3}{4\chi_i}\,\varsigma^3+O(\tau^{-2/3})
 \ \longrightarrow\ \frac{\varsigma^3}{3}-\xi_i\varsigma ,
@@ -1302,11 +1302,11 @@ The exchange of limit and integration requires majorants on $\Con_z\times\Con_w$
 \subsubsection{The single term}
 Let $\tau_2>\tau_1$, that is $\vartheta:=\vartheta_2-\vartheta_1>0$, and put $\mathfrak{t}=(\tau_2-\tau_1)/2=\frac32(\chi_2-\chi_1)=\frac32\mu\vartheta$. Since $\sqrt{X_1X_2}/\mathfrak{t}\to\infty$ and $\xmfunction{\BesI_\alpha}(v)=e^{v}(2\pi v)^{-1/2}(1+o(1))$,
 $$
-\xmfunction{p^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{X_2}{X_1}\Big)^{\alpha/2}\frac{(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\exp\Big(-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}\Big)(1+o(1)).
+\xmfunction{\xmsuper{p}^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{X_2}{X_1}\Big)^{\alpha/2}\frac{(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\exp\Big(-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}\Big)(1+o(1)).
 $$
 Therefore
 $$
-\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{p^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{\chi_1}{\chi_2}\Big)^{\alpha/2}\frac{\Theta\,(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\;e^{\mathcal{E}}\,(1+o(1)),\qquad
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{\xmsuper{p}^\alpha_{\mathfrak{t}}}(X_1,X_2)=\Big(\frac{\chi_1}{\chi_2}\Big)^{\alpha/2}\frac{\Theta\,(X_1X_2)^{-1/4}}{\sqrt{8\pi \mathfrak{t}}}\;e^{\mathcal{E}}\,(1+o(1)),\qquad
 \mathcal{E}=\phi_2(\chi_2)-\phi_1(\chi_1)-\frac{(\sqrt{X_1}-\sqrt{X_2})^2}{2\mathfrak{t}}.
 $$
 \underline{The prefactor.} The factor $(\chi_1/\chi_2)^{\alpha/2}$ tends to $1$. By \eqref{bbp:relations}, $\Theta(X_1X_2)^{-1/4}=\frac{\Theta}{2\chi^{3/2}}(1+o(1))=\frac{2\chi^{1/2}}{\mu}(1+o(1))$, and $8\pi \mathfrak{t}=12\pi \mu\vartheta$, so the prefactor tends to
@@ -1327,7 +1327,7 @@ $9(\upsilon_1^2+\upsilon_2^2)(\upsilon_1+\upsilon_2)^2-8(\upsilon_1^2+\upsilon_1
 \end{align*}
 For the error terms: in $\mathcal{E}_0$ the relative error is $O(\tau^{-2/3})$; in $\mathcal{E}_1$ the factor $\upsilon_2-\upsilon_1=O(\tau^{-1/6})$ multiplies $\varepsilon_i=O(\tau^{1/6})$; in $\mathcal{E}_2$, $\varepsilon_1-\varepsilon_2=\frac{\Theta(\xi_1-\xi_2)}{4\chi^{3/2}}+O(\tau^{-1/2})$ and $\upsilon_2^2-\upsilon_1^2=\mu\vartheta$. Hence
 $$
-\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{p^\alpha_{(\tau_2-\tau_1)/2}}(X_1,X_2)\to \mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2),
+\Theta\,\frac{\mathfrak{h}_2}{\mathfrak{h}_1}\,\xmfunction{\xmsuper{p}^\alpha_{(\tau_2-\tau_1)/2}}(X_1,X_2)\to \mathcal{G}_{\vartheta_2-\vartheta_1}(\xi_1,\xi_2),
 $$
 which is the first term of \eqref{eq:limit}. Together with the limit of the double integral, this proves Theorem \ref{thm:BBP}.
 
