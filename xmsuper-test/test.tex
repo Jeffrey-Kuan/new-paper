@@ -32,6 +32,23 @@
       }%
   }
 
+% Two ways of holding an accented base (\widetilde{J}): the plain wrapping
+% loses the marking when the base is an accent with a subscript.
+% C1: an empty group after the base, inside the wrapping
+\NewDocumentCommand \xmsuperCi { m e{^_} }
+  {%
+    \IfNoValueTF {#3}
+      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1{}}}^{\MathMLarg{u}{{#2}}}}}}%
+      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{#1{}}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+  }
+% C2: the base made an ordinary atom
+\NewDocumentCommand \xmsuperCii { m e{^_} }
+  {%
+    \IfNoValueTF {#3}
+      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{\mathord{#1}}}^{\MathMLarg{u}{{#2}}}}}}%
+      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{\mathord{#1}}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+  }
+
 \begin{document}
 \maketitle
 
@@ -63,5 +80,15 @@ Variant B:
 \section{A real power, for comparison}
 
 Unmarked: $x^{2}$ and $e^{-t}$ and $z^{\alpha}_{1}$.
+
+\section{Accented base (construction test)}
+
+Unmarked: $\widetilde{J}^{(k)}_{z}$ and $\widetilde{J}^{(k)}$ and $\hat{x}^{\alpha}_{t}$ and $p^{\alpha}_{t}$ and $T^{\varphi}_{k}$.
+
+Plain wrapping: $\xmsuperA{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperA{\widetilde{J}}^{(k)}$ and $\xmsuperA{\hat{x}}^{\alpha}_{t}$ and $\xmsuperA{p}^{\alpha}_{t}$ and $\xmsuperA{T}^{\varphi}_{k}$.
+
+Construction 1: $\xmsuperCi{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCi{\widetilde{J}}^{(k)}$ and $\xmsuperCi{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCi{p}^{\alpha}_{t}$ and $\xmsuperCi{T}^{\varphi}_{k}$.
+
+Construction 2: $\xmsuperCii{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCii{\widetilde{J}}^{(k)}$ and $\xmsuperCii{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCii{p}^{\alpha}_{t}$ and $\xmsuperCii{T}^{\varphi}_{k}$.
 
 \end{document}
