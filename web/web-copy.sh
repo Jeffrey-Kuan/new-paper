@@ -6,7 +6,8 @@
 # compiles with pdfLaTeX and tex4ht. This leaves out what only LuaLaTeX or
 # the PDF needs, and loads the web versions of the paper's commands:
 #   \DocumentMetadata{...}           (tagging: PDF only)
-#   \RequirePackage{TailorSwiftBot_Nov_2026}  -> xmintent.sty (same commands
+#   \RequirePackage{TailorSwiftBot...}  (any version, e.g. _Nov_2026 or
+#                                       _Dec_2026) -> xmintent.sty (same commands
 #                                       for web pages) and ximera-components
 #   \pdfvariable ...                  (LuaTeX only)
 #   \usepackage{fontspec}, \usepackage{unicode-math}, \setmainfont{...},
@@ -34,7 +35,7 @@ esac
 export FONTPKG="$fontpkg"
 perl -ne '
   next if /^\s*\\DocumentMetadata\b/;
-  next if /^\s*\\RequirePackage\{TailorSwiftBot_Nov_2026\}/;
+  next if /^\s*\\RequirePackage\{TailorSwiftBot[^}]*\}/;
   next if /^\s*\\pdfvariable\b/;
   next if /^\s*\\usepackage(\[[^]]*\])?\{(fontspec|unicode-math)\}\s*(%.*)?$/;
   next if /^\s*\\set(main|sans|mono|math)font\b/;
