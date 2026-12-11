@@ -49,6 +49,28 @@
       {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{\mathord{#1}}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
   }
 
+% C3: the base marked without a group of its own, so that the scripts stay
+% on the base itself (print unchanged); an empty group at the end keeps the
+% whole symbol together when the base is an accent.
+\NewDocumentCommand \xmsuperCiii { m e{^_} }
+  {%
+    \IfNoValueTF {#3}
+      {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{#1}^{\MathMLarg{u}{{#2}}}{}}}}%
+      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{#1}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}{}}}}%
+  }
+% C4: as C3, with the mark put on the core of the base (if the build has it)
+\ExplSyntaxOn
+\cs_if_exist:NTF \luamml_attribute_core:een
+  { \cs_new_protected:Npn \xmsuperbasecore #1 { \luamml_attribute_core:een { arg } { b } {#1} } }
+  { \cs_new_protected:Npn \xmsuperbasecore #1 { #1 } }
+\ExplSyntaxOff
+\NewDocumentCommand \xmsuperCiv { m e{^_} }
+  {%
+    \IfNoValueTF {#3}
+      {\MathMLintent{superscript:infix($b,$u)}{{\xmsuperbasecore{#1}^{\MathMLarg{u}{{#2}}}{}}}}%
+      {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\xmsuperbasecore{#1}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}{}}}}%
+  }
+
 \begin{document}
 \maketitle
 
@@ -90,5 +112,11 @@ Plain wrapping: $\xmsuperA{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperA{\widetilde{J
 Construction 1: $\xmsuperCi{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCi{\widetilde{J}}^{(k)}$ and $\xmsuperCi{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCi{p}^{\alpha}_{t}$ and $\xmsuperCi{T}^{\varphi}_{k}$.
 
 Construction 2: $\xmsuperCii{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCii{\widetilde{J}}^{(k)}$ and $\xmsuperCii{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCii{p}^{\alpha}_{t}$ and $\xmsuperCii{T}^{\varphi}_{k}$.
+
+Construction 3: $\xmsuperCiii{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCiii{\widetilde{J}}^{(k)}$ and $\xmsuperCiii{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCiii{p}^{\alpha}_{t}$ and $\xmsuperCiii{T}^{\varphi}_{k}$.
+
+Construction 4: $\xmsuperCiv{\widetilde{J}}^{(k)}_{z}$ and $\xmsuperCiv{\widetilde{J}}^{(k)}$ and $\xmsuperCiv{\hat{x}}^{\alpha}_{t}$ and $\xmsuperCiv{p}^{\alpha}_{t}$ and $\xmsuperCiv{T}^{\varphi}_{k}$.
+
+Construction 3 in a formula: $\xmfunction{\xmsuperCiii{p}^{\alpha}_{t-s}}(x,y)\,\xmsuperCiii{\widetilde{J}}^{(k)}_{z}(x)$.
 
 \end{document}
