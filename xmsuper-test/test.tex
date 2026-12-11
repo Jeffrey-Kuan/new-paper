@@ -1,0 +1,67 @@
+% Listening test for a superscript that is a label, not a power.
+% Two candidate ways of marking it (A and B) next to the unmarked formula.
+\DocumentMetadata{lang=en, pdfversion=2.0, pdfstandard=UA-2, testphase=latest, tagging-setup={math/setup=mathml-SE}}
+\documentclass{article}
+\usepackage{TailorSwiftBot_Dec_2026}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\title{Superscript test}
+\author{Listening test}
+\date{}
+
+% \xmsuperA{<base>}^{<upper>}_{<lower>}: superscript first, then subscript
+\NewDocumentCommand \xmsuperA { m e{^_} }
+  {%
+    \IfNoValueTF {#2}
+      {#1\IfValueT{#3}{_{#3}}}%
+      {%
+        \IfNoValueTF {#3}
+          {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}}}}%
+          {\MathMLintent{subscript:infix(superscript:infix($b,$u),$s)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+      }%
+  }
+% \xmsuperB: subscript first, then superscript
+\NewDocumentCommand \xmsuperB { m e{^_} }
+  {%
+    \IfNoValueTF {#2}
+      {#1\IfValueT{#3}{_{#3}}}%
+      {%
+        \IfNoValueTF {#3}
+          {\MathMLintent{superscript:infix($b,$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}}}}%
+          {\MathMLintent{superscript:infix(subscript:infix($b,$s),$u)}{{\MathMLarg{b}{{#1}}^{\MathMLarg{u}{{#2}}}_{\MathMLarg{s}{{#3}}}}}}%
+      }%
+  }
+
+\begin{document}
+\maketitle
+
+\section{Without a subscript}
+
+Unmarked: $L^{\alpha}$ and $P^{\psi}$ and $\mathcal{A}^{r,\mathfrak{b}}$.
+
+Marked: $\xmsuperA{L}^{\alpha}$ and $\xmsuperA{P}^{\psi}$ and $\xmsuperA{\mathcal{A}}^{r,\mathfrak{b}}$.
+
+\section{With a subscript}
+
+Unmarked: $p^{\alpha}_{t}$ and $T^{\varphi}_{k}$ and $\widetilde{J}^{(k)}_{z}$.
+
+Variant A: $\xmsuperA{p}^{\alpha}_{t}$ and $\xmsuperA{T}^{\varphi}_{k}$ and $\xmsuperA{\widetilde{J}}^{(k)}_{z}$.
+
+Variant B: $\xmsuperB{p}^{\alpha}_{t}$ and $\xmsuperB{T}^{\varphi}_{k}$ and $\xmsuperB{\widetilde{J}}^{(k)}_{z}$.
+
+\section{Inside a formula}
+
+Unmarked:
+\[ p^{\alpha}_{t-s}(x,y) = \frac{1}{2(t-s)} L^{\alpha,r,\gamma'}(\tau,X;\tau,Y) \]
+
+Variant A:
+\[ \xmfunction{\xmsuperA{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperA{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y) \]
+
+Variant B:
+\[ \xmfunction{\xmsuperB{p}^{\alpha}_{t-s}}(x,y) = \frac{1}{2(t-s)} \xmfunction{\xmsuperB{L}^{\alpha,r,\gamma'}}(\tau,X;\tau,Y) \]
+
+\section{A real power, for comparison}
+
+Unmarked: $x^{2}$ and $e^{-t}$ and $z^{\alpha}_{1}$.
+
+\end{document}
