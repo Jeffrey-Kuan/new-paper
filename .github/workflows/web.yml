@@ -134,6 +134,27 @@ jobs:
         run: |
           find dist -name '*.html' -exec perl -0pi svg-names.pl {} +
 
+      # Heading levels. tex4ht writes \section as <h3>, \subsection as <h4>
+      # and so on, and the theorem headings are counted from there, so the
+      # page went from its <h1> title straight to <h3>: a level was skipped.
+      # Move every heading below the title up one level (h3 becomes h2, ...,
+      # h6 becomes h5), which is also what the tagged PDF has. web/paper.css
+      # keeps the headings looking as they did.
+      - name: Heading levels without a gap
+        run: |
+          perl -0pi -e 's{<(/?)h([3-6])(?=[\s>])}{"<$1h".($2-1)}ge' dist/main.html
+          grep -q '<h2' dist/main.html
+          ! grep -q '<h6' dist/main.html
+
+      # The language of the page, for screen readers (WCAG 3.1.1): the one
+      # given to \DocumentMetadata in main.tex, or English.
+      - name: Language of the page
+        run: |
+          lang=$(perl -ne 'if (/\\DocumentMetadata\{[^}]*\blang\s*=\s*([A-Za-z-]+)/) { print $1; exit }' ../main.tex)
+          lang=${lang:-en}
+          find dist -name '*.html' -exec perl -0pi -e 's/<html(?![^>]*\slang=)/<html lang="'"$lang"'"/' {} +
+          grep -q "<html lang=\"$lang\"" dist/main.html
+
       - name: Add the page's CSS
         run: |
           printf '\n/* ---- web/paper.css ---- */\n' >> dist/ximera.css

@@ -64,3 +64,18 @@ p.paper-pdf-link {
 .ximera-content .mathjax-block {
   overflow: visible;
 }
+
+/* The headings below the title are one level higher than tex4ht writes them
+   (h2 for a section, h3 for a subsection, ...; see the step "Heading levels
+   without a gap" in .github/workflows/web.yml). Ximera's rule for "body h4"
+   would now reach the headings of proof parts and of theorems, which used
+   to be h5: keep their spacing as it was. */
+h4.subsubsectionHead,
+h4.likesubsubsectionHead {
+  margin-top: 1.67em;
+  margin-bottom: 1.67em;
+  line-height: inherit;
+}
+h4.theorem-like-heading {
+  line-height: inherit;
+}
