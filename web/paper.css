@@ -79,3 +79,11 @@ h4.likesubsubsectionHead {
 h4.theorem-like-heading {
   line-height: inherit;
 }
+
+/* The link under a picture that opens it by itself in a new tab
+   (web/static/alt-a11y.js). */
+.xm-open-picture {
+  margin: 0.3em 0 0;
+  font-size: 0.9em;
+  text-align: left;
+}
