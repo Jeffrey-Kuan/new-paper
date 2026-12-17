@@ -207,7 +207,7 @@ Consider $n$ such paths on a time interval $\xminterval{[0,1]}$, starting at 0 a
 \xmfunction{\xmsuper{p}^{\alpha}_{1-s}}(x,z)\left(\frac{w}{z}\right)^{\alpha} \exp\left( \frac{z-w}{2} \right)
 \frac{1}{w-z}\prod_{j=1}^n \frac{w-b_j}{z-b_j}
 \end{multline}
-where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $\xminterval{(-\infty,0]}$. The branch cut for $\left(w/z\right)^{\alpha}$ is not me making a really deep cut, but rather is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
+where the $z$-contour $\Gamma_z$ is a counterclockwise loop surrounding the points $b_1,\ldots,b_n$ and being disjoint from the $w$-contour $\xminterval{(-\infty,0]}$. The branch cut for $\left(w/z\right)^{\alpha}$ is defined by $w^\alpha=e^{\ii\alpha\pi} \xmabs{w}^\alpha$ and along the contour $\Gamma_z$, we use the extension of $z^{-\alpha}$ from the positive real axis. 
 
 \begin{figure}[h!]
   \begin{image}
@@ -1016,7 +1016,7 @@ We now collect the asymptotics of the remaining factors. Write the two points as
   
   Item 6 is Lemma \ref{lem:MH} with $\omega=-2w$, combined with item 5. 
   
-  Item 7 is direct. Note that a minus sign arises from reversing the direction of integration in the $u$--contour.  Fun fact: my graduate student and I once caught this sign error in another paper when we calculated ``small expectations'' instead of ``big expectations.'' 
+  Item 7 is direct. Note that a minus sign arises from reversing the direction of integration in the $u$--contour.  
   \end{proof}
 
   Multiplying the factors in Lemma \ref{lem:nonexp}, the powers of $N$ combine to $N^{b/2+1/4}\cdot N^{-b/2}\cdot N^{-1/2}=N^{-1/4}$, and the powers of $2$ combine to $2\cdot 2^{h_{k_i}-h_{k_j}+(a_{k_i}-a_{k_j})/2}$. Hence the neighbourhood of $-1$ contributes
@@ -1258,7 +1258,7 @@ which follows from $X_i=4\chi_i^3-\Theta\xi_i$ and $\Theta^2\chi_i^{-9/2}=O(\tau
 \phi_i''(\chi_i)&=1-\tfrac12\sqrt{X_i}\,\chi_i^{-3/2}=\tfrac12\varepsilon_i\chi_i^{-3/2}, &
 \phi_i'''(\chi_i)&=\tfrac34\sqrt{X_i}\,\chi_i^{-5/2}=\tfrac{3}{2\chi_i}-\tfrac34\varepsilon_i\chi_i^{-5/2},
 \end{align*}
-and $\xmsuper{\phi}_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $\xmabs{z-\chi_i}\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a second--order critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula (... no comment) and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
+and $\xmsuper{\phi}_i^{(4)}(z)=-\frac{15}{8}\sqrt{X_i}\,z^{-7/2}=O(\tau^{-2})$ for $\xmabs{z-\chi_i}\le \chi_i/2$. So when $\xi_i=0$ the point $\chi_i$ is a second--order critical point of $\phi_i$, and in general it is one up to the small quantities $\varepsilon_i$. By Taylor's formula and \eqref{bbp:relations}, for $\varsigma$ in a bounded set,
 $$
 \phi_i(\chi_i+\mu\varsigma)-\phi_i(\chi_i)=-\frac{\mu\,\varepsilon_i}{\chi_i^{1/2}}\,\varsigma+\frac{\mu^2\varepsilon_i}{4\chi_i^{3/2}}\,\varsigma^2+\frac{\mu^3}{4\chi_i}\,\varsigma^3+O(\tau^{-2/3})
 \ \longrightarrow\ \frac{\varsigma^3}{3}-\xi_i\varsigma ,
