@@ -7,7 +7,7 @@
 \RequirePackage{TailorSwiftBot_Dec_2026}
 
 \documentclass{ximera}
-  \hypersetup{pdftitle={A quantum random walk on U_q(gl_n) with twisted step state, Casimir elements, and nested contour formulas}, pdfauthor={Jeffrey Kuan}, pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
+  \hypersetup{pdftitle={Macdonald measures from a quantum random walk on U_q(gl_n), and its shuffle algebra}, pdfauthor={Jeffrey Kuan}, pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
    \pdfvariable suppressoptionalinfo=1
 \usepackage{amsmath,amsthm}
 % The Ximera class already defines these environments; here they are only
@@ -43,39 +43,25 @@
 \newcommand{\End}{\mathrm{End}}
 \newcommand{\Uq}{U_q(\gl_n)}
 
-\title{A quantum random walk on $U_q(\mathfrak{gl}_n)$ with twisted step state, Casimir elements, and nested contour formulas}
+\title{Macdonald measures from a quantum random walk on U_q(gl_n), and its shuffle algebra}
 \author{Jeffrey Kuan \\ THE Ohio State University}
 \date{Working notes, 22 November 2026}
 
 \begin{document}
 
 \begin{abstract}
-In \cite{Ku} a quantum random walk on $\Uq$ was studied whose step state is the ordinary trace; its
-Markov operator does not preserve the center but maps the first Casimir to a combination of the
-first Casimirs of the chain $U_q(\gl_1)\subset\cdots\subset U_q(\gl_n)$ \cite[Proposition~6.3]{Ku}.
-These notes extend that statement to a step state twisted by a diagonal matrix $x$
-(Theorem~\ref{thm:ku}), where the action on the chain becomes triangular with distinct eigenvalues
-$e_1(x)-(1-q^2)\cdot x_m$. We then pair the walk with the Etingof--Kirillov functional for an
-integer $k\ge1$. On the center this functional gives the Macdonald measures with $t=q^{2k}$, and the
-moments of these measures, together with the residues of their contour integral formulas, are the
-spectral data of the Markov operator (Sections~\ref{sec:moments} and~\ref{sec:numerics}). For $k=1$
-the functional is a state and everything is positive; for $k\ge2$ it is positive on the center only
-(Section~\ref{sec:EK}). Section~\ref{sec:shuffle} relates the walk to the shuffle algebra whose structure
-function is the cross factor of the contour formulas: Casimir insertions and steps generate the shuffle
-elements, the parameter $t$ enters only through the functional, and the cubic relation holds already on
-$\Uq$. Section~\ref{sec:status} lists, for every claim, whether it is proved, proved
-modulo quoted facts, or numerical, and what was found in the literature.
+
 \end{abstract}
 
 \arXmaketitle
 
-Throughout $q>0$, $q\ne1$, $p=q^2$, $n$ is the rank and $N$ the number of steps.
+\section{Introduction}
 
-\section{Conventions and the main theorem}\label{sec:ku}
+\section{Definitions and Notations}
 
-The notation is that of \cite{Ku}.
+\subsection{Drinfel'd--Jimbo Quantum Group}
 
-\subsection{Conventions}
+
 As in \cite[Section~3.2]{Ku}, $\Uq$ has generators $E_{i,i+1}$, $E_{i+1,i}$, $q^{E_{ii}}$, the coproduct
 \begin{gather*}
 \Delta(q^{E_{ii}})=q^{E_{ii}}\otimes q^{E_{ii}},\qquad
@@ -101,6 +87,17 @@ Comparing coefficients gives
 \begin{equation}\label{eq:theta}
 \Theta_r=C^{(r)}-q^{-2}\,C^{(r-1)},\qquad C^{(m)}=\sum_{r=1}^{m}q^{2r-2m}\,\Theta_r .
 \end{equation}
+
+
+
+
+\section{Main Theorem}\label{sec:ku}
+
+Throughout $q>0$, $q\ne1$, $p=q^2$, $n$ is the rank and $N$ the number of steps.
+
+
+\subsection{Conventions}
+
 
 Fix $x=(x_1,\dots,x_n)$ with $x_i>0$ and let $x^E=x_1^{E_{11}}\cdots x_n^{E_{nn}}$. The state is
 applied to the second tensor factor, as in \cite{Ku}:
