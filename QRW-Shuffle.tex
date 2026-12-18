@@ -243,21 +243,21 @@ $x^E\otimes x^E$, and $\Phi_0\otimes1$ acts on the first factor only. Taking the
 factor gives $P_x(a)$ acting on $W_{N-1}$. Also $P_x(1)=e_1(x)$.
 \end{proof}
 
-\begin{proposition}\label{prop:signed}
-For every $n\ge 2$, $k\ge 2$ and $q>0$, the operator $\Phi_0$ is not semidefinite. Hence $\Psi_0$ is
-not a positive functional on $\Uq$, and it is not positive on any $*$-subalgebra containing the
-Cartan subalgebra.
-\end{proposition}
+%\begin{proposition}\label{prop:signed}
+%For every $n\ge 2$, $k\ge 2$ and $q>0$, the operator $\Phi_0$ is not semidefinite. Hence $\Psi_0$ is
+%not a positive functional on $\Uq$, and it is not positive on any $*$-subalgebra containing the
+%Cartan subalgebra.
+%\end{proposition}
 
-\begin{proof}
-A partial quantum trace of $\Phi$ over $V$, that is $\Tr_V(\Phi\cdot g)$ with $g$ the appropriate
-one of $q^{\pm2\rho}$, is an invariant vector of $U$. For $k\ge2$, $U$ is a nontrivial irreducible
-module, so this vector vanishes; in particular $\Tr_V(\Phi_0\cdot g)=0$. The operator $g$ is positive
-and commutes with $\Phi_0$, so a semidefinite $\Phi_0$ would be zero. For the Cartan subalgebra: the
-functional on the projection to a weight space is the corresponding monomial coefficient of
-$\varphi_0(x)$, and by \eqref{eq:phi0} $\varphi_0$ vanishes at the positive point
-$x=(1,p,\dots,p^{\,n-1})$, so its coefficients are not all of one sign.
-\end{proof}
+%\begin{proof}
+%A partial quantum trace of $\Phi$ over $V$, that is $\Tr_V(\Phi\cdot g)$ with $g$ the appropriate
+%one of $q^{\pm2\rho}$, is an invariant vector of $U$. For $k\ge2$, $U$ is a nontrivial irreducible
+%module, so this vector vanishes; in particular $\Tr_V(\Phi_0\cdot g)=0$. The operator $g$ is positive
+%and commutes with $\Phi_0$, so a semidefinite $\Phi_0$ would be zero. For the Cartan subalgebra: the
+%functional on the projection to a weight space is the corresponding monomial coefficient of
+%$\varphi_0(x)$, and by \eqref{eq:phi0} $\varphi_0$ vanishes at the positive point
+%$x=(1,p,\dots,p^{\,n-1})$, so its coefficients are not all of one sign.
+%\end{proof}
 
 \begin{proposition}\label{prop:center}
 On the center $Z(\Uq)$ the functional $\psi_N$ is positive for every $k\ge1$ whenever
@@ -440,8 +440,7 @@ The factor $(\lambda_a/e_1)^N$ in \eqref{eq:res} is therefore explained by Theor
 alone, with no reference to Macdonald operators. Neither $P_x$ nor the $\lambda_a$ depend on $k$; the
 parameter $t$ enters only through the starting functional $\psi_0$.
 
-Theorem~\ref{thm:chain} below identifies the coefficients $\psi_0(Y_a)$ with the residue
-coefficients, for every rank.
+Theorem~\ref{thm:chain} below identifies the coefficients $\psi_0(Y_a)$ with the residue coefficients, for every rank.
 
 \begin{proposition}[Rank 2, derived]\label{prop:rank2}
 Let $n=2$ and assume \eqref{eq:phi0}. Then
@@ -708,8 +707,8 @@ In the conventions of Appendix~\ref{sec:mirror}, the $(i,j)$ entry of $T(\ell_{a
 By $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$, applying $\rho$ in the second slot gives
 $T(\ell)=R^{VV}_{21}\,\ell_{13}\,R^{VV}_{12}$ with
 $R^{VV}=\sum_{u,v}q^{\delta_{uv}}e_{uu}\otimes e_{vv}+(q-q^{-1})\sum_{u>v}e_{uv}\otimes e_{vu}$. The four
-terms come from the diagonal and off-diagonal parts of the two numerical matrices. The formula was
-also checked numerically for $n=3$ in all $81$ cases, to $10^{-14}$ (script \texttt{coaction\_check.py}).
+terms come from the diagonal and off-diagonal parts of the two numerical matrices. 
+%The formula was also checked numerically for $n=3$ in all $81$ cases, to $10^{-14}$ (script \texttt{coaction\_check.py}).
 \end{proof}
 
 \begin{theorem}[Spectrum on $\mathcal O_m$]\label{thm:spectrum}
@@ -864,60 +863,60 @@ starting functional on $c_\mu$, suitably normalized. This value has not been com
 \end{enumerate}
 \end{remark}
 
-\begin{observation}[Checks of the proof, and failure at special twists]\label{obs:jordan}
-\begin{sloppypar}
-Script \texttt{diag\_proof\_check.py} builds $R$ on $(\C^n)^{\otimes m}\otimes(\C^n)^{\otimes r}$ by fusion from
-the numerical $R$ of the vector representation. For $(n,m)$ equal to $(2,2)$, $(2,3)$, $(2,4)$, $(3,2)$,
-$(3,3)$, $(4,2)$, at generic parameters, it checks: the three parts of Lemma~\ref{lem:transfer}, each to relative size $10^{-14}$ or better,
-and that $\prod_\mu(B_W-\lambda_\mu)$ with simple factors vanishes on $\End(W)_0$, to relative size $10^{-15}$
-or better.
-\end{sloppypar}
+%\begin{observation}[Checks of the proof, and failure at special twists]\label{obs:jordan}
+%\begin{sloppypar}
+%Script \texttt{diag\_proof\_check.py} builds $R$ on $(\C^n)^{\otimes m}\otimes(\C^n)^{\otimes r}$ by fusion from
+%the numerical $R$ of the vector representation. For $(n,m)$ equal to $(2,2)$, $(2,3)$, $(2,4)$, $(3,2)$,
+%$(3,3)$, $(4,2)$, at generic parameters, it checks: the three parts of Lemma~\ref{lem:transfer}, each to relative size $10^{-14}$ or better,
+%and that $\prod_\mu(B_W-\lambda_\mu)$ with simple factors vanishes on $\End(W)_0$, to relative size $10^{-15}$
+%or better.
+%\end{sloppypar}
 
-The hypothesis of Theorem~\ref{thm:diag} cannot be dropped. For the untwisted walk $x=(1,\dots,1)$, with
-$q=0.7$ and $(n,m)=(2,2),(2,3),(3,2),(3,3)$, the product of simple factors applied to $\varphi_K$ is not zero
-(sizes $0.15$ to $0.56$ against $2$ to $21$ for $\varphi_KB^K$), so $P^N(C^m)$ contains terms
-$N\cdot\lambda^N$. The same was found independently in the conventions of Section~\ref{sec:ku}, from partial
-traces of $(C^{(n)})^m$: for $x=(1,1)$, $m=2$, the product with simple factors has size $0.63$ and the product
-with each $\lambda_\mu$ repeated according to the number of $\mu$ has size $7\times10^{-15}$; likewise for
-$x=(1,1)$, $m=3$ and $x=(1,1,1)$, $m=2$. A coincidence $\lambda_\mu=\lambda_{\mu'}$ with comparable $\mu,\mu'$
-does not always produce such a term: in the conventions of Section~\ref{sec:ku} with $n=2$, $m=2$, $q=0.7$,
-the twist $x=(0.49,1)$ does, and $x=(1,0.49)$ does not, although two of the three $\lambda_\mu$ coincide in
-both cases.
-\end{observation}
+%The hypothesis of Theorem~\ref{thm:diag} cannot be dropped. For the untwisted walk $x=(1,\dots,1)$, with
+%$q=0.7$ and $(n,m)=(2,2),(2,3),(3,2),(3,3)$, the product of simple factors applied to $\varphi_K$ is not zero
+%(sizes $0.15$ to $0.56$ against $2$ to $21$ for $\varphi_KB^K$), so $P^N(C^m)$ contains terms
+%$N\cdot\lambda^N$. The same was found independently in the conventions of Section~\ref{sec:ku}, from partial
+%traces of $(C^{(n)})^m$: for $x=(1,1)$, $m=2$, the product with simple factors has size $0.63$ and the product
+%with each $\lambda_\mu$ repeated according to the number of $\mu$ has size $7\times10^{-15}$; likewise for
+%$x=(1,1)$, $m=3$ and $x=(1,1,1)$, $m=2$. A coincidence $\lambda_\mu=\lambda_{\mu'}$ with comparable $\mu,\mu'$
+%does not always produce such a term: in the conventions of Section~\ref{sec:ku} with $n=2$, $m=2$, $q=0.7$,
+%the twist $x=(0.49,1)$ does, and $x=(1,0.49)$ does not, although two of the three $\lambda_\mu$ coincide in
+%both cases.
+%\end{observation}
 
-\begin{observation}[$n=3$, $m=2$]\label{obs:spectral}
-For $n=3$, $q=0.7$, $x=(3,2,1)$, let $y_k$ be $P_x^k\bigl((C^{(3)})^2\bigr)$ acting on $(\C^3)^{\otimes r}$,
-computed as a partial twisted trace over $k$ further tensor factors. With $\lambda_\mu=\sum_ax_ap^{\,\mu_a}$
-for the six $\mu$ with $|\mu|=2$, namely $3.45$, $3.7203$, $3.96$, $4.47$, $4.4802$, $5.2401$, the
-combination $\prod_\mu(P_x-\lambda_\mu)$ applied to $(C^{(3)})^2$ has largest entry about $5\times10^{-9}$ for
-$r=1,2,3$, while $y_6$ has entries of size $8\times10^{5}$. The six components obtained by Lagrange
-interpolation are all nonzero and add up to $(C^{(3)})^2$ to $10^{-7}$; five of them are not diagonal
-matrices. So all six eigenvalues allowed by Theorem~\ref{thm:spectrum} occur in this case, with a semisimple
-action, and this is the case where $P_x$ leaves the Gelfand--Tsetlin subalgebra
-(Observation~\ref{obs:rank3}). Scripts \texttt{spectral\_test.py}, \texttt{spectral\_components.py}.
-\end{observation}
+%\begin{observation}[$n=3$, $m=2$]\label{obs:spectral}
+%For $n=3$, $q=0.7$, $x=(3,2,1)$, let $y_k$ be $P_x^k\bigl((C^{(3)})^2\bigr)$ acting on $(\C^3)^{\otimes r}$,
+%computed as a partial twisted trace over $k$ further tensor factors. With $\lambda_\mu=\sum_ax_ap^{\,\mu_a}$
+%for the six $\mu$ with $|\mu|=2$, namely $3.45$, $3.7203$, $3.96$, $4.47$, $4.4802$, $5.2401$, the
+%combination $\prod_\mu(P_x-\lambda_\mu)$ applied to $(C^{(3)})^2$ has largest entry about $5\times10^{-9}$ for
+%$r=1,2,3$, while $y_6$ has entries of size $8\times10^{5}$. The six components obtained by Lagrange
+%interpolation are all nonzero and add up to $(C^{(3)})^2$ to $10^{-7}$; five of them are not diagonal
+%matrices. So all six eigenvalues allowed by Theorem~\ref{thm:spectrum} occur in this case, with a semisimple
+%action, and this is the case where $P_x$ leaves the Gelfand--Tsetlin subalgebra
+%(Observation~\ref{obs:rank3}). Scripts \texttt{spectral\_test.py}, \texttt{spectral\_components.py}.
+%\end{observation}
 
-\begin{observation}[Simple factors suffice]\label{obs:diag}
-If $P_x$ had a Jordan block on the cyclic subspace of $(C^{(n)})^m$, the product
-$\prod_{|\mu|=m}(P_x-\lambda_\mu)$ with each factor taken once would not annihilate $(C^{(n)})^m$. Acting on
-$(\C^n)^{\otimes r}$, the largest entry of this product applied to $(C^{(n)})^m$, divided by the largest
-entry of $P_x^K\bigl((C^{(n)})^m\bigr)$ with $K$ the number of factors, is as follows.
-\begin{center}
-\begin{tabular}{cccccc}
-$n$&$m$&$r$&$q$&$x$&ratio\\\hline
-$2$&$2$&$2$&$0.7$&$(3,1)$&$4\times10^{-16}$\\
-$2$&$3$&$2$&$0.7$&$(3,1)$&$5\times10^{-16}$\\
-$2$&$4$&$2$&$0.7$&$(3,1)$&$3\times10^{-16}$\\
-$2$&$5$&$2$&$0.7$&$(3,1)$&$2\times10^{-15}$\\
-$2$&$3$&$3$&$1.3$&$(0.8,2.1)$&$8\times10^{-16}$\\
-$2$&$4$&$1$&$0.5$&$(1.7,1.2)$&$6\times10^{-16}$\\
-$3$&$2$&$2$&$1.2$&$(0.9,2.2,1.4)$&$1\times10^{-14}$\\
-$3$&$3$&$1$&$0.7$&$(3,2,1)$&$3\times10^{-13}$
-\end{tabular}
-\end{center}
-So no Jordan block is seen in any of these cases, in agreement with Theorem~\ref{thm:diag}. This tests the image of $(C^{(n)})^m$ in
-$\End\bigl((\C^n)^{\otimes r}\bigr)$ for the stated $r$ only. Script \texttt{diag\_test.py}.
-\end{observation}
+%\begin{observation}[Simple factors suffice]\label{obs:diag}
+%If $P_x$ had a Jordan block on the cyclic subspace of $(C^{(n)})^m$, the product
+%$\prod_{|\mu|=m}(P_x-\lambda_\mu)$ with each factor taken once would not annihilate $(C^{(n)})^m$. Acting on
+%$(\C^n)^{\otimes r}$, the largest entry of this product applied to $(C^{(n)})^m$, divided by the largest
+%entry of $P_x^K\bigl((C^{(n)})^m\bigr)$ with $K$ the number of factors, is as follows.
+%\begin{center}
+%\begin{tabular}{cccccc}
+%$n$&$m$&$r$&$q$&$x$&ratio\\\hline
+%$2$&$2$&$2$&$0.7$&$(3,1)$&$4\times10^{-16}$\\
+%$2$&$3$&$2$&$0.7$&$(3,1)$&$5\times10^{-16}$\\
+%$2$&$4$&$2$&$0.7$&$(3,1)$&$3\times10^{-16}$\\
+%$2$&$5$&$2$&$0.7$&$(3,1)$&$2\times10^{-15}$\\
+%$2$&$3$&$3$&$1.3$&$(0.8,2.1)$&$8\times10^{-16}$\\
+%$2$&$4$&$1$&$0.5$&$(1.7,1.2)$&$6\times10^{-16}$\\
+%$3$&$2$&$2$&$1.2$&$(0.9,2.2,1.4)$&$1\times10^{-14}$\\
+%$3$&$3$&$1$&$0.7$&$(3,2,1)$&$3\times10^{-13}$
+%\end{tabular}
+%\end{center}
+%So no Jordan block is seen in any of these cases, in agreement with Theorem~\ref{thm:diag}. This tests the image of $(C^{(n)})^m$ in
+%$\End\bigl((\C^n)^{\otimes r}\bigr)$ for the stated $r$ only. Script \texttt{diag\_test.py}.
+%\end{observation}
 
 \section{Relation to the shuffle algebra}\label{sec:shuffle}
 
@@ -1034,14 +1033,14 @@ So ``insert a Casimir'' and ``take a step'' generate the shuffle elements, and t
 noncommutative because these two operations do not commute. On the side of $\mathcal D_0$ and $e_1$ this is
 known (\cite{We,SV,DFK}; see Section~\ref{sec:status}).
 
-\begin{observation}[Where $t$ enters]\label{obs:exchange}
-The operators $\mathcal E_d$ do not know $t$, so \eqref{eq:exchange} cannot hold for them, with the order
-reversed, at more than special values of $t$. For $n=2$, in exact arithmetic at one choice of $q$ and $x$,
-the lowest coefficient of \eqref{eq:exchange} fails for the $\mathcal E_d$ applied to $1$ when $t=p,p^2,p^3$,
-and it holds after applying $\psi_0$ for $k=1,2,3$, as Proposition~\ref{prop:dictionary} requires (script
-\texttt{shuffle\_dictionary.py}). So the cross factor is a property of the pair $(P_x,\psi_0)$, not of $P_x$
-alone.
-\end{observation}
+%\begin{observation}[Where $t$ enters]\label{obs:exchange}
+%The operators $\mathcal E_d$ do not know $t$, so \eqref{eq:exchange} cannot hold for them, with the order
+%reversed, at more than special values of $t$. For $n=2$, in exact arithmetic at one choice of $q$ and $x$,
+%the lowest coefficient of \eqref{eq:exchange} fails for the $\mathcal E_d$ applied to $1$ when $t=p,p^2,p^3$,
+%and it holds after applying $\psi_0$ for $k=1,2,3$, as Proposition~\ref{prop:dictionary} requires (script
+%\texttt{shuffle\_dictionary.py}). So the cross factor is a property of the pair $(P_x,\psi_0)$, not of $P_x$
+%alone.
+%\end{observation}
 
 \subsection{The cubic relation on $\Uq$}
 The cubic relation contains neither $p$ nor $t$, and it does hold without a functional.
@@ -1139,14 +1138,14 @@ $[P^{(3)},\cdot\,]$ to $S_{00}=0$, $S_{30}+S_{03}=0$. Adding the first two,
 $S_{21}+S_{12}=-2(S_{21}+S_{12})$, so $S_{21}+S_{12}=0$ and $\mathrm{ad}(S_{20})=0$, which is the claim.
 \end{proof}
 
-\begin{remark}
-Theorem~\ref{thm:serre} was first found numerically. It was checked for $n=2$ in exact arithmetic (script
-\texttt{serre\_n2.py}), and for $n=2,3,4$ in floating point on elements including $E_{13}E_{32}E_{21}$ and
-$E_{12}$, with relative error below $10^{-15}$, while $[[\mathcal E_0,\mathcal E_1],\mathcal E_2]$ and the
-same expression with $\widehat C$ replaced by $\widehat C^{\,2}$ do not vanish (script
-\texttt{serre\_rank.py}). Lemma~\ref{lem:powersum} was checked numerically for $k=2,3$ and $n=2,3,4$ (script
-\texttt{serre\_lemma.py}).
-\end{remark}
+%\begin{remark}
+%Theorem~\ref{thm:serre} was first found numerically. It was checked for $n=2$ in exact arithmetic (script
+%\texttt{serre\_n2.py}), and for $n=2,3,4$ in floating point on elements including $E_{13}E_{32}E_{21}$ and
+%$E_{12}$, with relative error below $10^{-15}$, while $[[\mathcal E_0,\mathcal E_1],\mathcal E_2]$ and the
+%same expression with $\widehat C$ replaced by $\widehat C^{\,2}$ do not vanish (script
+%\texttt{serre\_rank.py}). Lemma~\ref{lem:powersum} was checked numerically for $k=2,3$ and $n=2,3,4$ (script
+%\texttt{serre\_lemma.py}).
+%\end{remark}
 
 \begin{remark}[Skein algebras, and what is new]\label{rem:skein}
 Lemma~\ref{lem:powersum} is the analog of \cite[Remark~4.3]{MoS}, where it is observed that the relation
