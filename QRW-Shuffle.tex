@@ -57,9 +57,11 @@
 
 \section{Introduction}
 
+
+
 \section{Definitions and Notations}
 
-\subsection{Drinfel'd--Jimbo Quantum Group}
+\subsection{Drinfel'd--Jimbo Quantum Groups and Shuffle Products}
 
 
 As in \cite[Section~3.2]{Ku}, $\Uq$ has generators $E_{i,i+1}$, $E_{i+1,i}$, $q^{E_{ii}}$, the coproduct
@@ -87,6 +89,11 @@ Comparing coefficients gives
 \begin{equation}\label{eq:theta}
 \Theta_r=C^{(r)}-q^{-2}\,C^{(r-1)},\qquad C^{(m)}=\sum_{r=1}^{m}q^{2r-2m}\,\Theta_r .
 \end{equation}
+
+
+\subsection{Quantum Random Walks}
+
+\subsection{Macdonald Processes}
 
 
 
@@ -637,217 +644,8 @@ $t=p^k$ system respectively. The level moment $H_N(m)$ is obtained from the same
 the same element $\widehat C^{(m)}$, paired with the starting functional of the subalgebra
 $U_q(\gl_m)$ in place of that of $\Uq$.
 
-\subsection{Second moments}
-\begin{proposition}[Degree two, $n=2$]\label{prop:deg2}
-Let $n=2$ and write $C=C^{(2)}$, $D_1=C^{(1)}=q^{2E_{11}}$, $Z=q^{2(E_{11}+E_{22})}$,
-$d=(q-q^{-1})^2$. Then
-\begin{align*}
-P_x(C^2)&=(x_1+p^2x_2)\cdot C^2+(p^2-1)\bigl(x_1-p^{-1}x_2\bigr)\cdot C\,D_1-d\,e_1(x)\cdot Z,\\
-P_x(C\,D_1)&=p\,e_1(x)\cdot C\,D_1+(p-1)\bigl(p\cdot x_1-p^{-1}x_2\bigr)\cdot D_1^2,\\
-P_x(D_1^2)&=(p^2x_1+x_2)\cdot D_1^2,\\
-P_x(Z)&=p\,e_1(x)\cdot Z .
-\end{align*}
-So $P_x$ is triangular on $C^2,\ C\,D_1,\ D_1^2,\ Z$, with diagonal entries
-$e_1-(1-p^2)\cdot x_2$, $p\cdot e_1$, $e_1-(1-p^2)\cdot x_1$, $p\cdot e_1$, and no terms of lower degree
-occur.
-\end{proposition}
-
-\begin{proof}
-For $a\in U_q(\gl_2)$ let $T(a)=(\id\otimes\rho)\Delta(a)$, a $2\times2$ matrix with entries in
-$U_q(\gl_2)$; then $T(ab)=T(a)T(b)$ and $P_x(a)=x_1T(a)_{11}+x_2T(a)_{22}$. From the coproduct,
-\begin{gather*}
-T(q^{E_{11}})=q^{E_{11}}\begin{pmatrix}q&0\\0&1\end{pmatrix},\qquad
-T(q^{E_{22}})=q^{E_{22}}\begin{pmatrix}1&0\\0&q\end{pmatrix},\\
-T(E_{12})=\begin{pmatrix}E_{12}&q^{E_{11}-E_{22}}\\0&E_{12}\end{pmatrix},\qquad
-T(E_{21})=\begin{pmatrix}q^{-1}E_{21}&0\\1&q\,E_{21}\end{pmatrix}.
-\end{gather*}
-Hence $T(D_1)=D_1\,\mathrm{diag}(p,1)$, $T(Z)=p\,Z$, and, with $X=X_{12}$ and
-$C=p^{-1}D_1+D_2+\tfrac dq X$,
-\[
-T(C)=\begin{pmatrix}C+(p-1)D_1& d\,q\,D_1E_{21}\\[2pt] d\,q^{E_{11}+E_{22}}E_{12}& p\,C-\tfrac{p-1}{p}D_1\end{pmatrix}.
-\]
-The element $q^{E_{11}+E_{22}}$ is central, $E_{12}D_1=p^{-1}D_1E_{12}$, and
-$q^{E_{11}+E_{22}}E_{21}E_{12}=X-(D_1-D_2)/(q-q^{-1})$. Using $X=\tfrac qd(C-p^{-1}D_1-D_2)$ and
-$D_1D_2=Z$, the products of the off-diagonal entries are
-\[
-T(C)_{12}T(C)_{21}=d\bigl(p\,D_1C-p\,D_1^2-Z\bigr),\qquad
-T(C)_{21}T(C)_{12}=d\bigl(D_1C-p^{-1}D_1^2-Z\bigr).
-\]
-Since $d\,p=(p-1)^2$, the diagonal entries of $T(C)^2$ are
-$C^2+(p^2-1)D_1C-d\,Z$ and $p^2C^2-\tfrac{p^2-1}{p}D_1C-d\,Z$; the terms in $D_1^2$ cancel. This gives
-the first formula. The second follows from $T(C\,D_1)=T(C)\,T(D_1)$, and the last two are immediate.
-\end{proof}
-
-\begin{lemma}[Cartan shift]\label{lem:shift}
-Let $x^{(i)}$ be $x$ with $x_i$ replaced by $p\cdot x_i$. For every $a\in\Uq$, $N\ge0$ and $1\le i\le n$,
-\[
-P_x\bigl(q^{2E_{ii}}\,a\bigr)=q^{2E_{ii}}\cdot P_{x^{(i)}}(a),\qquad
-\Psi^{x}_N\bigl(q^{2E_{ii}}\,a\bigr)=\Psi^{x^{(i)}}_N(a),
-\]
-where the superscript on $\Psi_N$ is the twist. In particular, if $P_{x^{(i)}}(c)=\lambda\cdot c$ then
-$P_x(q^{2E_{ii}}c)=\lambda\cdot q^{2E_{ii}}c$.
-\end{lemma}
-
-\begin{proof}
-$q^{E_{ii}}$ is grouplike, so $T(q^{2E_{ii}}a)=q^{2E_{ii}}\cdot\rho(q^{2E_{ii}})\,T(a)$, and
-$x^E\rho(q^{2E_{ii}})=(x^{(i)})^E$. The second identity is $q^{2E_{ii}}\,x^E=(x^{(i)})^E$ on $W_N$.
-\end{proof}
-
-\begin{proposition}[Innermost residue at $x_1$]\label{prop:inner}
-Let the $x_a$ be distinct, $x'=x^{(1)}$, and let $Y_1(x)$ be the $\lambda_1$-component of $\widehat C$, a
-multiple of $\Theta_1=q^{2E_{11}}$. Then for every $a\in\Uq$,
-\begin{equation}\label{eq:inner}
-\psi^x_N\bigl(Y_1(x)\cdot a\bigr)=\psi^x_N\bigl(Y_1(x)\bigr)\cdot\psi^{x'}_N(a),\qquad
-\psi^x_N\bigl(Y_1(x)\bigr)=\prod_{j\ne1}\frac{t\cdot x_1-x_j}{x_1-x_j}\cdot\Bigl(\frac{\lambda_1}{e_1(x)}\Bigr)^N .
-\end{equation}
-On the other side, the part of \eqref{eq:contour} coming from the residue of the innermost variable $z_m$
-at $x_1$ equals $\mathrm{Res}_1(N)$ times the formula \eqref{eq:contour} for $m-1$ at the twist $x'$. So
-$\psi^x_N\bigl(Y_1(x)\cdot\widehat C^{\,m-1}\bigr)$ is the sum of the residues with $z_m=x_1$, given
-\eqref{eq:dict} and \eqref{eq:contour} for $m-1$ at the twist $x'$.
-\end{proposition}
-
-\begin{proof}
-The first identity of \eqref{eq:inner} follows from Lemma~\ref{lem:shift} with $a=1$ and with general $a$; the
-second is Corollary~\ref{cor:res}. In \eqref{eq:contour} the factors containing $z_m$ are the cross factors
-with $z_A$, $A<m$, the product over $i$, and the $N$-th power. At $z_m=x_1$,
-\[
-\frac{(t\cdot z_A-p\cdot x_1)(z_A-x_1)}{(z_A-p\cdot x_1)(t\cdot z_A-x_1)}\cdot\frac{t\cdot z_A-x_1}{z_A-x_1}
-=\frac{t\cdot z_A-p\cdot x_1}{z_A-p\cdot x_1},
-\]
-which is the factor for $z_A$ at the twist $x'$, and
-$e_1(x)-(1-p)(z_1+\dots+z_{m-1}+x_1)=e_1(x')-(1-p)(z_1+\dots+z_{m-1})$ with $e_1(x')=\lambda_1$.
-The identity \eqref{eq:inner} with $a=\widehat C$ was also checked numerically for $n=3$, $k=1,2$ and $n=2$,
-$k=3$, $N\le2$, to ten digits (script \texttt{inner\_residue\_check.py}).
-\end{proof}
-
-So for the residue points whose innermost variable is at $x_1$, the cross factor of \eqref{eq:contour} is the
-replacement of $x_1$ by $p\cdot x_1$, and in the algebra this replacement is multiplication by the Cartan
-element $q^{2E_{11}}$. The argument is elementary. For the other indices the $\lambda_a$-component $Y_a$ of
-$\widehat C$ is not a Cartan element, and the corresponding statement for all central $a$ is the action of the
-Macdonald operator on trace functions, which is the route of \cite{BC}; see the last part of the next
-proposition for what fails.
-
-\begin{proposition}[Second moment, $n=2$]\label{prop:m2}
-Let $n=2$, $x_1\ne x_2$, and assume \eqref{eq:phi0}. Put $\widehat C=p\cdot C$,
-$Y_1(x)=\frac{p\cdot x_1-x_2}{x_1-x_2}\cdot D_1$, $Y_2(x)=\widehat C-Y_1(x)$, $x'=(p\cdot x_1,x_2)$, and
-\begin{align*}
-S_1&=Y_1(x)\,Y_1(x'),\qquad Y_{21}=Y_1(x)\,Y_2(x'),\\
-Y_{12}&=\frac{(p\,x_1-x_2)^2}{(x_1-x_2)(x_1-p\,x_2)}\cdot\widehat C\,D_1
--\frac{(p\,x_1-x_2)(p^2x_1-x_2)}{(x_1-x_2)(x_1-p\,x_2)}\cdot D_1^2-\frac{p\,(p-1)\,e_1(x)}{x_1-p\,x_2}\cdot Z,\\
-S_2&=\widehat C^{\,2}-S_1-Y_{21}-Y_{12}.
-\end{align*}
-Then $P_x$ multiplies $S_1$ by $p^2x_1+x_2$, $S_2$ by $x_1+p^2x_2$, and $Y_{21}$, $Y_{12}$ by $p\cdot e_1(x)$, and
-\begin{align*}
-\psi_0(S_1)&=\frac{(t\,x_1-x_2)(p\,t\,x_1-x_2)}{(x_1-x_2)(p\,x_1-x_2)},&
-\psi_0(S_2)&=\frac{(t\,x_2-x_1)(p\,t\,x_2-x_1)}{(x_2-x_1)(p\,x_2-x_1)},\\
-\psi_0(Y_{21})&=\frac{(t\,x_1-x_2)(t\,x_2-p\,x_1)}{(x_1-x_2)(x_2-p\,x_1)},&
-\psi_0(Y_{12})&=\frac{(t\,x_2-x_1)(t\,x_1-p\,x_2)}{(x_2-x_1)(x_1-p\,x_2)}.
-\end{align*}
-These four numbers are the residues of \eqref{eq:contour} for $m=2$, $N=0$ at $(z_1,z_2)=(p\,x_1,x_1)$,
-$(p\,x_2,x_2)$, $(x_2,x_1)$, $(x_1,x_2)$ respectively. Hence, when $p^2x_1+x_2$, $x_1+p^2x_2$, $p\cdot e_1$ are
-distinct,
-\[
-\psi_N\bigl(\widehat C^{\,2}\bigr)=\psi_0(S_1)\Bigl(\frac{p^2x_1+x_2}{e_1}\Bigr)^N+\psi_0(S_2)\Bigl(\frac{x_1+p^2x_2}{e_1}\Bigr)^N
-+\bigl(\psi_0(Y_{21})+\psi_0(Y_{12})\bigr)\,p^N,
-\]
-which is \eqref{eq:contour} for $n=2$, $m=2$, obtained without Macdonald operators.
-
-The elements $Y_2(x)\,Y_2(x_1,p\,x_2)$ and $Y_2(x)\,Y_1(x_1,p\,x_2)$ are not eigen-elements of $P_x$. The
-value of $\psi_0$ on them differs from $\psi_0(S_2)$ and $\psi_0(Y_{12})$ by $\mp$ one rational function, which
-has the factor $(p-t)$. So for the second index the product form gives the right value only at $t=p$, that
-is $k=1$.
-\end{proposition}
-
-\begin{proof}
-The eigenvalue statements follow from Proposition~\ref{prop:deg2}; for $S_1$ and $Y_{21}$ also from
-Lemma~\ref{lem:shift} and Corollary~\ref{cor:rank2} at the twist $x'$. For the functional: $\widehat C$ and $Z$
-act on $V$ by the scalars $1+t$ and $t/p$, and $D_1^b\,x^E=(p^bx_1,x_2)^E$, so by \eqref{eq:phi0}
-\[
-\psi_0\bigl(\widehat C^{\,a}D_1^{\,b}Z^c\bigr)=(1+t)^a\Bigl(\frac tp\Bigr)^c\prod_{s=1}^{b}\frac{x_2-t\,p^{\,s-1}x_1}{x_2-p^{\,s}x_1}.
-\]
-The remaining statements are identities of rational functions in $x_1,x_2,p,t$. They were verified
-symbolically, with $t$ a free variable (scripts \texttt{second\_n2\_closed.py},
-\texttt{second\_n2\_products.py}).
-\end{proof}
-
-\begin{remark}
-The eigenvalue $p\cdot e_1$ has a two-dimensional eigenspace in the cyclic subspace of $\widehat C^{\,2}$, so
-$P_x$ alone determines only $\psi_0(Y_{21})+\psi_0(Y_{12})$. The splitting used above is singled out by the
-product form of $Y_{21}$, not by $P_x$. Earlier numerical checks of the same decomposition, for $k=1,2,3$,
-are in \texttt{ku\_second.py}.
-\end{remark}
-
-\subsection{The other indices: Cartan monomials and the radial part}\label{sec:cartan}
-For $\mu\in\Z^n_{\ge0}$ let $L^{2\mu}=q^{2\sum_a\mu_aE_{aa}}$ and $p^\mu x=(p^{\mu_1}x_1,\dots,p^{\mu_n}x_n)$.
-Iterating Lemma~\ref{lem:shift},
-\begin{equation}\label{eq:cartanmono}
-P_x\bigl(L^{2\mu}\bigr)=\lambda_\mu\cdot L^{2\mu},\qquad
-\psi^x_N\bigl(L^{2\mu}\bigr)=\frac{\varphi_0(p^\mu x)}{\varphi_0(x)}\cdot\Bigl(\frac{\lambda_\mu}{e_1(x)}\Bigr)^N,
-\qquad\lambda_\mu=e_1(p^\mu x).
-\end{equation}
-So the Cartan monomials of degree $m$ are eigen-elements of $P_x$ with exactly the eigenvalues of
-Theorem~\ref{thm:spectrum}, for every twist.
-
-\begin{proposition}[Cartan form of the residue expansion]\label{prop:cartan}
-Assume that central elements act on the trace functions by Macdonald operators, as quoted in
-Section~\ref{sec:EK}, and let the $x_a$ be distinct. Put
-\[
-\kappa_a(x)=\prod_{j\ne a}\frac{t\,x_a-x_j}{x_a-x_j}\cdot\frac{\varphi_0(x)}{\varphi_0(x^{(a)})}
-=\prod_{j>a}\frac{p\,x_a-x_j}{x_a-x_j}\cdot\prod_{i<a}\frac{(t\,x_a-x_i)(p\,x_a-t\,x_i)}{t\,(x_a-x_i)^2}.
-\]
-Then for every central $z$ and every $N$,
-\begin{equation}\label{eq:radial}
-\Psi^x_N\bigl(\widehat C\,z\bigr)=\sum_{a=1}^n\kappa_a(x)\cdot\Psi^x_N\bigl(q^{2E_{aa}}z\bigr)
-=\sum_{a=1}^n\kappa_a(x)\cdot\Psi^{x^{(a)}}_N(z),
-\end{equation}
-and consequently
-\[
-\psi_N\bigl(\widehat C^{\,m}\bigr)=\sum_{a_1,\dots,a_m}\ \prod_{j=1}^m\kappa_{a_j}\bigl(x^{(a_1)\cdots(a_{j-1})}\bigr)\cdot
-\psi_N\bigl(L^{2\mu}\bigr),\qquad\mu=\varepsilon_{a_1}+\dots+\varepsilon_{a_m}.
-\]
-The term with indices $a_1,\dots,a_m$ is the residue of \eqref{eq:contour} taken first in $z_m$ at $x_{a_1}$,
-then in $z_{m-1}$ at the corresponding coordinate of $x^{(a_1)}$, and so on.
-\end{proposition}
-
-\begin{proof}
-The Macdonald operator is $\sum_a\prod_{j\ne a}\frac{t\,x_a-x_j}{x_a-x_j}\,T_a$ with $T_a$ the shift
-$x\mapsto x^{(a)}$, acting on $\Psi^x_N(z)/\varphi_0(x)$; by Lemma~\ref{lem:shift} the shifted function is
-$\Psi^x_N(q^{2E_{aa}}z)/\varphi_0(x^{(a)})$. This gives \eqref{eq:radial}, and the second formula for $\kappa_a$
-follows from \eqref{eq:phi0}. Iterating with $z=\widehat C^{\,m-1},\widehat C^{\,m-2},\dots$ gives the expansion.
-On the contour side, the computation in the proof of Proposition~\ref{prop:inner} applies to every index:
-the residue of the innermost variable at $x_a$ is $\prod_{j\ne a}\frac{t\,x_a-x_j}{x_a-x_j}\cdot(\lambda_a/e_1)^N$
-times \eqref{eq:contour} for $m-1$ at the twist $x^{(a)}$. So both sides satisfy the same recursion term by
-term. Formula \eqref{eq:radial} with the second expression for $\kappa_a$ was checked numerically for $z=1$
-and $z=\widehat C$, $N\le2$, in the cases $n=3$, $k=1,2$ and $n=2$, $k=3$, to ten digits (script
-\texttt{radial\_check.py}).
-\end{proof}
-
-\begin{remark}\label{rem:cartan}
-\begin{enumerate}
-\item This proposition is the Etingof--Kirillov radial part of $\widehat C$ in the present notation and is
-not new; compare \cite{EK} and \cite{We}. It answers the question of which element plays the role of
-$q^{2E_{11}}$ for the other indices: it is $q^{2E_{aa}}$ itself, with the coefficient $\kappa_a$, and the
-relation $\widehat C\equiv\sum_a\kappa_a\,q^{2E_{aa}}$ holds only under the functionals
-$\Psi^x_N(\,\cdot\;z)$ with $z$ central. The coefficient $\kappa_a$ depends on $t$ unless $a=1$. For $a=1$
-it is the coefficient of $\Theta_1$ in $Y_1$, and the relation is the exact identity used in
-Proposition~\ref{prop:inner}.
-\item Through \eqref{eq:cartanmono}, the eigenvalue $\lambda_\mu$ of $P_x$ is the same number as the value
-$e_1(p^\mu x)$ produced by the shift $T^\mu$ applied to $e_1^N$ in \cite{BC}. So the two explanations of the
-$N$-dependence coincide.
-\item There are thus two decompositions of $\psi_N(\widehat C^{\,m})$. In the one of
-Theorem~\ref{thm:diag} the eigen-elements lie in $\mathcal O_m$, do not depend on $k$, are not Cartan, and
-$t$ enters only through $\psi_0$. In the one of Proposition~\ref{prop:cartan} the eigen-elements are Cartan
-monomials, which do not lie in $\mathcal O_m$ in general, and $t$ enters through the coefficients as well.
-\item For $n=2$, $m=2$ all four residues are of the Cartan form, with $L^{2\mu}=D_1^2$, $D_2^2$, $Z$, $Z$
-(verified symbolically, script \texttt{second\_n2\_cartan.py}). Inside $\mathcal O_2$ there is no product
-form for $S_2$: its part $\widehat C^{\,2}+a\,\widehat C\,D_1+b\,D_1^2$ has discriminant
-\[
-\frac{(p-1)^2\,(p\,x_1-x_2)\,(p\,x_1^2+3(p+1)\,x_1x_2+x_2^2)}{(x_1-x_2)\,(x_1-p\,x_2)^2},
-\]
-which is not a square of a rational function, so $S_2$ is not a product of two elements of the form
-$\widehat C-r\cdot D_1$ plus a multiple of $Z$.
-\end{enumerate}
-\end{remark}
+\subsection{Arbitrary moments: the spectrum of the Markov operator}\label{sec:arbitrary}
+Already in degree two the walk leaves the Gelfand--Tsetlin subalgebra.
 
 \begin{observation}[Rank 3]\label{obs:rank3}
 For $n=3$, the images under $P_x$ of $C^{(3)}C^{(2)}$, $C^{(3)}C^{(1)}$, $(C^{(2)})^2$,
@@ -856,7 +654,6 @@ does not commute with $C^{(2)}$, although it commutes with the Cartan and with $
 not in the Gelfand--Tsetlin subalgebra.
 \end{observation}
 
-\subsection{Arbitrary moments: the spectrum of the Markov operator}\label{sec:arbitrary}
 For $a\in\Uq$ let $T(a)=(\id\otimes\rho)\Delta(a)$, an $n\times n$ matrix with entries in $\Uq$, so that
 $T(ab)=T(a)T(b)$ and $P_x(a)=\sum_ix_i\,T(a)_{ii}$. Theorem~\ref{thm:ku} says that the diagonal entries of
 $T(C^{(n)})-C^{(n)}\cdot 1$ are $(p-1)\cdot\Theta_i$. Write $T(C^{(n)})=C^{(n)}\cdot1+(p-1)\cdot\symbf{\Theta}$.
@@ -1183,6 +980,7 @@ In $n$ variables the generator $z^d$ acts by the difference operator
 \[
 \mathcal D_d=\sum_{i=1}^n x_i^{\,d}\prod_{j\ne i}\frac{t\,x_i-x_j}{x_i-x_j}\,T_i,\qquad T_i\colon x\mapsto x^{(i)},
 \]
+where $x^{(i)}$ is $x$ with $x_i$ replaced by $p\cdot x_i$,
 and this extends to $\mathcal S$ with the order of products reversed:
 \begin{equation}\label{eq:shuffleaction}
 z^{d_1}*\cdots*z^{d_m}\ \longmapsto\ \mathcal D_{d_m}\cdots\mathcal D_{d_1}.
@@ -1414,23 +1212,7 @@ $-1.4369012043$, $66.2511596383$, $1.2977480100$, and formula \eqref{eq:start}
 gives the same ten digits. Formula \eqref{eq:chain} holds on every level $m$ for $n=2$, $k=2,3$, $N\le3$ and for $n=3$, $k=1,2$, with relative error at most $5\times10^{-13}$, and the identity \eqref{eq:rat} was verified symbolically for $n=5$ (script \texttt{chain\_moments.py}). The equality of \eqref{eq:chaincontour} with \eqref{eq:chain} was checked in exact arithmetic for $n=3,4$, all $m$, $k=1,2,3$ (script \texttt{chain\_contour.py}). The trace function of $V$ divided by the product in \eqref{eq:phi0} is
 constant to $10^{-14}$ at two test points for $n=2$, $k=2,3$ and $n=3$, $k=2$.
 
-\subsection{Proposition \ref{prop:m2} and Observation \ref{obs:rank3}}
-Script \texttt{ku\_second.py}; $n=2$, $q=0.7$, $x=(3,1)$. Each entry is an eigen-component of
-$\psi_N(\widehat C^{\,2})$; it agrees with the stated residue or sum of residues to all digits
-shown, and the three add up to the value computed directly on $W_N$.
-
-\begin{center}
-\begin{tabular}{ccccc}
-\toprule
-$k$ & $N$ & string at $x_1$ & string at $x_2$ & pairs $(x_1,x_2)$ and $(x_2,x_1)$\\
-\midrule
-1 & 3 & $-0.01112487$ & $0.73342991$ & $0.11529602$\\
-2 & 1 & $0.08280349$ & $1.28361540$ & $-0.11727961$\\
-3 & 3 & $0.04528762$ & $0.89791049$ & $-0.11877711$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
+\subsection{Observation \ref{obs:rank3}}
 For $n=3$, $x=(3,2,1)$, on $(\C^3)^{\otimes4}$: the commutator of $P_x((C^{(3)})^2)$ with $C^{(2)}$
 has largest entry $0.042$, while its commutators with $C^{(1)}$ and the Cartan vanish, and the images
 of the other five products commute with $C^{(2)}$ and $C^{(1)}$ to $10^{-14}$.
@@ -1485,8 +1267,7 @@ A shift of index between two of the files is also not carried out formally; see 
 \end{sloppypar}
 
 \subsection*{Proved here}
-Theorem~\ref{thm:ku}, from the coproduct formula \cite[(10)]{Ku} and the explicit form of $C^{(m)}$; Proposition~\ref{prop:deg2}, by a direct computation, also checked numerically at three parameter points (script \texttt{second\_closed.py});
-Lemma~\ref{lem:markov}; the system \eqref{eq:dualt}; Proposition~\ref{prop:tri}; Lemma~\ref{lem:shift}.
+Theorem~\ref{thm:ku}, from the coproduct formula \cite[(10)]{Ku} and the explicit form of $C^{(m)}$; Lemma~\ref{lem:markov}; the system \eqref{eq:dualt}; Proposition~\ref{prop:tri}.
 
 \subsection*{Proved modulo quoted facts}
 Proposition~\ref{prop:start}, Theorem~\ref{thm:chain} and Corollary~\ref{cor:res}, modulo
@@ -1494,10 +1275,7 @@ Proposition~\ref{prop:start}, Theorem~\ref{thm:chain} and Corollary~\ref{cor:res
 \cite{We}, except for the orientation of the product $\varphi_0^{(m)}$, which is established for
 $m\le3$ numerically and for larger $m$ under the reservation stated in that lemma.
 Propositions~\ref{prop:signed} and~\ref{prop:center}, modulo the Etingof--Kirillov trace formula.
-Proposition~\ref{prop:rank2}, modulo \eqref{eq:phi0}. Proposition~\ref{prop:m2}, modulo \eqref{eq:phi0}; its
-rational identities were verified by computer algebra, and the identification with residues uses
-\eqref{eq:contour}. Proposition~\ref{prop:inner}, modulo Corollary~\ref{cor:res}. Proposition~\ref{prop:cartan}, modulo the Macdonald operator statement of
-\cite{EK}, \eqref{eq:phi0} and \eqref{eq:contour}; it is a restatement of known results. Formula \eqref{eq:contour}, modulo the formula
+Proposition~\ref{prop:rank2}, modulo \eqref{eq:phi0}. Formula \eqref{eq:contour}, modulo the formula
 of \cite{BC}. The second proof of the theorem in Appendix~\ref{sec:mirror}, modulo (F1) and (F2). Lemma~\ref{lem:coaction}, Theorem~\ref{thm:spectrum} and
 Corollary~\ref{cor:arbitrary}, modulo the same two facts, the identity
 $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$ and the numerical form of $R$ in the vector
@@ -1564,11 +1342,9 @@ characteristic identities cited in \cite{GI}.
 the trace function of the trivial partition is stated uniformly in the rank, which removes the
 reservation in that lemma.
 \item (H1) and (H2) for the push-block dynamics with level-dependent rates, with a reference.
-\item The cross factor in \eqref{eq:contour}. It is derived for $n=2$, $m=2$
-(Proposition~\ref{prop:m2}), and for every $n$ and $m$ at the residue points whose innermost variable is at
-$x_1$, where it is a Cartan shift (Proposition~\ref{prop:inner}). For the other indices a derivation
-avoiding Macdonald operators would amount to a new proof of the radial part formula \eqref{eq:radial}; see
-Remark~\ref{rem:cartan}. By Theorem~\ref{thm:diag} the eigen-components of $C^m$
+\item The cross factor in \eqref{eq:contour} is not derived from the walk. The eigenvalues of $P_x$ give the
+$N$-dependence of every moment, but they identify only sums of residues with the same string lengths
+(Corollary~\ref{cor:arbitrary}). By Theorem~\ref{thm:diag} the eigen-components of $C^m$
 are $c_\mu=I_W(\varphi_K\circ\pi_\mu)$ for every $n$ and $m$; what is missing is the value of the starting
 functional on them.
 \item The shuffle algebra (Section~\ref{sec:shuffle}): derive the exchange relation \eqref{eq:exchange} under
