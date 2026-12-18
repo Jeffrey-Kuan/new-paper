@@ -166,12 +166,12 @@ distinct when the $x_i$ are, and $P^{(x)}_t$ acts on the span of the $\Theta_r$ 
 a triangular matrix with diagonal entries $-(1-q^2)\,x_m$.
 \end{remark}
 
-\begin{remark}
-Formulas \eqref{eq:kuP}--\eqref{eq:kuC} were checked numerically for $n=2,3,4$ with the explicit
-elements $C^{(m)}$ and root vectors above (script \texttt{ku\_conventions.py}): the largest error is
-$6\times10^{-14}$. The same script confirms that $C^{(n)}$ is central and acts on $V_\lambda$ by
-$q^{-2(n-1)}\sum_i q^{2(\lambda_i+n-i)}$.
-\end{remark}
+%\begin{remark}
+%Formulas \eqref{eq:kuP}--\eqref{eq:kuC} were checked numerically for $n=2,3,4$ with the explicit
+%elements $C^{(m)}$ and root vectors above (script \texttt{ku\_conventions.py}): the largest error is
+%$6\times10^{-14}$. The same script confirms that $C^{(n)}$ is central and acts on $V_\lambda$ by
+%$q^{-2(n-1)}\sum_i q^{2(\lambda_i+n-i)}$.
+%\end{remark}
 
 
 \subsection{Normalized form and the untwisted case}
@@ -1159,112 +1159,87 @@ found it stated for operators on $\Uq$, but the search was not exhaustive: only 
 \cite{MoS,Hu} were read.
 \end{remark}
 
-\section{Numerical evidence}\label{sec:numerics}
+%\section{Numerical evidence}\label{sec:numerics}
 
-All computations are in floating point with explicit matrices, in the conventions of
-Section~\ref{sec:ku} unless stated. The elements $C^{(m)}$ and $\Theta_r$ are built from the root
-vectors, and $\Phi$ is the null space of the intertwining equations. Scripts are in the folder
-\texttt{scripts}.
+%All computations are in floating point with explicit matrices, in the conventions of
+%Section~\ref{sec:ku} unless stated. The elements $C^{(m)}$ and $\Theta_r$ are built from the root
+%vectors, and $\Phi$ is the null space of the intertwining equations. Scripts are in the folder
+%\texttt{scripts}.
 
-\subsection{Theorem \ref{thm:ku}}
-Largest error in \eqref{eq:kuP} over $1\le m\le n$, on $(\C^n)^{\otimes r}$ (script
-\texttt{ku\_conventions.py}):
-
-\begin{center}
-\begin{tabular}{ccccc}
-\toprule
-$n$ & $q$ & $x$ & $r$ & largest error\\
-\midrule
-2 & 0.7 & $(3,1)$ & 3 & $2\times10^{-15}$\\
-3 & 0.7 & $(3,2,1)$ & 3 & $1\times10^{-14}$\\
-3 & 1.3 & $(0.8,1.1,2.4)$ & 3 & $7\times10^{-15}$\\
-4 & 0.6 & $(2.5,1.7,1.2,0.5)$ & 2 & $6\times10^{-14}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The same script confirms that $C^{(n)}$ is central, that
-$\Theta_r=C^{(r)}-q^{-2}C^{(r-1)}$, and that $C^{(n)}$ acts on $V_\lambda$ by
-$q^{-2(n-1)}\sum_iq^{2(\lambda_i+n-i)}$.
-
-\subsection{Theorem \ref{thm:chain}, Proposition \ref{prop:start} and Corollary \ref{cor:res}}
-Script \texttt{ku\_moments.py}; $q=0.7$. The table lists the $a$-th term of \eqref{eq:spectral},
-computed from the eigen-decomposition of $P_x$ and the starting functional. In every case it agrees
-with the residue \eqref{eq:res} to all digits shown, and the sum over $a$ agrees with
-$\psi_N(\widehat C)$ computed directly on $W_N$. Here $n=3$, $x=(3,2,1)$.
-
-\begin{center}
-\begin{tabular}{ccccc}
-\toprule
-$k$ & $N$ & $a=1$ & $a=2$ & $a=3$\\
-\midrule
-1 & 3 & $-0.05150063$ & $-0.02310019$ & $1.45172366$\\
-2 & 0 & $0.17896604$ & $-1.30979204$ & $2.42857401$\\
-2 & 1 & $0.13332970$ & $-1.08712739$ & $2.22214521$\\
-2 & 2 & $0.09933063$ & $-0.90231574$ & $2.03326287$\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-In rank $2$, $x=(3,1)$, the same agreement holds for $k=1,2,3$ and $N=0,1,2,3$. For the starting
-functional, $n=3$, $k=2$, $x=(3,2,1)$: the values of $\psi_0(\widehat C^{(m)})$ for $m=1,2,3$ are
-$-1.4369012043$, $66.2511596383$, $1.2977480100$, and formula \eqref{eq:start}
-gives the same ten digits. Formula \eqref{eq:chain} holds on every level $m$ for $n=2$, $k=2,3$, $N\le3$ and for $n=3$, $k=1,2$, with relative error at most $5\times10^{-13}$, and the identity \eqref{eq:rat} was verified symbolically for $n=5$ (script \texttt{chain\_moments.py}). The equality of \eqref{eq:chaincontour} with \eqref{eq:chain} was checked in exact arithmetic for $n=3,4$, all $m$, $k=1,2,3$ (script \texttt{chain\_contour.py}). The trace function of $V$ divided by the product in \eqref{eq:phi0} is
-constant to $10^{-14}$ at two test points for $n=2$, $k=2,3$ and $n=3$, $k=2$.
-
-\subsection{Observation \ref{obs:rank3}}
-For $n=3$, $x=(3,2,1)$, on $(\C^3)^{\otimes4}$: the commutator of $P_x((C^{(3)})^2)$ with $C^{(2)}$
-has largest entry $0.042$, while its commutators with $C^{(1)}$ and the Cartan vanish, and the images
-of the other five products commute with $C^{(2)}$ and $C^{(1)}$ to $10^{-14}$.
-
-\subsection{Checks done in the mirrored conventions}
-The following were computed with the state on the first tensor factor
-(Appendix~\ref{sec:mirror}); they do not depend on the convention.
-Formula \eqref{eq:contour} was checked in exact rational arithmetic against repeated application of
-the Macdonald operator to $e_1^N$: at $t=0$ for $m\le 3$, $n\le 3$, and at $t=p^2$ for $m\le2$,
-$n=2$. The identity \eqref{eq:dict} was checked for $n=2$, $m\le 2$, $k\le 4$, and the limit
-$k\to\infty$ for $n=2$ (at $q=0.6$, $N=5$, $x=(2,1)$ the first moment is $0.51760$, $0.53761$,
-$0.54054$ for $k=2,4,8$, against $0.54059$ at $t=0$). The $R$-matrix was constructed numerically for
-$n=3$, and the two steps of the proof in Appendix~\ref{sec:mirror} that use it hold to $3\times10^{-15}$.
-
-\subsection{Positivity on the Schur--Weyl dual side}
-This concerns a different algebra and is included for the record; it was computed for
-$U_q(\mathfrak{sl}_2)$ with the starting factor on the right. For $n=2$, let $A$ be the centralizer
-of the diagonal action on $W_N$, with its basis of paths of total spin, and let $g$ be
-$\nu_1-\nu_2$ for the starting partition. For $q=1$ and $q=0.999,\,0.7,\,0.4$, $k=2,3,4$,
-$N\le 7$: the functional is positive on the subalgebra generated by the commuting Casimirs of the
-partial tensor products and the swaps $\sigma_s$ of steps $s$ and $s+1$ for $s\le g$ and
-$s=g+2,g+4,\dots$, and it is not positive once any other $\sigma_s$ is added. The excluded swaps
-are those whose $2\times2$ block contains a path of weight $0$.
+% \subsection{Theorem \ref{thm:ku}}
+% Largest error in \eqref{eq:kuP} over $1\le m\le n$, on $(\C^n)^{\otimes r}$ (script
+% \texttt{ku\_conventions.py}):
+% 
+% \begin{center}
+% \begin{tabular}{ccccc}
+% \toprule
+% $n$ & $q$ & $x$ & $r$ & largest error\\
+% \midrule
+% 2 & 0.7 & $(3,1)$ & 3 & $2\times10^{-15}$\\
+% 3 & 0.7 & $(3,2,1)$ & 3 & $1\times10^{-14}$\\
+% 3 & 1.3 & $(0.8,1.1,2.4)$ & 3 & $7\times10^{-15}$\\
+% 4 & 0.6 & $(2.5,1.7,1.2,0.5)$ & 2 & $6\times10^{-14}$\\
+% \bottomrule
+% \end{tabular}
+% \end{center}
+% 
+% The same script confirms that $C^{(n)}$ is central, that
+% $\Theta_r=C^{(r)}-q^{-2}C^{(r-1)}$, and that $C^{(n)}$ acts on $V_\lambda$ by
+% $q^{-2(n-1)}\sum_iq^{2(\lambda_i+n-i)}$.
+% 
+% \subsection{Theorem \ref{thm:chain}, Proposition \ref{prop:start} and Corollary \ref{cor:res}}
+% Script \texttt{ku\_moments.py}; $q=0.7$. The table lists the $a$-th term of \eqref{eq:spectral},
+% computed from the eigen-decomposition of $P_x$ and the starting functional. In every case it agrees
+% with the residue \eqref{eq:res} to all digits shown, and the sum over $a$ agrees with
+% $\psi_N(\widehat C)$ computed directly on $W_N$. Here $n=3$, $x=(3,2,1)$.
+% 
+% \begin{center}
+% \begin{tabular}{ccccc}
+% \toprule
+% $k$ & $N$ & $a=1$ & $a=2$ & $a=3$\\
+% \midrule
+% 1 & 3 & $-0.05150063$ & $-0.02310019$ & $1.45172366$\\
+% 2 & 0 & $0.17896604$ & $-1.30979204$ & $2.42857401$\\
+% 2 & 1 & $0.13332970$ & $-1.08712739$ & $2.22214521$\\
+% 2 & 2 & $0.09933063$ & $-0.90231574$ & $2.03326287$\\
+% \bottomrule
+% \end{tabular}
+% \end{center}
+% 
+% In rank $2$, $x=(3,1)$, the same agreement holds for $k=1,2,3$ and $N=0,1,2,3$. For the starting
+% functional, $n=3$, $k=2$, $x=(3,2,1)$: the values of $\psi_0(\widehat C^{(m)})$ for $m=1,2,3$ are
+% $-1.4369012043$, $66.2511596383$, $1.2977480100$, and formula \eqref{eq:start}
+% gives the same ten digits. Formula \eqref{eq:chain} holds on every level $m$ for $n=2$, $k=2,3$, $N\le3$ and for $n=3$, $k=1,2$, with relative error at most $5\times10^{-13}$, and the identity \eqref{eq:rat} was verified symbolically for $n=5$ (script \texttt{chain\_moments.py}). The equality of \eqref{eq:chaincontour} with \eqref{eq:chain} was checked in exact arithmetic for $n=3,4$, all $m$, $k=1,2,3$ (script \texttt{chain\_contour.py}). The trace function of $V$ divided by the product in \eqref{eq:phi0} is
+% constant to $10^{-14}$ at two test points for $n=2$, $k=2,3$ and $n=3$, $k=2$.
+% 
+% \subsection{Observation \ref{obs:rank3}}
+% For $n=3$, $x=(3,2,1)$, on $(\C^3)^{\otimes4}$: the commutator of $P_x((C^{(3)})^2)$ with $C^{(2)}$
+% has largest entry $0.042$, while its commutators with $C^{(1)}$ and the Cartan vanish, and the images
+% of the other five products commute with $C^{(2)}$ and $C^{(1)}$ to $10^{-14}$.
+% 
+% \subsection{Checks done in the mirrored conventions}
+% The following were computed with the state on the first tensor factor
+% (Appendix~\ref{sec:mirror}); they do not depend on the convention.
+% Formula \eqref{eq:contour} was checked in exact rational arithmetic against repeated application of
+% the Macdonald operator to $e_1^N$: at $t=0$ for $m\le 3$, $n\le 3$, and at $t=p^2$ for $m\le2$,
+% $n=2$. The identity \eqref{eq:dict} was checked for $n=2$, $m\le 2$, $k\le 4$, and the limit
+% $k\to\infty$ for $n=2$ (at $q=0.6$, $N=5$, $x=(2,1)$ the first moment is $0.51760$, $0.53761$,
+% $0.54054$ for $k=2,4,8$, against $0.54059$ at $t=0$). The $R$-matrix was constructed numerically for
+% $n=3$, and the two steps of the proof in Appendix~\ref{sec:mirror} that use it hold to $3\times10^{-15}$.
+% 
+% \subsection{Positivity on the Schur--Weyl dual side}
+% This concerns a different algebra and is included for the record; it was computed for
+% $U_q(\mathfrak{sl}_2)$ with the starting factor on the right. For $n=2$, let $A$ be the centralizer
+% of the diagonal action on $W_N$, with its basis of paths of total spin, and let $g$ be
+% $\nu_1-\nu_2$ for the starting partition. For $q=1$ and $q=0.999,\,0.7,\,0.4$, $k=2,3,4$,
+% $N\le 7$: the functional is positive on the subalgebra generated by the commuting Casimirs of the
+% partial tensor products and the swaps $\sigma_s$ of steps $s$ and $s+1$ for $s\le g$ and
+% $s=g+2,g+4,\dots$, and it is not positive once any other $\sigma_s$ is added. The excluded swaps
+% are those whose $2\times2$ block contains a path of weight $0$.
 
 \section{Status of the claims and open questions}\label{sec:status}
 
-\subsection*{Formal verification in Lean}
-\begin{sloppypar}
-The folder \texttt{lean} contains six Lean~4 files (861 lines, 50 theorems, no \texttt{sorry}),
-checked with Lean 4.28.0 and Mathlib. The main statements depend only on the axioms
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-\begin{itemize}
-\item \emph{Theorem~\ref{thm:ku} is formalized relative to formula} \cite[(10)]{Ku}
-(\texttt{Setup.main\_theorem} and \texttt{Setup.P\_ThetaQ}). The hypotheses, collected in a structure
-\texttt{Setup}, are: commuting invertible elements for the $q^{E_{ii}}$; an algebra map $\Delta$ into
-the tensor square with $\Delta(q^{E_{ii}})=q^{E_{ii}}\otimes q^{E_{ii}}$ and formula (10) for
-$\Delta E_{ij}$, $\Delta E_{ji}$; and an algebra map to matrices sending $q^{E_{ii}}$ and $E_{ij}$ to
-the diagonal matrix and the matrix unit of the vector representation. The Markov operator is defined
-from these, and the formal proof follows the proof given in Section~\ref{sec:ku}: the three traces
-and the vanishing of the other terms, the formula for $P_x(X_{ij})$, and the summation.
-\item \emph{The identity \eqref{eq:rat} and the induction in Theorem~\ref{thm:chain} are formalized}
-(\texttt{rat\_identity}, \texttt{chain\_moments}), as is the derivation of formula \eqref{eq:kuhat}
-and of Theorem~\ref{thm:chain} from the main theorem (\texttt{Setup.P\_Chat},
-\texttt{Setup.first\_moments\_chain}), with the values of the starting functional as a hypothesis.
-\item \emph{Not formalized:} the construction of $\Uq$, its coproduct and formula (10), so no instance
-of \texttt{Setup} is exhibited; centrality of $C^{(m)}$ and its eigenvalues; everything concerning
-the Etingof--Kirillov functional, including Lemma~\ref{lem:markov}, Propositions~\ref{prop:signed},
-\ref{prop:center} and~\ref{prop:start}; Section~\ref{sec:k1}; the contour formulas; the appendix.
-A shift of index between two of the files is also not carried out formally; see the file
-\texttt{lean/README.md}.
-\end{itemize}
-\end{sloppypar}
+
 
 \subsection*{Proved here}
 Theorem~\ref{thm:ku}, from the coproduct formula \cite[(10)]{Ku} and the explicit form of $C^{(m)}$; Lemma~\ref{lem:markov}; the system \eqref{eq:dualt}; Proposition~\ref{prop:tri}.
