@@ -7,7 +7,7 @@
 \RequirePackage{TailorSwiftBot_Dec_2026}
 
 \documentclass{ximera}
-  \hypersetup{pdftitle={Macdonald measures from a quantum random walk on the quantum group U_q(gl_n), and its shuffle algebra}, pdfauthor={Jeffrey Kuan}, pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
+  \hypersetup{pdftitle={Macdonald measures from a quantum random walk on the quantum group U_q(gl_n), and its shuffle product}, pdfauthor={Jeffrey Kuan}, pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
    \pdfvariable suppressoptionalinfo=1
 \usepackage{amsmath,amsthm}
 % The Ximera class already defines these environments; here they are only
@@ -43,7 +43,7 @@
 \newcommand{\End}{\mathrm{End}}
 \newcommand{\Uq}{U_q(\gl_n)}
 
-\title{Macdonald measures from a quantum random walk on the quantum group $U_q(gl_n)$, and its shuffle algebra}
+\title{Macdonald measures from a quantum random walk on the quantum group $U_q(\mathfrak{gl}_n)$, and its shuffle product}
 \author{Jeffrey Kuan \\ THE Ohio State University}
 
 
@@ -60,6 +60,8 @@
 
 
 \section{Definitions and Notations}
+
+Throughout $q>0$, $q\ne1$, $p=q^2$, $n$ is the rank and $N$ the number of steps.
 
 \subsection{Drinfel'd--Jimbo Quantum Groups and Shuffle Products}\label{sec:shufflebg}
 
@@ -89,14 +91,20 @@ Comparing coefficients gives
 \begin{equation}\label{eq:theta}
 \Theta_r=C^{(r)}-q^{-2}\,C^{(r-1)},\qquad C^{(m)}=\sum_{r=1}^{m}q^{2r-2m}\,\Theta_r .
 \end{equation}
+A direct check on lowest weight vectors, confirmed numerically, shows that $C^{(m)}$ acts on the
+irreducible $U_q(\gl_m)$-module of highest weight $\nu$ by $q^{-2(m-1)}\sum_{i\le m}q^{2(\nu_i+m-i)}$.
+(In \cite[(27)]{Ku} the eigenvalue is written without the factor $q^{-2(n-1)}$; this constant does
+not affect \cite[Proposition~6.3]{Ku}.) Put
+\[
+\widehat C^{(m)}=p^{\,m-1}\,C^{(m)},\qquad\text{so that}\qquad \Theta_r=p^{-(r-1)}\bigl(\widehat C^{(r)}-\widehat C^{(r-1)}\bigr).
+\]
 
 We recall the shuffle algebra, following \cite{Ne2}; it was introduced by Feigin and Odesskii \cite{FO}.
-Here $p=q^2$, and $t$ is a second parameter; from Section~\ref{sec:EK} on, $t=p^{\,k}$ for an integer $k\ge1$. Put
+Here $t$ is a second parameter. Put
 \[
 \omega(u)=\frac{(u-1)(t\,u-p)}{(u-p)(t\,u-1)}=\frac{(u-1)(u-q_1q_2)}{(u-q_1)(u-q_2)},\qquad q_1=p,\quad q_2=t^{-1}.
 \]
-This is the function of \cite[(2.3)]{Ne2}, and of \cite[(2.5)]{Ne} with $q\to p$ and $t\to1/t$. The cross
-factor of the contour formula \eqref{eq:contour} in Section~\ref{sec:moments} is $\prod_{A<B}\omega(z_A/z_B)$.
+This is the function of \cite[(2.3)]{Ne2}, and of \cite[(2.5)]{Ne} with $q\to p$ and $t\to1/t$.
 
 \begin{definition}\label{def:shuffle}
 Let $\mathcal V=\bigoplus_{m\ge0}\mathcal V_m$, where $\mathcal V_m$ is the space of symmetric rational functions
@@ -127,7 +135,6 @@ following known facts.
 \[
 z^{d_1}*\cdots*z^{d_m}=\mathrm{Sym}\Bigl[z_1^{d_1}\cdots z_m^{d_m}\prod_{i<j}\omega\Bigl(\frac{z_i}{z_j}\Bigr)\Bigr].
 \]
-For $d_1=\dots=d_m=0$ the function under $\mathrm{Sym}$ is the cross factor of \eqref{eq:contour}.
 \item $\mathcal S$ is isomorphic to the positive half of the elliptic Hall algebra, with $z^d$ going to a
 multiple of the generator $u_{1,d}$ \cite{SV2,Ne2}. By \cite{Sch} the elliptic Hall algebra has a
 presentation by currents, in which it is the algebra also known as the Ding--Iohara--Miki algebra, or
@@ -164,16 +171,25 @@ $T_i\,e_1=(e_1+(p-1)x_i)\,T_i$,
 \end{equation}
 
 
-\subsection{Quantum Random Walks}
+\subsection{Quantum Random Walks}\label{sec:qrw}
+Fix $x=(x_1,\dots,x_n)$ with $x_i>0$ and let $x^E=x_1^{E_{11}}\cdots x_n^{E_{nn}}$. The Markov operator of
+the quantum random walk with step state twisted by $x$ is defined with the state applied to the second tensor factor, as in \cite{Ku}:
+\[
+P_x=\bigl(\id\otimes\Tr_{\C^n}(\,\cdot\;x^E)\bigr)\circ\Delta .
+\]
+Since $x^E$ is grouplike, the continuous-time operators
+$P^{(x)}_t=\exp\bigl(t\,(P_x-e_1(x))\bigr)$ are $(\id\otimes\langle\cdot\rangle_{t,x})\circ\Delta$
+for the state $\langle u\rangle_{t,x}=e^{-t\,e_1(x)}\sum_\lambda c_\lambda(t)\,\Tr_{V_\lambda}(u\,x^E)$,
+where $e^{t\,e_1(y)}=\sum_\lambda c_\lambda(t)\,s_\lambda(y)$. For $x=(1,\dots,1)$ this is the
+operator $P_t$ of \cite{Ku}.
 
 \subsection{Macdonald Processes}
 
 \subsection{The Etingof--Kirillov functional}\label{sec:EK}
 
-Let $k\ge 1$ be an integer and $t=p^k$. Fix $x=(x_1,\dots,x_n)$ with $x_i>0$ and let
-$x^E=x_1^{E_{11}}\cdots x_n^{E_{nn}}$. We recall the construction of \cite{EK}; see also
-\cite[Section~3.5]{We} and \cite{Su}. The statements quoted here were checked numerically in the
-cases used below. Let $\rho_n=(n-1,\dots,1,0)$, $V=V_{(k-1)\rho_n}$, and
+Let $k\ge 1$ be an integer and $t=p^k$. Let $x$ and $x^E$ be as in Section~\ref{sec:qrw}. We recall the construction of \cite{EK}; see also
+\cite[Section~3.5]{We} and \cite{Su}. The statements quoted here were checked numerically in small
+cases. Let $\rho_n=(n-1,\dots,1,0)$, $V=V_{(k-1)\rho_n}$, and
 $U=S^{(k-1)n}\C^n\otimes{\det}^{-(k-1)}$, whose zero weight space is spanned by one vector $u_0$.
 Because the state will be applied to the last tensor factor, we take the intertwiner in the form
 $\Phi\colon V\to U\otimes V$; it is unique up to a scalar, and $\Phi_0\colon V\to V$ denotes its
@@ -184,6 +200,54 @@ component along $u_0$. Numerically, for $n=2$, $k=2,3$ and $n=3$, $k=2$,
 which is the formula of \cite{EK} in these conventions, and central elements act on trace functions
 by Macdonald difference operators with parameters $(p,t)$.
 
+We also use the following facts from \cite{EK} for each $U_q(\gl_r)$, $r\le n$, in the present
+conventions. Write $U^{(r)}=S^{(k-1)r}\C^r\otimes{\det}^{-(k-1)}$ and
+$\varphi_0^{(r)}=\prod_{i<j\le r}\prod_{s=1}^{k-1}(x_j-p^{\,s}x_i)$.
+\begin{itemize}
+\item[(EK1)] For an irreducible $U_q(\gl_r)$-module $L$ of highest weight $\mu'$, the space of
+intertwiners $L\to U^{(r)}\otimes L$ is one-dimensional if $\mu'=\mu+(k-1)\rho_r$ with $\mu$ dominant,
+and zero otherwise.
+\item[(EK2)] In the first case the trace of the $u_0$-component of the intertwiner against $x^E$ is a
+constant times $P_\mu(x_1,\dots,x_r;p,t)\cdot\varphi_0^{(r)}$.
+\item[(EK3)] $D^{(r)}P_\mu=\bigl(\sum_{i\le r}p^{\,\mu_i}t^{\,r-i}\bigr)P_\mu$ for the first Macdonald
+operator $D^{(r)}$ in $x_1,\dots,x_r$, for all dominant $\mu\in\Z^r$.
+\end{itemize}
+For $r=n$ and $\mu=\emptyset$, (EK2) is \eqref{eq:phi0}.
+
+\begin{lemma}\label{lem:transport}
+\textup{(EK1)} and \textup{(EK2)} hold in the present conventions, up to the explicit form of
+$\varphi_0^{(r)}$ for $r\ge4$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta^{\mathrm{op}}$ be the opposite coproduct. If $b$ denotes the flip of tensor factors, then
+$\Phi\mapsto b\circ\Phi$ is a bijection between intertwiners $L\to U\otimes L$ for $\Delta$ and
+intertwiners $L\to L\otimes U$ for $\Delta^{\mathrm{op}}$, and it does not change the
+$u_0$-component $\Phi_0$, hence not the trace function. The coproduct of \cite[Section~3.1]{We} is
+$\Delta(E_i)=E_i\otimes q^{\alpha_i}+1\otimes E_i$, $\Delta(F_i)=F_i\otimes 1+q^{-\alpha_i}\otimes F_i$,
+which is $\Delta^{\mathrm{op}}$ for the coproduct of Section~\ref{sec:shufflebg}, with the same algebra
+relations, and the intertwiners there are of the form $V_\lambda\to V_\lambda\otimes U_k$. So the
+present setting is that of \cite[Section~3.5]{We} after the flip: \textup{(EK1)} is
+\cite[Theorem~3.11(1)]{We} and the statement $\varphi_\mu=P_\mu\cdot\varphi_0$ in \textup{(EK2)} is
+\cite[Theorem~3.11(2)]{We}, both quoted there from \cite{EK}; the Macdonald polynomial
+$P_\lambda(q,q^k)$ of \cite{We} is $P_\lambda(x;p,t)$ here.
+
+It remains to identify $\varphi_0^{(r)}$, the trace function for $\mu=\emptyset$. By
+\cite[Proposition~1.4]{Su} it is, up to a monomial and in the conventions of that paper,
+$\prod_{s=1}^{k-1}\prod_{i<j}(x_i-p^{\,s}x_j)$. Any two of the conventions in use differ by the flip
+above, which does not change trace functions, and possibly by the Hopf algebra isomorphism
+\begin{gather*}
+\tau\colon(\Uq,\Delta)\to(\Uq,\Delta^{\mathrm{op}}),\\
+\tau(E_{i,i+1})=E_{n-i+1,n-i},\qquad \tau(E_{i+1,i})=E_{n-i,n-i+1},\qquad \tau(q^{E_{ii}})=q^{E_{n+1-i,n+1-i}},
+\end{gather*}
+which preserves the isomorphism class of every $V_\lambda$ and reverses the order of the variables
+in a trace function. So in the present conventions $\varphi_0^{(r)}$ is one of the two products
+$\prod_s\prod_{i<j}(x_i-p^{\,s}x_j)$, $\prod_s\prod_{i<j}(x_j-p^{\,s}x_i)$, the same one for every
+$r$. A numerical computation for $r=2,3$ shows it is the second. The words
+``the same one for every $r$'' rest on the conventions of \cite{Su} being uniform in the rank, which
+was not checked against the source; this is why the lemma is stated with a reservation.
+\end{proof}
+
 \begin{definition}
 Let $W_N=V\otimes(\C^n)^{\otimes N}$. The Etingof--Kirillov functional after $N$ steps is
 \[
@@ -193,6 +257,17 @@ Let $W_N=V\otimes(\C^n)^{\otimes N}$. The Etingof--Kirillov functional after $N$
 For $k=1$, $V$ is trivial, $\Phi_0=1$, and $\psi_N$ is the state $\Tr_{(\C^n)^{\otimes N}}(a\,x^E)/e_1(x)^N$,
 the discrete-time, twisted version of the state of \cite{Ku}.
 \end{definition}
+
+\begin{lemma}[Markov property]\label{lem:markov}
+$\Psi_N(a)=\Psi_{N-1}(P_x(a))$. Consequently $\Psi_N=\Psi_0\circ P_x^N$ and
+$\psi_N(a)=\psi_0(P_x^N(a))/e_1(x)^N$.
+\end{lemma}
+
+\begin{proof}
+On $W_N=W_{N-1}\otimes\C^n$ the element $a$ acts through $\Delta(a)$, the twist is
+$x^E\otimes x^E$, and $\Phi_0\otimes1$ acts on the first factor only. Taking the trace over the last
+factor gives $P_x(a)$ acting on $W_{N-1}$. Also $P_x(1)=e_1(x)$.
+\end{proof}
 
 %\begin{proposition}\label{prop:signed}
 %For every $n\ge 2$, $k\ge 2$ and $q>0$, the operator $\Phi_0$ is not semidefinite. Hence $\Psi_0$ is
@@ -234,43 +309,93 @@ $c(\mu,\lambda)$ of the intertwiner of $U_q(\gl_{n-1})$, and the resulting expan
 function contains the ratio of the two products $\varphi_0$, whose coefficients change sign. For
 $n=2$ this centralizer is the center together with the Cartan. For $n=3$, $k=2$, $q=1$ and the empty
 partition the values on the four isotypic components are proportional to $x_ax_b$,
-$-x_c(x_a+x_b)$, $x_c^2$, $0$, where $c$ is the index not in the $\gl_2$ (checked numerically in the
-conventions of Appendix~\ref{sec:mirror}).
+$-x_c(x_a+x_b)$, $x_c^2$, $0$, where $c$ is the index not in the $\gl_2$ (checked numerically).
 \end{remark}
 
 
 
 
 
-\section{Main Theorem}\label{sec:ku}
+\subsection{Moments and the contour formula}\label{sec:contourbg}
+The element $\widehat C=\widehat C^{(n)}$ acts on $V_{\nu+(k-1)\rho_n}$ by $\sum_i p^{\,\nu_i}t^{\,n-i}$.
+By Proposition~\ref{prop:center} and Lemma~\ref{lem:markov},
+\begin{equation}\label{eq:dict}
+\E_N\Bigl[\Bigl(\sum_{i=1}^n p^{\,\nu_i}t^{\,n-i}\Bigr)^m\Bigr]=\psi_N\bigl(\widehat C^{\,m}\bigr)=\frac{\psi_0\bigl(P_x^N(\widehat C^{\,m})\bigr)}{e_1(x)^N}.
+\end{equation}
+As $k\to\infty$ the left side tends to $\E_N[p^{\,m\nu_n}]$ for the $q$-Whittaker measure.
 
-Throughout $q>0$, $q\ne1$, $p=q^2$, $n$ is the rank and $N$ the number of steps.
+Taking the coefficient of $\tau^N$ in the formula of \cite{BC} for the specialization
+$\exp(\tau\cdot e_1)$ gives
+\begin{multline}\label{eq:contour}
+\E_N\Bigl[\Bigl(\sum_{i=1}^n p^{\,\nu_i}t^{\,n-i}\Bigr)^m\Bigr]
+=\frac{1}{(2\pi i)^m}\oint\!\cdots\!\oint
+\prod_{1\le A<B\le m}\frac{(t\cdot z_A-p\cdot z_B)(z_A-z_B)}{(z_A-p\cdot z_B)(t\cdot z_A-z_B)}\\
+\times\Bigl(1-\frac{(1-p)\cdot(z_1+\cdots+z_m)}{e_1(x)}\Bigr)^{N}
+\prod_{j=1}^m\Bigl(\prod_{i=1}^n\frac{t\cdot z_j-x_i}{z_j-x_i}\Bigr)\frac{dz_j}{(t-1)\cdot z_j},
+\end{multline}
+where the $z_j$ contour encloses $x_1,\dots,x_n$ and $p\cdot z_B$ for $B>j$, and excludes $0$ and
+$z_B/t$. This is a routine corollary of \cite{BC}. Its cross factor is $\prod_{A<B}\omega(z_A/z_B)$, with
+$\omega$ as in Section~\ref{sec:shufflebg}; it is the function under $\mathrm{Sym}$ in $z^0*\cdots*z^0$. For $m=1$ the residue at $z=x_a$ is
+\begin{equation}\label{eq:res}
+\mathrm{Res}_a(N)=\prod_{j\ne a}\frac{t\cdot x_a-x_j}{x_a-x_j}\cdot\Bigl(1-\frac{(1-p)\cdot x_a}{e_1(x)}\Bigr)^{N}
+=\prod_{j\ne a}\frac{t\cdot x_a-x_j}{x_a-x_j}\cdot\Bigl(\frac{\lambda_a}{e_1(x)}\Bigr)^{N},
+\end{equation}
+with $\lambda_a=e_1(x)-(1-p)\cdot x_a$.
 
-
-\subsection{Conventions}
-
-
-With $x$ and $x^E$ as in Section~\ref{sec:EK}, the state is
-applied to the second tensor factor, as in \cite{Ku}:
+The shuffle product enters \eqref{eq:contour} as follows. This is a reformulation of \cite{BC}, recorded
+to make the shuffle structure explicit. Write
 \[
-P_x=\bigl(\id\otimes\Tr_{\C^n}(\,\cdot\;x^E)\bigr)\circ\Delta .
+Q_N(z_1,\dots,z_m)=\bigl(e_1(x)+(p-1)(z_1+\dots+z_m)\bigr)^N=\sum_{k\in\Z^m_{\ge0}}a_k\,z_1^{k_1}\cdots z_m^{k_m},
 \]
-Since $x^E$ is grouplike, the continuous-time operators
-$P^{(x)}_t=\exp\bigl(t\,(P_x-e_1(x))\bigr)$ are $(\id\otimes\langle\cdot\rangle_{t,x})\circ\Delta$
-for the state $\langle u\rangle_{t,x}=e^{-t\,e_1(x)}\sum_\lambda c_\lambda(t)\,\Tr_{V_\lambda}(u\,x^E)$,
-where $e^{t\,e_1(y)}=\sum_\lambda c_\lambda(t)\,s_\lambda(y)$. For $x=(1,\dots,1)$ this is the
-operator $P_t$ of \cite{Ku}. The walk and the functionals $\Psi_N$ of Section~\ref{sec:EK} are related as follows.
+with $e_1(x)$ treated as a constant, so that the $a_k$ are numbers.
 
-\begin{lemma}[Markov property]\label{lem:markov}
-$\Psi_N(a)=\Psi_{N-1}(P_x(a))$. Consequently $\Psi_N=\Psi_0\circ P_x^N$ and
-$\psi_N(a)=\psi_0(P_x^N(a))/e_1(x)^N$.
-\end{lemma}
+\begin{proposition}\label{prop:shufflecontour}
+For $m\ge1$ and $N\ge0$,
+\[
+e_1(x)^N\,\E_N\Bigl[\Bigl(\sum_{i=1}^n p^{\,\nu_i}t^{\,n-i}\Bigr)^m\Bigr]
+=\mathcal D_0^{\,m}\bigl(e_1^N\bigr)(x)=\sum_k a_k\,\bigl(\mathcal D_{k_m}\cdots\mathcal D_{k_1}\cdot1\bigr)(x),
+\]
+and by \eqref{eq:shuffleaction} the right side is the action on $1$ of the shuffle element
+\[
+F_{N,m}=\sum_k a_k\,z^{k_1}*\cdots*z^{k_m}=\mathrm{Sym}\Bigl[Q_N(z)\prod_{i<j}\omega\Bigl(\frac{z_i}{z_j}\Bigr)\Bigr].
+\]
+So \eqref{eq:contour}, multiplied by $e_1(x)^N$, expresses the action of $F_{N,m}$ on $1$ as the integral of the
+function under $\mathrm{Sym}$ against $\prod_j\prod_i\frac{t\,z_j-x_i}{z_j-x_i}\,\frac{dz_j}{(t-1)\,z_j}$.
+\end{proposition}
 
 \begin{proof}
-On $W_N=W_{N-1}\otimes\C^n$ the element $a$ acts through $\Delta(a)$, the twist is
-$x^E\otimes x^E$, and $\Phi_0\otimes1$ acts on the first factor only. Taking the trace over the last
-factor gives $P_x(a)$ acting on $W_{N-1}$. Also $P_x(1)=e_1(x)$.
+By Proposition~\ref{prop:center}, $\E_N$ is the expectation for the weights $c_\nu P_\nu(x)/e_1^N$, where
+$e_1^N=\sum_\nu c_\nu P_\nu$. By \textup{(EK3)} with $r=n$, $\mathcal D_0=D^{(n)}$ multiplies $P_\nu$ by
+$\sum_ip^{\,\nu_i}t^{\,n-i}$, which gives the first equality. For the second, \eqref{eq:Dcomm} says that
+$\mathcal D_d\circ e_1=e_1\circ\mathcal D_d+(p-1)\,\mathcal D_{d+1}$, with $e_1$ acting by multiplication. Move
+the $N$ factors $e_1$ of $\mathcal D_0^{\,m}\circ e_1^N$ to the left. Each one either reaches the left end,
+where it is multiplication by $e_1(x)$, or is absorbed by one of the $m$ operators, raising its index by
+one, with a factor $p-1$. Counting the ways gives the multinomial coefficients of $Q_N$, so
+$\mathcal D_0^{\,m}(e_1^N)=\sum_ka_k\,\mathcal D_{k_m}\cdots\mathcal D_{k_1}\cdot1$, since $Q_N$ is symmetric.
+The last statement is \eqref{eq:shuffleaction} together with the formula for $z^{k_1}*\cdots*z^{k_m}$ in
+Section~\ref{sec:shufflebg}.
 \end{proof}
+
+\begin{remark}\label{rem:omegashift}
+The step of the residue computation of \cite{BC} that uses the cross factor is the identity
+\[
+\omega\Bigl(\frac{z}{x_a}\Bigr)\cdot\frac{t\,z-x_a}{z-x_a}=\frac{t\,z-p\,x_a}{z-p\,x_a}.
+\]
+Taking the residue of one integration variable at $z=x_a$ produces the coefficient
+$\prod_{j\ne a}\frac{t\,x_a-x_j}{x_a-x_j}$ of $T_a$ in $\mathcal D_0$, and by this identity the cross factors
+with the remaining variables turn their one-body factors at $x_a$ into those at $p\,x_a$. So the
+structure function $\omega$ of the shuffle product is what implements the shift $T_a\colon x_a\mapsto p\,x_a$
+inside the integral. The same identity is why the action \eqref{eq:shuffleaction} respects the shuffle
+product.
+\end{remark}
+
+\section{Main Theorems}\label{sec:ku}
+
+
+
+
+
+
 
 \begin{theorem}\label{thm:ku}
 For $1\le m\le n$,
@@ -330,14 +455,7 @@ a triangular matrix with diagonal entries $-(1-q^2)\,x_m$.
 
 
 \subsection{Normalized form and the untwisted case}
-A direct check on lowest weight vectors, confirmed numerically, shows that $C^{(m)}$ acts on the
-irreducible $U_q(\gl_m)$-module of highest weight $\nu$ by $q^{-2(m-1)}\sum_{i\le m}q^{2(\nu_i+m-i)}$.
-(In \cite[(27)]{Ku} the eigenvalue is written without the factor $q^{-2(n-1)}$; this constant does
-not affect \cite[Proposition~6.3]{Ku}.) Put
-\[
-\widehat C^{(m)}=p^{\,m-1}\,C^{(m)},\qquad\text{so that}\qquad \Theta_r=p^{-(r-1)}\bigl(\widehat C^{(r)}-\widehat C^{(r-1)}\bigr).
-\]
-Then \eqref{eq:kuP} reads
+In terms of the elements $\widehat C^{(m)}$ of Section~\ref{sec:shufflebg}, \eqref{eq:kuP} reads
 \begin{equation}\label{eq:kuhat}
 P_x\bigl(\widehat C^{(m)}\bigr)=e_1(x)\cdot\widehat C^{(m)}-(1-p)\sum_{r=1}^{m}p^{\,m-r}\,x_r\cdot\bigl(\widehat C^{(r)}-\widehat C^{(r-1)}\bigr).
 \end{equation}
@@ -348,7 +466,7 @@ For $x=(1,\dots,1)$ the statement that $P$ maps $C^{(n)}$ into the span of the $
 $n=2$ due to Biane. Theorem~\ref{thm:ku} extends it to a general diagonal twist. The elements
 $\Theta_r$ are the diagonal entries of the matrix $(\rho\otimes\id)(R_{21}R_{12})$, and their
 expression as differences of chain Casimirs is in \cite[Section~6.2]{GI}, with the method going back
-to 1992; Appendix~\ref{sec:mirror} gives a proof of the theorem along those lines. The twist
+to 1992. The twist
 $x=q^{2\rho}$, for which the center is preserved, is the quantum trace state of \cite{Co} and of the
 remark at the end of \cite[Section~4]{Ku}.
 \end{remark}
@@ -362,978 +480,56 @@ $\Theta_1$ and $Y_2=\Theta_2+\frac{(1-p)\,x_1}{p\,(x_1-x_2)}\cdot\Theta_1$, and
 \]
 \end{corollary}
 
-\section{The case $k=1$: a state, and the classical process}\label{sec:k1}
 
-For $k=1$ the constructions of \cite{Ku} go through with the twist, and this section records how.
-Only one value of $q$ is used; the version with several values $q_j$ in \cite{Ku} is not considered.
-
-\subsection{The state and the walk}
-For $t\ge0$ let
-\[
-\langle u\rangle_{t,x}=e^{-t\,e_1(x)}\sum_{\lambda}c_\lambda(t)\,\Tr_{V_\lambda}\bigl(u\,x^E\bigr),\qquad
-e^{t\,e_1(y)}=\sum_\lambda c_\lambda(t)\,s_\lambda(y),\quad c_\lambda(t)\ge0 .
-\]
-This is a state on $\Uq$ for real $q$. Indeed $\langle 1\rangle_{t,x}=1$, and
-\[
-\Tr_{V_\lambda}\bigl(uu^*x^E\bigr)=\Tr_{V_\lambda}\bigl(x^{E/2}\,uu^*\,x^{E/2}\bigr)\ge0,
-\]
-because $x^E$ is a positive operator and $V_\lambda$ is a $*$-representation. For $x=(1,\dots,1)$ it is the state of
-\cite[(17)]{Ku}. Let $P^{(x)}_t=(\id\otimes\langle\cdot\rangle_{t,x})\circ\Delta
-=\exp\bigl(t\,(P_x-e_1(x))\bigr)$, and define $\omega$ and the maps $j_k$ as in \cite[Section~4]{Ku},
-with $\langle\cdot\rangle_{t,x}$ in place of $\langle\cdot\rangle_t$.
-
-\begin{proposition}\label{prop:k1walk}
-The statements \textup{(1a), (2a), (3a), (4a), (5a)} of \cite[Theorem~4.2]{Ku} hold for
-$P^{(x)}_t$, $\omega$ and $j_k$. In particular, for $n_1\le\dots\le n_r$ and $X_i\in\Uq$,
-\[
-\omega\bigl(j_{n_1}(X_1)\cdots j_{n_r}(X_r)\bigr)=
-\Bigl\langle X_1\cdot P^{(x)}_{t_{n_2}-t_{n_1}}\bigl(X_2\cdot P^{(x)}_{t_{n_3}-t_{n_2}}(\cdots X_r)\bigr)\Bigr\rangle_{t_{n_1},x}.
-\]
-\end{proposition}
-
-\begin{proof}
-The proofs in \cite{Ku} use the product form of $\omega$, coassociativity, and the fact that the
-trace of $u$ over $V_\lambda\otimes V_\mu$ is $\sum\Tr_{V_\lambda}(u_1)\Tr_{V_\mu}(u_2)$. With the
-twist this becomes
-\[
-\sum\Tr_{V_\lambda}\bigl(u_1x^E\bigr)\Tr_{V_\mu}\bigl(u_2x^E\bigr)=\Tr_{V_\lambda\otimes V_\mu}\bigl(u\,x^E\bigr),
-\]
-which holds because $x^E$ is grouplike. Nothing else changes.
-\end{proof}
-
-\subsection{Observables and the classical process}
-For $u\in U_q(\gl_m)$ and $\mu\in\mathbb{GT}_m$ put
-\[
-O^x_u(\mu)=\frac{\Tr_{V_\mu}\bigl(u\,x_{[m]}^E\bigr)}{s_\mu(x_1,\dots,x_m)},\qquad x_{[m]}=(x_1,\dots,x_m),
-\]
-and for $m\le n$ let
-$\Lambda^x(\lambda,\mu)=s_\mu(x_1,\dots,x_m)\,s_{\lambda/\mu}(x_{m+1},\dots,x_n)/s_\lambda(x)$ for
-$\lambda\in\mathbb{GT}_n$, $\mu\in\mathbb{GT}_m$. Since $u\in U_q(\gl_m)$ commutes with $q^{E_{ll}}$
-for $l>m$, branching gives
-\begin{equation}\label{eq:obsbranch}
-\frac{\Tr_{V_\lambda}(u\,x^E)}{s_\lambda(x)}=\sum_{\mu\in\mathbb{GT}_m}\Lambda^x(\lambda,\mu)\,O^x_u(\mu),
-\end{equation}
-the analog of \cite[(24)]{Ku}. Let $Q^{(n)}_t$ be the kernel on $\mathbb{GT}_n$
-\[
-Q^{(n)}_t(\lambda,\tau)=e^{-t\,e_1(x)}\sum_\mu c_\mu(t)\,c^{\tau}_{\lambda\mu}\,\frac{s_\tau(x)}{s_\lambda(x)},
-\]
-which is stochastic because $s_\lambda(x)\,e^{t\,e_1(x)}=\sum_{\tau}\bigl(\sum_\mu c_\mu(t)c^\tau_{\lambda\mu}\bigr)s_\tau(x)$.
-
-\begin{proposition}\label{prop:k1center}
-\textup{(1)} $\langle u\rangle_{t,x}=\E\bigl[O^x_u(\lambda(t))\bigr]$, where $\lambda(t)$ has the law
-$e^{-t\,e_1(x)}c_\lambda(t)\,s_\lambda(x)$, the Schur measure with specializations $x$ and Plancherel
-of parameter $t$. \textup{(2)} $Q^{(n)}_t\,O^x_u=O^x_{P^{(x)}_tu}$ for $u\in\Uq$. \textup{(3)} For the
-discrete-time walk, $\psi_N(\widehat C^{(m)})$ at $k=1$ is $H_N(m)/e_1^N$ of
-Remark~\ref{rem:duality} with $t=p$, the first moment of the level $m$ of the Schur process.
-\end{proposition}
-
-\begin{proof}
-\textup{(1)} is the definition. For \textup{(2)}, as in \cite[Proposition~5.1]{Ku},
-$\Tr_{V_\lambda\otimes V_\mu}(u\,x^E)=\sum_\tau c^\tau_{\lambda\mu}\Tr_{V_\tau}(u\,x^E)$ gives
-$\langle P^{(x)}_tu\rangle$ in the state attached to $V_\lambda$ equal to
-$\sum_\tau Q^{(n)}_t(\lambda,\tau)O^x_u(\tau)$. \textup{(3)} is Theorem~\ref{thm:chain} at $t=p$,
-where the second product in $B^{(m)}_j$ is $1$.
-\end{proof}
-
-\begin{theorem}[Space-like paths]\label{thm:k1}
-Let $(\lambda^{(1)}(t),\dots,\lambda^{(n)}(t))_{t\ge0}$ be a Markov process on Gelfand--Tsetlin
-patterns with the following properties.
-\begin{itemize}
-\item[(H1)] For each $m$ the level $\lambda^{(m)}$ is Markov in its own filtration and with respect
-to the filtration of the levels $m'\ge m$, with semigroup $Q^{(m)}_t$ \textup{(}defined with
-$x_1,\dots,x_m$\textup{)}.
-\item[(H2)] At each fixed time, for $M\le N$,
-$\mathbb P\bigl(\lambda^{(M)}(t)=\mu\mid\lambda^{(N)}(t)=\lambda\bigr)=\Lambda^x(\lambda,\mu)$, and
-given $\lambda^{(N)}(t)$ the level $\lambda^{(M)}(t)$ is independent of the levels $N'\ge N$ at times
-$\le t$.
-\item[(H3)] $\lambda^{(n)}(0)$ is the empty pattern, so that $\lambda^{(n)}(t)$ has the law in
-Proposition~\ref{prop:k1center}\textup{(1)}.
-\end{itemize}
-Let $N_1\ge\dots\ge N_r$, $t_1\le\dots\le t_r$, $Z_j\in Z(U_q(\gl_{N_j}))$ for $j<r$ and
-$Y\in U_q(\gl_{N_r})$. Then
-\[
-\omega\bigl(j_{t_1}(Z_1)\cdots j_{t_{r-1}}(Z_{r-1})\,j_{t_r}(Y)\bigr)
-=\E\Bigl[O^x_{Z_1}\bigl(\lambda^{(N_1)}(t_1)\bigr)\cdots O^x_{Z_{r-1}}\bigl(\lambda^{(N_{r-1})}(t_{r-1})\bigr)\,O^x_{Y}\bigl(\lambda^{(N_r)}(t_r)\bigr)\Bigr].
-\]
-\end{theorem}
-
-\begin{proof}
-The proof of \cite[Theorem~5.2]{Ku} applies with three substitutions: $\dim\lambda$ is replaced by
-$s_\lambda(x)$, the kernel $\Lambda$ by $\Lambda^x$, and \cite[(21), (22), (24)]{Ku} by (H1), (H2) and
-\eqref{eq:obsbranch}. The left side is rewritten by Proposition~\ref{prop:k1walk}. The induction on
-$r$ uses, for a central $Z_r$ and any $Y'$, that
-$\Tr_{V_\mu}(Z_r\,Y'\,x^E)=\chi_\mu(Z_r)\Tr_{V_\mu}(Y'\,x^E)$, so that
-$O^x_{Z_rY'}=O^x_{Z_r}\cdot O^x_{Y'}$ on $\mathbb{GT}_{N_r}$; then Proposition~\ref{prop:k1center}(2)
-for the level $N_r$ and \eqref{eq:obsbranch} to descend to the level $N_{r+1}$.
-\end{proof}
-
-\begin{remark}
-For $x=(1,\dots,1)$ the process of \cite[Section~5.1]{Ku} satisfies (H1)--(H3). For general $x$ the
-natural candidate is the same push-block dynamics in which the particles of level $m$ jump at rate
-$x_m$, whose fixed-time laws are Schur processes with specialization $x$. That this process
-satisfies (H1) and (H2) is expected from the literature on Schur dynamics but was not checked
-against a source, so Theorem~\ref{thm:k1} is stated conditionally on (H1)--(H3). The order
-$N_1\ge\dots\ge N_r$, $t_1\le\dots\le t_r$ is the space-like condition; along time-like paths the
-observables $j_{t_i}(Z_i)$ do not commute, and Theorem~\ref{thm:ku} is what replaces the
-preservation of the center in the computation of their mixed moments.
-\end{remark}
-
-\section{Moments and the spectral decomposition}\label{sec:moments}
-
-The element $\widehat C=\widehat C^{(n)}$ acts on $V_{\nu+(k-1)\rho_n}$ by $\sum_i p^{\,\nu_i}t^{\,n-i}$.
-By Proposition~\ref{prop:center} and Lemma~\ref{lem:markov},
-\begin{equation}\label{eq:dict}
-\E_N\Bigl[\Bigl(\sum_{i=1}^n p^{\,\nu_i}t^{\,n-i}\Bigr)^m\Bigr]=\psi_N\bigl(\widehat C^{\,m}\bigr)=\frac{\psi_0\bigl(P_x^N(\widehat C^{\,m})\bigr)}{e_1(x)^N}.
-\end{equation}
-As $k\to\infty$ the left side tends to $\E_N[p^{\,m\nu_n}]$ for the $q$-Whittaker measure.
-
-\subsection{The known contour formula}
-Taking the coefficient of $\tau^N$ in the formula of \cite{BC} for the specialization
-$\exp(\tau\cdot e_1)$ gives
-\begin{multline}\label{eq:contour}
-\E_N\Bigl[\Bigl(\sum_{i=1}^n p^{\,\nu_i}t^{\,n-i}\Bigr)^m\Bigr]
-=\frac{1}{(2\pi i)^m}\oint\!\cdots\!\oint
-\prod_{1\le A<B\le m}\frac{(t\cdot z_A-p\cdot z_B)(z_A-z_B)}{(z_A-p\cdot z_B)(t\cdot z_A-z_B)}\\
-\times\Bigl(1-\frac{(1-p)\cdot(z_1+\cdots+z_m)}{e_1(x)}\Bigr)^{N}
-\prod_{j=1}^m\Bigl(\prod_{i=1}^n\frac{t\cdot z_j-x_i}{z_j-x_i}\Bigr)\frac{dz_j}{(t-1)\cdot z_j},
-\end{multline}
-where the $z_j$ contour encloses $x_1,\dots,x_n$ and $p\cdot z_B$ for $B>j$, and excludes $0$ and
-$z_B/t$. This is a routine corollary of \cite{BC}. For $m=1$ the residue at $z=x_a$ is
-\begin{equation}\label{eq:res}
-\mathrm{Res}_a(N)=\prod_{j\ne a}\frac{t\cdot x_a-x_j}{x_a-x_j}\cdot\Bigl(1-\frac{(1-p)\cdot x_a}{e_1(x)}\Bigr)^{N}
-=\prod_{j\ne a}\frac{t\cdot x_a-x_j}{x_a-x_j}\cdot\Bigl(\frac{\lambda_a}{e_1(x)}\Bigr)^{N}.
-\end{equation}
-
-\subsection{First moments}
-By Theorem~\ref{thm:ku}, $P_x$ is triangular on $\Theta_1,\dots,\Theta_n$ with eigenvalues
-$\lambda_a$. Let $\widehat C=\sum_a Y_a$ be the decomposition into eigen-elements,
-$P_x(Y_a)=\lambda_a\cdot Y_a$, with $Y_a$ in the span of $\Theta_1,\dots,\Theta_a$. By \eqref{eq:dict},
-\begin{equation}\label{eq:spectral}
-\psi_N\bigl(\widehat C\bigr)=\sum_{a=1}^n\psi_0(Y_a)\cdot\Bigl(\frac{\lambda_a}{e_1(x)}\Bigr)^N .
-\end{equation}
-The factor $(\lambda_a/e_1)^N$ in \eqref{eq:res} is therefore explained by Theorem~\ref{thm:ku}
-alone, with no reference to Macdonald operators. Neither $P_x$ nor the $\lambda_a$ depend on $k$; the
-parameter $t$ enters only through the starting functional $\psi_0$.
-
-Theorem~\ref{thm:chain} below identifies the coefficients $\psi_0(Y_a)$ with the residue coefficients, for every rank.
-
-\begin{proposition}[Rank 2, derived]\label{prop:rank2}
-Let $n=2$ and assume \eqref{eq:phi0}. Then
-\[
-\psi_N\bigl(\widehat C\bigr)=\frac{t\cdot x_1-x_2}{x_1-x_2}\Bigl(\frac{\lambda_1}{e_1}\Bigr)^N+\frac{t\cdot x_2-x_1}{x_2-x_1}\Bigl(\frac{\lambda_2}{e_1}\Bigr)^N .
-\]
-\end{proposition}
-
-\begin{proof}
-$\psi_0(\widehat C)=1+t$ because $\widehat C$ is a scalar on $V$. Since $\Theta_1=q^{2E_{11}}$
-multiplies a vector of weight $(\mu_1,\mu_2)$ by $p^{\,\mu_1}$, $\psi_0(\Theta_1)$ is the ratio of
-$\varphi_0$ at $(p\cdot x_1,x_2)$ and at $(x_1,x_2)$, which telescopes to
-$(x_2-t\cdot x_1)/(x_2-p\cdot x_1)$. By Corollary~\ref{cor:rank2} the $\lambda_1$-component of
-$\widehat C$ is $\frac{p\cdot x_1-x_2}{x_1-x_2}\cdot\Theta_1$, with
-\[
-\frac{p\cdot x_1-x_2}{x_1-x_2}\cdot\frac{x_2-t\cdot x_1}{x_2-p\cdot x_1}=\frac{t\cdot x_1-x_2}{x_1-x_2},
-\]
-and the $\lambda_2$-component has $\psi_0$ equal to $1+t$ minus this, which is
-$(t\cdot x_2-x_1)/(x_2-x_1)$. Apply \eqref{eq:spectral}.
-\end{proof}
-
-So in rank $2$ the coefficient $(t\cdot x_1-x_2)/(x_1-x_2)$ factors as
-$(p\cdot x_1-x_2)/(x_1-x_2)$, which comes from the eigenvector of $P_x$ and does not involve $k$,
-times $\varphi_0(p\cdot x_1,x_2)/\varphi_0(x_1,x_2)$, which is the only place the intertwiner enters.
-The pole at $x_1=x_2$ is the collision of the two eigenvalues of $P_x$.
-
-\subsection{The starting functional and first moments on the chain}
-The next two statements use the following facts from \cite{EK} for each $U_q(\gl_m)$, $m\le n$,
-in the present conventions. Write $U^{(m)}=S^{(k-1)m}\C^m\otimes{\det}^{-(k-1)}$ and
-$\varphi_0^{(m)}=\prod_{i<j\le m}\prod_{s=1}^{k-1}(x_j-p^{\,s}x_i)$.
-\begin{itemize}
-\item[(EK1)] For an irreducible $U_q(\gl_m)$-module $L$ of highest weight $\mu'$, the space of
-intertwiners $L\to U^{(m)}\otimes L$ is one-dimensional if $\mu'=\mu+(k-1)\rho_m$ with $\mu$ dominant,
-and zero otherwise.
-\item[(EK2)] In the first case the trace of the $u_0$-component of the intertwiner against $x^E$ is a
-constant times $P_\mu(x_1,\dots,x_m;p,t)\cdot\varphi_0^{(m)}$.
-\item[(EK3)] $D^{(m)}P_\mu=\bigl(\sum_{i\le m}p^{\,\mu_i}t^{\,m-i}\bigr)P_\mu$ for the first Macdonald
-operator $D^{(m)}$ in $x_1,\dots,x_m$, for all dominant $\mu\in\Z^m$.
-\end{itemize}
-For $m=n$ and $\mu=\emptyset$, (EK2) is \eqref{eq:phi0}.
-
-\begin{lemma}[Transport of the Etingof--Kirillov facts]\label{lem:transport}
-\textup{(EK1)} and \textup{(EK2)} hold in the present conventions, up to the explicit form of
-$\varphi_0^{(m)}$ for $m\ge4$ discussed below.
-\end{lemma}
-
-\begin{proof}
-Let $\Delta^{\mathrm{op}}$ be the opposite coproduct. If $b$ denotes the flip of tensor factors, then
-$\Phi\mapsto b\circ\Phi$ is a bijection between intertwiners $L\to U\otimes L$ for $\Delta$ and
-intertwiners $L\to L\otimes U$ for $\Delta^{\mathrm{op}}$, and it does not change the
-$u_0$-component $\Phi_0$, hence not the trace function. The coproduct of \cite[Section~3.1]{We} is
-$\Delta(E_i)=E_i\otimes q^{\alpha_i}+1\otimes E_i$, $\Delta(F_i)=F_i\otimes 1+q^{-\alpha_i}\otimes F_i$,
-which is $\Delta^{\mathrm{op}}$ for the coproduct of Section~\ref{sec:ku}, with the same algebra
-relations, and the intertwiners there are of the form $V_\lambda\to V_\lambda\otimes U_k$. So the
-present setting is that of \cite[Section~3.5]{We} after the flip: \textup{(EK1)} is
-\cite[Theorem~3.11(1)]{We} and the statement $\varphi_\mu=P_\mu\cdot\varphi_0$ in \textup{(EK2)} is
-\cite[Theorem~3.11(2)]{We}, both quoted there from \cite{EK}; the Macdonald polynomial
-$P_\lambda(q,q^k)$ of \cite{We} is $P_\lambda(x;p,t)$ here.
-
-It remains to identify $\varphi_0^{(m)}$, the trace function for $\mu=\emptyset$. By
-\cite[Proposition~1.4]{Su} it is, up to a monomial and in the conventions of that paper,
-$\prod_{s=1}^{k-1}\prod_{i<j}(x_i-p^{\,s}x_j)$. Any two of the conventions in use differ by the flip
-above, which does not change trace functions, and possibly by the Hopf algebra isomorphism
-\begin{gather*}
-\tau\colon(\Uq,\Delta)\to(\Uq,\Delta^{\mathrm{op}}),\\
-\tau(E_{i,i+1})=E_{n-i+1,n-i},\qquad \tau(E_{i+1,i})=E_{n-i,n-i+1},\qquad \tau(q^{E_{ii}})=q^{E_{n+1-i,n+1-i}},
-\end{gather*}
-which preserves the isomorphism class of every $V_\lambda$ and reverses the order of the variables
-in a trace function. So in the present conventions $\varphi_0^{(m)}$ is one of the two products
-$\prod_s\prod_{i<j}(x_i-p^{\,s}x_j)$, $\prod_s\prod_{i<j}(x_j-p^{\,s}x_i)$, the same one for every
-$m$. The computation for $m=2,3$ in Section~\ref{sec:numerics} shows it is the second. The words
-``the same one for every $m$'' rest on the conventions of \cite{Su} being uniform in the rank, which
-was not checked against the source; this is why the lemma is stated with a reservation.
-\end{proof}
-
-
-\begin{proposition}[Starting functional on the chain]\label{prop:start}
-Assume \textup{(EK1)--(EK3)}. For $z$ in the center of $U_q(\gl_m)$, acting on the module of highest
-weight $\mu+(k-1)\rho_m$ by $\chi_\mu(z)$, let $D_z$ be an operator in $x_1,\dots,x_m$ with
-$D_zP_\mu=\chi_\mu(z)P_\mu$. Then for all $N$
-\[
-\Psi_N(z)=\varphi_0^{(m)}\cdot D_z\Bigl[\frac{\Psi_N(1)}{\varphi_0^{(m)}}\Bigr].
-\]
-In particular, with $g_m=\varphi_0^{(n)}/\varphi_0^{(m)}=\prod_{i<l,\ l>m}\prod_{s}(x_l-p^{\,s}x_i)$,
-\begin{equation}\label{eq:start}
-\psi_0\bigl(\widehat C^{(m)}\bigr)=\frac{D^{(m)}g_m}{g_m}=\sum_{j=1}^{m}B^{(m)}_j,\qquad
-B^{(m)}_j:=\prod_{\substack{l\le m\\ l\ne j}}\frac{t\cdot x_j-x_l}{x_j-x_l}\ \prod_{l>m}\frac{x_l-t\cdot x_j}{x_l-p\cdot x_j}.
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-This is the restriction argument of \cite[Proposition~4.2]{Su}, applied along the chain. Decompose
-$W_N$ into the joint isotypic components of $U_q(\gl_n)\supset U_q(\gl_{n-1})\supset\cdots\supset
-U_q(\gl_m)$. Each such component is isotypic for $U_q(\gl_m)$ and is a joint eigenspace of
-$q^{E_{ll}}$ for $l>m$; write it as $L\otimes M$ with $L$ irreducible for $U_q(\gl_m)$ and $M$ a
-multiplicity space, and let $\pi$ be the projection onto it. The projections $\pi$ commute with
-$U_q(\gl_m)$, since they are built from central elements of the larger algebras of the chain. In $U$,
-the vectors of weight zero for $q^{E_{ll}}$, $l>m$, form a copy of $U^{(m)}$ containing $u_0$, and the
-projection $\pi_U$ onto it commutes with $U_q(\gl_m)$. Hence
-$(\pi_U\otimes\pi)\circ(\Phi\otimes 1)\circ\pi$ is a $U_q(\gl_m)$-intertwiner
-$L\otimes M\to U^{(m)}\otimes L\otimes M$. By \textup{(EK1)} it is zero unless the highest weight of $L$
-is $\mu+(k-1)\rho_m$, and then it is $\Phi^{(m)}_\mu\otimes T$ for the intertwiner $\Phi^{(m)}_\mu$ of
-$U_q(\gl_m)$ and some $T\in\End(M)$. Taking $u_0$-components and traces, and using \textup{(EK2)},
-\[
-\Psi_N(z)=\sum_{\pi}\chi_{\mu(\pi)}(z)\cdot c_\pi\cdot P_{\mu(\pi)}(x_1,\dots,x_m)\,\varphi_0^{(m)}\cdot x_{m+1}^{e_{m+1}(\pi)}\cdots x_n^{e_n(\pi)},
-\]
-and $\Psi_N(1)$ is the same sum without the factor $\chi$. Since $D_z$ acts only on
-$x_1,\dots,x_m$ and $D_zP_\mu=\chi_\mu(z)P_\mu$, the first formula follows. For $N=0$ we have
-$\Psi_0(1)=c\cdot\varphi_0^{(n)}$, and $\widehat C^{(m)}$ acts on the module of highest weight
-$\mu+(k-1)\rho_m$ by $\sum_ip^{\,\mu_i}t^{\,m-i}$, so $D_z=D^{(m)}$ by \textup{(EK3)}. The shift
-$x_j\mapsto p\cdot x_j$, $j\le m$, changes only the factors of $g_m$ with $i=j$, by the ratio
-$\prod_{l>m}(x_l-t\cdot x_j)/(x_l-p\cdot x_j)$.
-\end{proof}
+\subsection{Moments of the Etingof--Kirillov functional}\label{sec:mainmoments}
+Put $\widehat C=\widehat C^{(n)}$, and for $\mu\in\Z^n_{\ge0}$ put $\lambda_\mu=\sum_a x_a\,p^{\,\mu_a}$; for
+$\mu=\varepsilon_j$ this is the eigenvalue $\lambda_j$ of Theorem~\ref{thm:ku}.
 
 \begin{theorem}[First moments on the chain]\label{thm:chain}
-Assume \textup{(EK1)--(EK3)}. For all $N\ge0$ and $1\le m\le n$,
+Assume the facts \textup{(EK1)--(EK3)} of Section~\ref{sec:EK}, and put
+\[
+B^{(r)}_j=\prod_{\substack{l\le r\\ l\ne j}}\frac{t\cdot x_j-x_l}{x_j-x_l}\ \prod_{l>r}\frac{x_l-t\cdot x_j}{x_l-p\cdot x_j},\qquad 1\le j\le r .
+\]
+Then for all $N\ge0$ and $1\le r\le n$,
 \begin{equation}\label{eq:chain}
-\psi_N\bigl(\widehat C^{(m)}\bigr)=\sum_{j=1}^{m}B^{(m)}_j\cdot\Bigl(\frac{\lambda_j}{e_1(x)}\Bigr)^{N}.
+\psi_N\bigl(\widehat C^{(r)}\bigr)=\sum_{j=1}^{r}B^{(r)}_j\cdot\Bigl(\frac{\lambda_j}{e_1(x)}\Bigr)^{N}.
 \end{equation}
-Equivalently, for $t\ne1$ and $x_1,\dots,x_m$ distinct,
+Equivalently, for $t\ne1$ and $x_1,\dots,x_r$ distinct,
 \begin{equation}\label{eq:chaincontour}
-\psi_N\bigl(\widehat C^{(m)}\bigr)=\frac{1}{2\pi i}\oint
+\psi_N\bigl(\widehat C^{(r)}\bigr)=\frac{1}{2\pi i}\oint
 \Bigl(1-\frac{(1-p)\cdot z}{e_1(x)}\Bigr)^{N}\;
-\prod_{l=1}^{m}\frac{t\cdot z-x_l}{z-x_l}\;
-\prod_{l=m+1}^{n}\frac{x_l-t\cdot z}{x_l-p\cdot z}\;
+\prod_{l=1}^{r}\frac{t\cdot z-x_l}{z-x_l}\;
+\prod_{l=r+1}^{n}\frac{x_l-t\cdot z}{x_l-p\cdot z}\;
 \frac{dz}{(t-1)\cdot z},
 \end{equation}
-where the contour encloses $x_1,\dots,x_m$ and excludes $0$ and the points $x_l/p$, $l>m$. For
-$m=n$ the second product is empty and this is the first-moment formula, the case $m=1$ of
-\eqref{eq:contour}:
-\[
-\E_N\Bigl[\sum_{i=1}^np^{\,\nu_i}t^{\,n-i}\Bigr]=\frac{1}{2\pi i}\oint
-\Bigl(1-\frac{(1-p)\cdot z}{e_1(x)}\Bigr)^{N}\prod_{l=1}^{n}\frac{t\cdot z-x_l}{z-x_l}\,\frac{dz}{(t-1)\cdot z}.
-\]
+where the contour encloses $x_1,\dots,x_r$ and excludes $0$ and the points $x_l/p$, $l>r$. For
+$r=n$ the second product is empty, and \eqref{eq:chaincontour} is the first-moment case of the contour
+formula \eqref{eq:contour}.
 \end{theorem}
 
-\begin{proof}
-Let $G_N(m)=e_1^N\,\psi_N(\widehat C^{(m)})$, $G_N(0)=0$. By Lemma~\ref{lem:markov} and
-\eqref{eq:kuhat},
-\[
-G_{N+1}(m)=e_1\cdot G_N(m)-(1-p)\sum_{r=1}^{m}p^{\,m-r}x_r\cdot\bigl(G_N(r)-G_N(r-1)\bigr).
-\]
-For $N=0$, \eqref{eq:chain} is \eqref{eq:start}. Put $B^{(r)}_j=0$ for $r<j$. Since
-$\lambda_j=e_1-(1-p)\cdot x_j$, the induction step from $N$ to $N+1$ is the identity
-\begin{equation}\label{eq:rat}
-x_j\cdot B^{(m)}_j=\sum_{r=j}^{m}p^{\,m-r}x_r\cdot\bigl(B^{(r)}_j-B^{(r-1)}_j\bigr),\qquad 1\le j\le m\le n .
-\end{equation}
-Denote the right side by $S_m$. Then $S_j=x_j\cdot B^{(j)}_j$ and
-$S_m=x_m\cdot(B^{(m)}_j-B^{(m-1)}_j)+p\cdot S_{m-1}$. If $S_{m-1}=x_j\cdot B^{(m-1)}_j$, then
-$S_m=x_j\cdot B^{(m)}_j$ is equivalent to
-$(x_m-x_j)\cdot B^{(m)}_j=(x_m-p\cdot x_j)\cdot B^{(m-1)}_j$. This holds because passing from
-$B^{(m-1)}_j$ to $B^{(m)}_j$ replaces the factor $(x_m-t\cdot x_j)/(x_m-p\cdot x_j)$ by
-$(t\cdot x_j-x_m)/(x_j-x_m)=(x_m-t\cdot x_j)/(x_m-x_j)$.
-
-For \eqref{eq:chaincontour}: the integrand has simple poles at $z=x_j$, $j\le m$, inside the contour.
-At $z=x_j$ the factor $(t\cdot z-x_j)/((t-1)\cdot z)$ has value $1$, the remaining factors of the
-first product give $\prod_{l\le m,\,l\ne j}(t\cdot x_j-x_l)/(x_j-x_l)$, and the second product gives
-$\prod_{l>m}(x_l-t\cdot x_j)/(x_l-p\cdot x_j)$. So the residue is $B^{(m)}_j\cdot(\lambda_j/e_1)^N$.
-\end{proof}
-
-\begin{corollary}\label{cor:res}
-If the $x_a$ are distinct, then $\psi_0(Y_a)=\prod_{j\ne a}(t\cdot x_a-x_j)/(x_a-x_j)$ in
-\eqref{eq:spectral}: the $a$-th eigen-component of $\psi_N(\widehat C)$ is the residue
-\eqref{eq:res}.
-\end{corollary}
-
-\begin{remark}
-The proof of Theorem~\ref{thm:chain} uses the quantum group only through Theorem~\ref{thm:ku},
-Lemma~\ref{lem:markov} and the value of the starting functional; the Macdonald operator is applied
-to $g_m$ once, at $N=0$, and never to $e_1^N$. By Proposition~\ref{prop:start} for general $N$ one
-also has $G_N(m)=D^{(m)}(e_1^N g_m)/g_m$, so \eqref{eq:chain} can be checked independently. For
-$m<n$ and $k\ge2$ the numbers $B^{(m)}_j$ are not the residue coefficients of the level-$m$ Macdonald
-measure; compare Remark~\ref{rem:duality}.
-\end{remark}
-
-\begin{remark}\label{rem:duality}
-Let $D^{(m)}$ be the first Macdonald operator with parameters $(p,t)$ in the variables
-$x_1,\dots,x_m$, let $D^{(0)}=0$, and let $H_N(m)=D^{(m)}e_1(x)^N$; by \cite{BC}, $H_N(m)/e_1^N$ is the
-first moment of the level $m$ of the Macdonald process built on $x_1,\dots,x_m$. The elementary identity
-$[D^{(m)},e_1]=(p-1)\sum_{b\le m}t^{\,m-b}x_b\cdot(D^{(b)}-D^{(b-1)})$ gives the closed system
-\begin{equation}\label{eq:dualt}
-H_{N+1}(m)=e_1(x)\cdot H_N(m)-(1-p)\sum_{b=1}^{m}t^{\,m-b}\,x_b\cdot\bigl(H_N(b)-H_N(b-1)\bigr).
-\end{equation}
-For $t=0$ it is the duality of $q$-TASEP with the $q$-boson process for one dual particle
-\cite[Lemma~6.1]{BC2}, and for $t=p$ it has the coefficients of \eqref{eq:kuhat}. So Theorem~\ref{thm:ku} is
-the $t=p$ member of this family, not the duality. For $k=1$, $\Psi_N(\widehat C^{(m)})=H_N(m)$; for $k\ge2$
-the two differ, since they satisfy the systems with $t=p$ and $t=p^k$ respectively.
-\end{remark}
-
-\subsection{Arbitrary moments: the spectrum of the Markov operator}\label{sec:arbitrary}
-Already in degree two the walk leaves the Gelfand--Tsetlin subalgebra.
-
-\begin{observation}[Rank 3]\label{obs:rank3}
-For $n=3$, the images under $P_x$ of $C^{(3)}C^{(2)}$, $C^{(3)}C^{(1)}$, $(C^{(2)})^2$,
-$C^{(2)}C^{(1)}$, $(C^{(1)})^2$ commute with $C^{(2)}$ and $C^{(1)}$. But $P_x\bigl((C^{(3)})^2\bigr)$
-does not commute with $C^{(2)}$, although it commutes with the Cartan and with $C^{(1)}$. So it is
-not in the Gelfand--Tsetlin subalgebra.
-\end{observation}
-
-For $a\in\Uq$ let $T(a)=(\id\otimes\rho)\Delta(a)$, an $n\times n$ matrix with entries in $\Uq$, so that
-$T(ab)=T(a)T(b)$ and $P_x(a)=\sum_ix_i\,T(a)_{ii}$. Theorem~\ref{thm:ku} says that the diagonal entries of
-$T(C^{(n)})-C^{(n)}\cdot 1$ are $(p-1)\cdot\Theta_i$. Write $T(C^{(n)})=C^{(n)}\cdot1+(p-1)\cdot\symbf{\Theta}$.
-Since $C^{(n)}$ is central,
-\begin{equation}\label{eq:binom}
-P_x\bigl((C^{(n)})^m\bigr)=\sum_{k=0}^{m}\binom mk(p-1)^k\cdot(C^{(n)})^{m-k}\cdot\tr\bigl(x^E\,\symbf{\Theta}^k\bigr),
-\end{equation}
-where the matrix power is taken in $\Uq$ and $\tr(x^EM)=\sum_ix_iM_{ii}$. Write
-$\chi_x(\nu)=\sum_ax_a\,q^{\nu_a}$ for $\nu\in\Z^n$.
-
-\begin{proposition}[Triangularity]\label{prop:tri}
-Let $e\in U^+_\beta$, $f\in U^-_{-\beta}$ and $\lambda\in\Z^n$, where $U^\pm_{\pm\beta}$ are the weight
-spaces of the subalgebras generated by the $E_{i,i+1}$ and by the $E_{i+1,i}$. Then
-\[
-P_x\bigl(e\,L^\lambda f\bigr)=\chi_x(\lambda-\beta)\cdot e\,L^\lambda f+r,\qquad
-r\in\bigoplus_{0<\gamma\le\beta}U^+_{\beta-\gamma}\,L^{\lambda+\gamma}\,U^-_{-(\beta-\gamma)},
-\]
-and the same holds for $f\,L^\lambda e$. In particular $P_x$ preserves $\lambda+\beta$ and is triangular with
-respect to $\beta$.
-\end{proposition}
-
-\begin{proof}
-\begin{sloppypar}
-From the coproduct on generators, $\Delta(U^+_\beta)\subset\bigoplus_{\gamma}U^+_{\beta-\gamma}K_\gamma\otimes
-U^+_\gamma$ and $\Delta(U^-_{-\beta})\subset\bigoplus_{\gamma'}U^-_{-(\beta-\gamma')}\otimes
-U^-_{-\gamma'}K^{-1}_{\beta-\gamma'}$, where $K_\gamma=L^\gamma$; the components with $\gamma=0$ and
-$\gamma'=0$ are $e\otimes1$ and $f\otimes K_\beta^{-1}$. The trace against the diagonal matrix $x^E$ vanishes
-on elements of nonzero weight, so only the terms with $\gamma=\gamma'$ contribute to $P_x$. For
-$\gamma=0$ the first factor is $e\,L^\lambda f$ and the second is $L^\lambda K_\beta^{-1}$, whose trace
-against $x^E$ is $\chi_x(\lambda-\beta)$. For $\gamma>0$ the first factor lies in
-$U^+_{\beta-\gamma}K_\gamma L^\lambda U^-_{-(\beta-\gamma)}$.
-\end{sloppypar}
-\end{proof}
-
-Proposition~\ref{prop:tri} does not by itself determine which eigenvalues occur for a power of the
-Casimir. For that we use the matrix $\ell=(\rho\otimes\id)(R_{21}R_{12})$ and the conventions of
-Appendix~\ref{sec:mirror}, where the state is on the first tensor factor and
-$T(a)=(\rho\otimes\id)\Delta(a)$. In these conventions $C_1$ is the Casimir element of all of $\Uq$; it
-corresponds to $\widehat C$ under the reversal described there. We write $(C_1)^m$ for its $m$-th power, which
-should not be confused with the Casimir elements $C^{(m)}$ of the chain. Let $\mathcal O_m\subset\Uq$ be the span of all products
-$\ell_{a_1b_1}\cdots\ell_{a_mb_m}$; it is finite-dimensional.
-
-\begin{lemma}[Coaction]\label{lem:coaction}
-In the conventions of Appendix~\ref{sec:mirror}, the $(i,j)$ entry of $T(\ell_{ab})$ is
-\begin{multline*}
-\delta_{ij}\,q^{\delta_{ia}+\delta_{ib}}\,\ell_{ab}
-+\delta_{ib}\,[j>b]\,q^{\delta_{ia}}(q-q^{-1})\,\ell_{aj}\\
-+\delta_{ja}\,[i>a]\,q^{\delta_{bj}}(q-q^{-1})\,\ell_{ib}
-+\delta_{ab}\,[i>a]\,[j>a]\,(q-q^{-1})^2\,\ell_{ij}.
-\end{multline*}
-\end{lemma}
-
-\begin{proof}
-By $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$, applying $\rho$ in the second slot gives
-$T(\ell)=R^{VV}_{21}\,\ell_{13}\,R^{VV}_{12}$ with
-$R^{VV}=\sum_{u,v}q^{\delta_{uv}}e_{uu}\otimes e_{vv}+(q-q^{-1})\sum_{u>v}e_{uv}\otimes e_{vu}$. The four
-terms come from the diagonal and off-diagonal parts of the two numerical matrices. 
-%The formula was also checked numerically for $n=3$ in all $81$ cases, to $10^{-14}$ (script \texttt{coaction\_check.py}).
-\end{proof}
-
-\begin{theorem}[Spectrum on $\mathcal O_m$]\label{thm:spectrum}
-In the conventions of Appendix~\ref{sec:mirror}:
+\begin{theorem}\label{thm:moments}
+Let $m\ge1$.
 \begin{enumerate}
-\item $P(\mathcal O_m)\subset\mathcal O_m$.
-\item For a product $M=\ell_{a_1b_1}\cdots\ell_{a_mb_m}$ put $S(M)=\sum_r(a_r+b_r)$ and
-$\nu(M)=\sum_r(\varepsilon_{a_r}+\varepsilon_{b_r})$. Then $P(M)-\chi_x(\nu(M))\cdot M$ is a combination of
-products $M'$ of $m$ entries with $S(M')>S(M)$.
-\item Every eigenvalue of $P$ on the weight-zero part of $\mathcal O_m$ is of the form
-$\lambda_\mu=\sum_ax_a\,p^{\,\mu_a}$ with $\mu\in\Z^n_{\ge0}$, $|\mu|=m$.
-\item $(C_1)^m\in\mathcal O_m$. Hence for every linear functional $\psi$ on $\Uq$ and every $m$,
+\item For every twist $x$, every eigenvalue of $P_x$ on the cyclic subspace generated by $\widehat C^{\,m}$
+is of the form $\lambda_\mu$ with $|\mu|=m$.
+\item If the numbers $\lambda_\mu$ with $|\mu|=m$ are pairwise distinct, then there are elements
+$c_\mu\in\Uq$, not depending on $k$, with
 \[
-\psi\bigl(P^N((C_1)^m)\bigr)=\sum_{|\mu|=m}c_\mu(N)\cdot\lambda_\mu^{\,N},
+\widehat C^{\,m}=\sum_{|\mu|=m}c_\mu,\qquad P_x(c_\mu)=\lambda_\mu\cdot c_\mu .
 \]
-where the $c_\mu$ are polynomials in $N$; they are constants if $P$ is diagonalizable on the cyclic
-subspace of $(C_1)^m$.
+Consequently, for every $k\ge1$ and $N\ge0$,
+\[
+\psi_N\bigl(\widehat C^{\,m}\bigr)=\sum_{|\mu|=m}\psi_0(c_\mu)\cdot\Bigl(\frac{\lambda_\mu}{e_1(x)}\Bigr)^{N},
+\]
+so the parameter $t$ enters only through the numbers $\psi_0(c_\mu)$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
-Since $T$ is multiplicative, $P(M)=\sum_ix_i\sum T(\ell_{a_1b_1})_{i i_1}T(\ell_{a_2b_2})_{i_1i_2}\cdots
-T(\ell_{a_mb_m})_{i_{m-1}i}$, and by Lemma~\ref{lem:coaction} each factor is a combination of entries of
-$\ell$. This gives (1). In Lemma~\ref{lem:coaction} the first term keeps $\ell_{ab}$ and requires $i=j$;
-each of the other three terms replaces $\ell_{ab}$ by an entry whose row index or column index is
-strictly larger and the other one not smaller. So the terms of $P(M)$ in which every factor is of the
-first kind have all intermediate indices equal to $i$ and add up to
-$\sum_ix_i\prod_rq^{\delta_{ia_r}+\delta_{ib_r}}\cdot M=\chi_x(\nu(M))\cdot M$, and every other term has
-larger $S$. This gives (2). Let $F_s$ be the span of the products with $S\ge s$. By (2), $P$ preserves
-each $F_s$ and acts on $F_s/F_{s+1}$ diagonalizably, the classes of the products with $S=s$ being
-eigenvectors or zero; so every eigenvalue of $P$ on $\mathcal O_m$ is some $\chi_x(\nu(M))$. $P$ commutes
-with the adjoint action of the torus, and $\ell_{ab}$ has weight $\pm(\varepsilon_a-\varepsilon_b)$ with a
-fixed sign, so on the weight-zero part only products with $\sum_r\varepsilon_{a_r}=\sum_r\varepsilon_{b_r}$
-occur, for which $\nu(M)=2\mu$ with $\mu=\sum_r\varepsilon_{a_r}$. This gives (3). Finally
-$C=\sum_kp^{\,n-k}\ell_{kk}$ by Step~4 of the proof in Appendix~\ref{sec:mirror}, which gives (4).
-\end{proof}
-
-\begin{corollary}[Arbitrary moments]\label{cor:arbitrary}
-For every $n$, $m$ and $k$, the $N$-dependence of the moment $\psi_N(\widehat C^{\,m})$ of the
-Etingof--Kirillov functional is a combination of the sequences $N^j(\lambda_\mu/e_1)^N$, $|\mu|=m$. The
-numbers $\lambda_\mu$ are the values of $e_1-(1-p)(z_1+\dots+z_m)$ at the residue points of
-\eqref{eq:contour} that have a string $x_a,p\cdot x_a,\dots,p^{\,\mu_a-1}x_a$ at each $x_a$. If the
-$\lambda_\mu$ are distinct, then, by comparison with \eqref{eq:contour} for all $N$, the coefficient of
-$(\lambda_\mu/e_1)^N$ is the sum of the residues at the points with string lengths $\mu$, and no powers of
-$N$ occur. The absence of powers of $N$ also follows without the contour formula, and for every
-functional, from Theorem~\ref{thm:diag}.
-\end{corollary}
-
-\begin{remark}
-The set $\{\lambda_\mu\}$ is symmetric in the $x_a$, and the two conventions are exchanged by reversing the
-order of the indices and of the tensor factors, so (3) and (4) also hold for the operator $P_x$ and the
-element $C^{(n)}$ of Section~\ref{sec:ku}. The eigenvalues do not depend on $k$ or on the functional. Diagonalizability
-of $P$ on the cyclic subspace of $(C_1)^m$ does not follow from the proof of Theorem~\ref{thm:spectrum}: several
-products $M$ have the same $\mu$, so each $\lambda_\mu$ is a repeated diagonal entry of a triangular matrix.
-It is proved by a different argument in Theorem~\ref{thm:diag} below, under a condition on $x$ that cannot
-be dropped. One thing is not proved: residue points with
-the same string lengths share an eigenvalue, so this method identifies only sums of residues; the
-individual residues, and with them the cross factor of \eqref{eq:contour}, are not derived.
-\end{remark}
-
-\subsection{Diagonalizability}\label{sec:diag}
-The conventions are those of Appendix~\ref{sec:mirror}, with $r_{jk}$, $r'_{kj}$ as in Step~2 of the proof
-there. For a finite-dimensional module $W$ with representation $\rho_W$ put
-\[
-\ell^W=(\rho_W\otimes\id)(R_{21}R_{12})\in\End(W)\otimes\Uq,\qquad
-I_W(\varphi)=(\varphi\otimes\id)(\ell^W)\quad(\varphi\in\End(W)^*),
-\]
-and define $B_W\colon\End(W)\to\End(W)$ by
-\begin{equation}\label{eq:BW}
-B_W(Y)=\sum_{j=1}^{n}x_j\sum_{k\le j}\rho_W(r_{jk})\cdot Y\cdot\rho_W(r'_{kj}).
-\end{equation}
-Let $W[\mu]$ be the weight spaces of $W$ and $\End(W)_0=\bigoplus_\mu\End(W[\mu])$ the commutant of the
-torus. Let $K=\prod_kL_k^{2(n-k)}$, a grouplike element with $\rho(K)=\sum_kp^{\,n-k}e_{kk}$.
-
-\begin{lemma}\label{lem:transfer}
-\begin{enumerate}
-\item $P\bigl(I_W(\varphi)\bigr)=I_W(\varphi\circ B_W)$ for every $W$ and $\varphi$.
-\item For $W=(\C^n)^{\otimes m}$ and $\varphi_K(Y)=\Tr_W\bigl(\rho_W(K)\,Y\bigr)$ we have $(C_1)^m=I_W(\varphi_K)$.
-\item $B_W$ preserves $\End(W)_0$, and for $Y\in\End(W[\mu])$,
-\[
-B_W(Y)-\chi_x(2\mu)\cdot Y\in\bigoplus_{k<j}\End\bigl(W[\mu+\varepsilon_k-\varepsilon_j]\bigr).
-\]
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(1) Apply $\rho_W\otimes\rho\otimes\id$ to $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$. The
-middle factors give $\ell^W_{13}$. The outer factors are $(\rho_W\otimes\rho)(R_{21})=\sum_{j\ge k}
-\rho_W(r_{jk})\otimes e_{jk}$ and $(\rho_W\otimes\rho)(R_{12})=\sum_{k\le j}\rho_W(r'_{kj})\otimes e_{kj}$, by
-(F1). Taking the trace against $x^h$ in the second slot gives $(\id\otimes P)(\ell^W)=(B_W\otimes\id)(\ell^W)$,
-and applying $\varphi$ gives the claim.
-
-(2) Write $W=\C^n\otimes W'$ with $W'=(\C^n)^{\otimes(m-1)}$. From $(\Delta\otimes\id)(R)=R_{13}R_{23}$ and
-$(\id\otimes\Delta)(R)=R_{13}R_{12}$ we get $\ell^W=R_{32}R_{31}R_{13}R_{23}$, with slots $\C^n$, $W'$, $\Uq$.
-The trace of $R_{31}R_{13}$ against $\rho(K)$ in the first slot is $\sum_kp^{\,n-k}\ell_{kk}=C$, by Step~4 of
-the proof in Appendix~\ref{sec:mirror}. Since $C$ is central it commutes with the third legs of $R_{32}$ and
-$R_{23}$, so the trace of $\ell^W$ against $\rho(K)$ in the first slot is $(1\otimes C)\cdot\ell^{W'}$.
-Since $K$ is grouplike, $\rho_W(K)=\rho(K)\otimes\rho_{W'}(K)$, so
-$I_W(\varphi_K)=C\cdot I_{W'}(\varphi_K)$, and the claim follows by induction on $m$.
-
-(3) $r'_{kj}$ has weight $\varepsilon_j-\varepsilon_k$ and $r_{jk}$ has weight $\varepsilon_k-\varepsilon_j$.
-For $Y\in\End(W[\mu])$ the term $r_{jk}\,Y\,r'_{kj}$ vanishes off $W[\mu+\varepsilon_k-\varepsilon_j]$ and maps
-this space to itself. For $k=j$ we have $r_{jj}=r'_{jj}=L_j$, and $L_jYL_j=q^{2\mu_j}\cdot Y$.
-\end{proof}
-
-For $W=(\C^n)^{\otimes m}$ the weights are the $\mu\in\Z^n_{\ge0}$ with $|\mu|=m$, and
-$\chi_x(2\mu)=\lambda_\mu$. Write $\mu\prec\mu'$ if $\mu'-\mu$ is a nonzero sum of vectors
-$\varepsilon_k-\varepsilon_j$ with $k<j$.
-
-\begin{theorem}[Diagonalizability]\label{thm:diag}
-Suppose that $\lambda_\mu\ne\lambda_{\mu'}$ whenever $\mu\prec\mu'$, $|\mu|=|\mu'|=m$, $\mu,\mu'\in\Z^n_{\ge0}$.
-This holds in particular when the $\lambda_\mu$ are pairwise distinct, hence for $x$ outside finitely many
-hyperplanes if $p$ is not a root of unity. Then there are elements $c_\mu\in\Uq$ with
-\[
-(C_1)^m=\sum_{|\mu|=m}c_\mu,\qquad P(c_\mu)=\lambda_\mu\cdot c_\mu .
-\]
-Consequently $\psi\bigl(P^N((C_1)^m)\bigr)=\sum_\mu\psi(c_\mu)\cdot\lambda_\mu^{\,N}$ for every linear functional
-$\psi$ on $\Uq$, with no powers of $N$.
-\end{theorem}
-
-\begin{proof}
-Let $W=(\C^n)^{\otimes m}$, $B=B_W$, and write $B=D+\mathcal N$ on $\End(W)_0$, where $D$ is $\lambda_\mu$ on
-$\End(W[\mu])$ and $\mathcal N$ maps $\End(W[\mu])$ to $\bigoplus_{\mu'\succ\mu}\End(W[\mu'])$, by
-Lemma~\ref{lem:transfer}(3). Fix $\mu$ and $Y\in\End(W[\mu])$. Define $Y_{\mu'}\in\End(W[\mu'])$ for
-$\mu'\succeq\mu$ by $Y_\mu=Y$ and, recursively in the number of steps from $\mu$ to $\mu'$,
-\[
-Y_{\mu'}=\frac{1}{\lambda_\mu-\lambda_{\mu'}}\cdot\Bigl(\mathcal N\sum_{\mu\preceq\mu''\prec\mu'}Y_{\mu''}\Bigr)_{\mu'},
-\]
-where the subscript denotes the component in $\End(W[\mu'])$; the denominators are nonzero by hypothesis.
-Then $\widehat Y=\sum_{\mu'\succeq\mu}Y_{\mu'}$ satisfies $B\widehat Y=\lambda_\mu\cdot\widehat Y$. The map
-$Y\mapsto\widehat Y$ is linear, and $\widehat Y-Y$ has components only at $\mu'\succ\mu$, so
-$\End(W)_0=\bigoplus_\mu\mathcal E_\mu$ with $\mathcal E_\mu=\{\widehat Y:Y\in\End(W[\mu])\}$, and $B$ acts on
-$\mathcal E_\mu$ by $\lambda_\mu$. Let $\pi_\mu$ be the projection of $\End(W)$ onto $\mathcal E_\mu$ that
-kills the other $\mathcal E_{\mu'}$ and the elements of nonzero weight. $B$ commutes with the adjoint
-action of the torus, so $\pi_\mu B=B\pi_\mu=\lambda_\mu\cdot\pi_\mu$. Put
-$c_\mu=I_W(\varphi_K\circ\pi_\mu)$. Since $\varphi_K$ vanishes on elements of nonzero weight,
-$\varphi_K=\sum_\mu\varphi_K\circ\pi_\mu$, so $\sum_\mu c_\mu=(C_1)^m$ by Lemma~\ref{lem:transfer}(2), and
-$P(c_\mu)=I_W(\varphi_K\circ\pi_\mu\circ B)=\lambda_\mu\cdot c_\mu$ by Lemma~\ref{lem:transfer}(1).
-\end{proof}
-
-\begin{remark}\label{rem:diag}
-\begin{enumerate}
-\item The proof does not use Lemma~\ref{lem:coaction} and gives Theorem~\ref{thm:spectrum}(3) and (4) again:
-by Lemma~\ref{lem:transfer}, $B_W$ is triangular on $\End(W)_0$ with diagonal entries $\lambda_\mu$ for any
-$x$. The gain over Theorem~\ref{thm:spectrum} is that here each $\lambda_\mu$ sits in a single graded piece
-$\End(W[\mu])$ and the off-diagonal part changes $\mu$.
-\item In the conventions of Section~\ref{sec:ku} the order $\prec$ is reversed. The hypothesis of pairwise
-distinct $\lambda_\mu$ is the same in both conventions.
-\item The components are explicit: $c_\mu=I_W(\varphi_K\circ\pi_\mu)$, with $\pi_\mu$ given by the recursion in
-the proof. The coefficient of $(\lambda_\mu/e_1)^N$ in Corollary~\ref{cor:arbitrary} is the value of the
-starting functional on $c_\mu$, suitably normalized. This value has not been computed here.
-\end{enumerate}
-\end{remark}
-
-%\begin{observation}[Checks of the proof, and failure at special twists]\label{obs:jordan}
-%\begin{sloppypar}
-%Script \texttt{diag\_proof\_check.py} builds $R$ on $(\C^n)^{\otimes m}\otimes(\C^n)^{\otimes r}$ by fusion from
-%the numerical $R$ of the vector representation. For $(n,m)$ equal to $(2,2)$, $(2,3)$, $(2,4)$, $(3,2)$,
-%$(3,3)$, $(4,2)$, at generic parameters, it checks: the three parts of Lemma~\ref{lem:transfer}, each to relative size $10^{-14}$ or better,
-%and that $\prod_\mu(B_W-\lambda_\mu)$ with simple factors vanishes on $\End(W)_0$, to relative size $10^{-15}$
-%or better.
-%\end{sloppypar}
-
-%The hypothesis of Theorem~\ref{thm:diag} cannot be dropped. For the untwisted walk $x=(1,\dots,1)$, with
-%$q=0.7$ and $(n,m)=(2,2),(2,3),(3,2),(3,3)$, the product of simple factors applied to $\varphi_K$ is not zero
-%(sizes $0.15$ to $0.56$ against $2$ to $21$ for $\varphi_KB^K$), so $P^N(C^m)$ contains terms
-%$N\cdot\lambda^N$. The same was found independently in the conventions of Section~\ref{sec:ku}, from partial
-%traces of $(C^{(n)})^m$: for $x=(1,1)$, $m=2$, the product with simple factors has size $0.63$ and the product
-%with each $\lambda_\mu$ repeated according to the number of $\mu$ has size $7\times10^{-15}$; likewise for
-%$x=(1,1)$, $m=3$ and $x=(1,1,1)$, $m=2$. A coincidence $\lambda_\mu=\lambda_{\mu'}$ with comparable $\mu,\mu'$
-%does not always produce such a term: in the conventions of Section~\ref{sec:ku} with $n=2$, $m=2$, $q=0.7$,
-%the twist $x=(0.49,1)$ does, and $x=(1,0.49)$ does not, although two of the three $\lambda_\mu$ coincide in
-%both cases.
-%\end{observation}
-
-%\begin{observation}[$n=3$, $m=2$]\label{obs:spectral}
-%For $n=3$, $q=0.7$, $x=(3,2,1)$, let $y_k$ be $P_x^k\bigl((C^{(3)})^2\bigr)$ acting on $(\C^3)^{\otimes r}$,
-%computed as a partial twisted trace over $k$ further tensor factors. With $\lambda_\mu=\sum_ax_ap^{\,\mu_a}$
-%for the six $\mu$ with $|\mu|=2$, namely $3.45$, $3.7203$, $3.96$, $4.47$, $4.4802$, $5.2401$, the
-%combination $\prod_\mu(P_x-\lambda_\mu)$ applied to $(C^{(3)})^2$ has largest entry about $5\times10^{-9}$ for
-%$r=1,2,3$, while $y_6$ has entries of size $8\times10^{5}$. The six components obtained by Lagrange
-%interpolation are all nonzero and add up to $(C^{(3)})^2$ to $10^{-7}$; five of them are not diagonal
-%matrices. So all six eigenvalues allowed by Theorem~\ref{thm:spectrum} occur in this case, with a semisimple
-%action, and this is the case where $P_x$ leaves the Gelfand--Tsetlin subalgebra
-%(Observation~\ref{obs:rank3}). Scripts \texttt{spectral\_test.py}, \texttt{spectral\_components.py}.
-%\end{observation}
-
-%\begin{observation}[Simple factors suffice]\label{obs:diag}
-%If $P_x$ had a Jordan block on the cyclic subspace of $(C^{(n)})^m$, the product
-%$\prod_{|\mu|=m}(P_x-\lambda_\mu)$ with each factor taken once would not annihilate $(C^{(n)})^m$. Acting on
-%$(\C^n)^{\otimes r}$, the largest entry of this product applied to $(C^{(n)})^m$, divided by the largest
-%entry of $P_x^K\bigl((C^{(n)})^m\bigr)$ with $K$ the number of factors, is as follows.
-%\begin{center}
-%\begin{tabular}{cccccc}
-%$n$&$m$&$r$&$q$&$x$&ratio\\\hline
-%$2$&$2$&$2$&$0.7$&$(3,1)$&$4\times10^{-16}$\\
-%$2$&$3$&$2$&$0.7$&$(3,1)$&$5\times10^{-16}$\\
-%$2$&$4$&$2$&$0.7$&$(3,1)$&$3\times10^{-16}$\\
-%$2$&$5$&$2$&$0.7$&$(3,1)$&$2\times10^{-15}$\\
-%$2$&$3$&$3$&$1.3$&$(0.8,2.1)$&$8\times10^{-16}$\\
-%$2$&$4$&$1$&$0.5$&$(1.7,1.2)$&$6\times10^{-16}$\\
-%$3$&$2$&$2$&$1.2$&$(0.9,2.2,1.4)$&$1\times10^{-14}$\\
-%$3$&$3$&$1$&$0.7$&$(3,2,1)$&$3\times10^{-13}$
-%\end{tabular}
-%\end{center}
-%So no Jordan block is seen in any of these cases, in agreement with Theorem~\ref{thm:diag}. This tests the image of $(C^{(n)})^m$ in
-%$\End\bigl((\C^n)^{\otimes r}\bigr)$ for the stated $r$ only. Script \texttt{diag\_test.py}.
-%\end{observation}
-
-\section{Relation to the shuffle algebra}\label{sec:shuffle}
-
-The cross factor of \eqref{eq:contour} is the structure function of the shuffle algebra $\mathcal S$
-recalled in Section~\ref{sec:shufflebg}. This section records how that algebra meets the walk. The relations that contain $t$ hold only after the
-Etingof--Kirillov functional is applied; the cubic relation, which does not contain $t$, already holds
-for operators on $\Uq$.
-
-\subsection{The walk and the shuffle generators}
-Let $M$ be multiplication by $\widehat C$ on $\Uq$, and define operators on $\Uq$ by
-\[
-\mathcal E_0=M,\qquad \mathcal E_{d+1}=\frac{1}{p-1}\,[P_x,\mathcal E_d].
-\]
-They do not depend on $k$. For instance $\mathcal E_1(1)=\sum_{r}p^{\,n-1}\,x_r\,\Theta_r$ by \eqref{eq:kuP}.
-
-\begin{proposition}[Dictionary]\label{prop:dictionary}
-Assume that central elements act on trace functions by Macdonald operators, as quoted in
-Section~\ref{sec:EK}. Let $w$ be a word in $M$ and $P_x$, and let $\bar w$ be the word obtained by reversing
-the order and replacing $M$ by $\mathcal D_0$ and $P_x$ by multiplication by $e_1(x)$. Then
-$\psi_0\bigl(w(1)\bigr)=\bar w\cdot1$. Consequently
-\[
-\psi_0\bigl(\mathcal E_{d_1}\cdots\mathcal E_{d_m}(1)\bigr)=\mathcal D_{d_m}\cdots\mathcal D_{d_1}\cdot1 ,
-\]
-which by \eqref{eq:shuffleaction} is the action on $1$ of the shuffle element $z^{d_1}*\cdots*z^{d_m}$. So
-$\mathcal E_d\mapsto z^d$ preserves the order of products.
-\end{proposition}
-
-\begin{proof}
-Let $w=P_x^{N_0}MP_x^{N_1}M\cdots P_x^{N_r}$ and $N=\sum N_i$. As in Lemma~\ref{lem:markov},
-$\Psi_0(w(1))$ is the trace over $W_N$ of $\Phi_0\otimes1$, times $x^E$, times the action of
-$\widehat C$ on the first tensor factors $W_{N_0},W_{N_0+N_1},\dots$ of $W_N$. Start with the intertwiner
-$\Phi$ and read $w$ from the left. Tensoring an intertwiner $W\to U\otimes W$ with the identity of $\C^n$
-multiplies its trace function by $e_1(x)$. The action of $\widehat C$ on $W$ is a module endomorphism, so
-composing with it gives again an intertwiner $W\to U\otimes W$, and by the quoted fact its trace function,
-divided by $\varphi_0$, is the image under $\mathcal D_0$ of the previous one. This proves the first
-statement. The second follows because, under reversal, $\frac1{p-1}[P_x,\,\cdot\,]$ becomes
-$\frac1{p-1}[\,\cdot\,,e_1]$, which is \eqref{eq:Dcomm}.
-\end{proof}
-
-So the elements $\mathcal E_{d_1}\cdots\mathcal E_{d_m}(1)$, which are built from multiplication by $\widehat C$
-and the step operator $P_x$ alone, correspond under $\psi_0$ to the shuffle elements
-$z^{d_1}*\cdots*z^{d_m}$, which span $\mathcal S$. The shuffle product is noncommutative because $M$ and $P_x$
-do not commute. That $\mathcal D_0$ and multiplication by $e_1$ generate the image of $\mathcal S$ is known
-(\cite{We,SV,DFK}; see Section~\ref{sec:status}).
-
-%\begin{observation}[Where $t$ enters]\label{obs:exchange}
-%The operators $\mathcal E_d$ do not know $t$, so \eqref{eq:exchange} cannot hold for them, with the order
-%reversed, at more than special values of $t$. For $n=2$, in exact arithmetic at one choice of $q$ and $x$,
-%the lowest coefficient of \eqref{eq:exchange} fails for the $\mathcal E_d$ applied to $1$ when $t=p,p^2,p^3$,
-%and it holds after applying $\psi_0$ for $k=1,2,3$, as Proposition~\ref{prop:dictionary} requires (script
-%\texttt{shuffle\_dictionary.py}). So the cross factor is a property of the pair $(P_x,\psi_0)$, not of $P_x$
-%alone.
-%\end{observation}
-
-\subsection{The cubic relation on $\Uq$}
-The cubic relation contains neither $p$ nor $t$, and it does hold without a functional.
-
-\begin{theorem}[Cubic relation]\label{thm:serre}
-For every $n$ and every twist $x$, as operators on $\Uq$,
-\[
-\bigl[[\mathcal E_0,\mathcal E_2],\mathcal E_1\bigr]=0 .
-\]
-\end{theorem}
-
-The proof is modulo the facts (F1), (F2) of Appendix~\ref{sec:mirror} and the fusion identities for $R$. It
-uses the steps with several boxes. Let $\sigma_1,\dots,\sigma_{k-1}$ be the Hecke generators on
-$(\C^n)^{\otimes k}$, commuting with $\Uq$, with $\sigma_i^2=h\,\sigma_i+1$ and $h=q-q^{-1}$. Put
-\[
-P^{(k)}(a)=\bigl(\id\otimes\Tr_{(\C^n)^{\otimes k}}(\,\cdot\;\beta_k\,x^E)\bigr)\Delta(a),\qquad
-\beta_k=\sum_{i=0}^{k-1}\sigma_1\cdots\sigma_i\,\sigma_{i+1}^{-1}\cdots\sigma_{k-1}^{-1},
-\]
-so $P^{(1)}=P_x$. Let $M_-$ be multiplication by the central element $\widehat C_-$ acting on $V_\lambda$ by
-$\sum_jy_j^{-1}$, where $y_j=p^{\lambda_j+n-j}$; thus $\widehat C$ acts by $\sum_jy_j$. Write
-$\mathrm{ad}(Z)=[P_x,Z]$ and $[k]=(q^k-q^{-k})/(q-q^{-1})$.
-
-\begin{lemma}\label{lem:powersum}
-For $k=1,2,3$, with $c_k=[k]^2/h^{k-1}$,
-\[
-[P^{(k)},M]=c_k\cdot\mathrm{ad}^k(M),\qquad [P^{(k)},M_-]=(-1)^{k-1}c_k\cdot\mathrm{ad}^k(M_-).
-\]
-\end{lemma}
-
-\begin{proof}
-Fix $a\in\Uq$ and a module $W$, and for $b\in\End(W\otimes(\C^n)^{\otimes k})$ let $\tau(b)$ be the partial
-trace over $(\C^n)^{\otimes k}$ of $b\cdot a\cdot(1\otimes x^E)$. The $\sigma_i$ commute with $a$ and with
-$x^E$, so $\tau(\sigma_ib)=\tau(b\,\sigma_i)$. Let $Z_j$ be $\widehat C$ acting on $W\otimes(\C^n)^{\otimes j}$. By
-\eqref{eq:block}, with the order of the tensor factors reversed, and the fusion identities, $Z_j-Z_{j-1}=(p-1)\,Y_j$ with $Y_{j+1}=\sigma_jY_j\sigma_j$;
-$\sigma_i$ commutes with $Y_j$ for $j\ne i,i+1$, and $e=Y_1+\dots+Y_k$ commutes with all $\sigma_i$. Put
-$a_j=\tau(Y_j)$. Since $\mathrm{ad}^k(M)=\sum_j(-1)^{k-j}\binom kjP_x^jMP_x^{k-j}$, the claim for $M$, divided by $p-1$, is
-\[
-\tau(\beta_k\,e)=c_k\cdot\bigl(\text{the $(k-1)$-st difference of }a_1,\dots,a_k\bigr).
-\]
-
-\emph{$k=2$.} From $Y_2=\sigma_1Y_1\sigma_1$, $a_2=\tau(\sigma_1^2Y_1)=h\,\tau(\sigma_1Y_1)+a_1$. Also
-$\tau(\sigma_1Y_2)=h\,a_2+\tau(\sigma_1^{-1}Y_2)=h\,a_2+\tau(\sigma_1Y_1)$. Hence
-$\tau(\sigma_1e)=\frac2h(a_2-a_1)+h\,a_2$, and with $\beta_2=2\sigma_1-h$,
-$\tau(\beta_2e)=\frac{4+h^2}{h}(a_2-a_1)$. Finally $[2]^2=h^2+4$.
-
-\emph{$k=3$.} Put $\delta=a_3-2a_2+a_1$, $b_j=\tau(\sigma_1\sigma_2Y_j)$, $f=\tau(\sigma_1Y_3)$ and
-$g=\tau(\sigma_2Y_1)$. As above, $\tau(\sigma_iY_i)=\frac1h(a_{i+1}-a_i)$ and
-$\tau(\sigma_iY_{i+1})=h\,a_{i+1}+\frac1h(a_{i+1}-a_i)$. Moving generators with the cyclic property,
-\begin{align*}
-b_1&=\tau(Y_2\sigma_1^{-1}\sigma_2)=b_2-(a_3-a_2),\qquad
-b_2=\tau(\sigma_1Y_3\sigma_2^{-1})=b_3-h\,f,\\
-f&=\tau(\sigma_2\sigma_1\sigma_2Y_2)=\tau(\sigma_1\sigma_2\,\sigma_1Y_2)=h\,(b_1+b_2)+g ,
-\end{align*}
-where the last step uses $\sigma_1Y_2=h\,Y_2+Y_1\sigma_1$. Since $e$ is central and $\sigma_1$, $\sigma_2$ are
-conjugate, $\tau(\sigma_1e)=\tau(\sigma_2e)=:s$, and computing both sides gives
-$f-g=\frac2h\,\delta+h\,(a_3-a_2)$. Therefore $b_1=\delta/h^2$, $b_2=\delta/h^2+(a_3-a_2)$ and
-$\tau(\sigma_1\sigma_2e)=3\delta/h^2+2(a_3-a_2)+h\,f$. From
-$\tau(\beta_3e)=3\,\tau(\sigma_1\sigma_2e)-3h\,s+h^2\,\tau(e)$ and
-$s=\frac2h(a_2-a_1)+h\,a_2+f$,
-\[
-\tau(\beta_3e)=\frac{9\,\delta}{h^2}+6\,\delta+h^2\,\delta=\frac{(h^2+3)^2}{h^2}\,\delta,\qquad [3]=h^2+3 .
-\]
-
-\emph{$M_-$.} Here $Z_j-Z_{j-1}=(p^{-1}-1)\,Y_j^{-1}$ and
-$Y_{j+1}^{-1}=\sigma_j^{-1}Y_j^{-1}\sigma_j^{-1}$, so the computation applies with $\sigma_i^{-1}$ for
-$\sigma_i$ and $-h$ for $h$. This replaces $\sigma_1\sigma_2^{-1}$ in $\beta_3$ by $\sigma_1^{-1}\sigma_2$,
-which has the same value under $\tau(\,\cdot\;e_-)$, $e_-=\sum_jY_j^{-1}$, because
-$\tau(\sigma_1e_-)=\tau(\sigma_2e_-)$. The result is $c_k$ with $h\to-h$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:serre}]
-Extend all operators to $\prod_\lambda\End(V_\lambda)$, which contains $\Uq$. Write $P_x=\sum_jP_j$, where $P_j$
-uses the component $V_{\lambda+\varepsilon_j}\subset V_\lambda\otimes\C^n$. For a function $\zeta(\lambda)$, viewed
-as a central element, $P_j(\zeta\,a)(\lambda)=\zeta(\lambda+\varepsilon_j)\,P_j(a)(\lambda)$. Let $G$ be
-multiplication by the central element $g(\lambda)=p^{\sum_j\binom{\lambda_j}2+(n-j)\lambda_j}$, for which
-$g(\lambda+\varepsilon_j)/g(\lambda)=y_j$. Then
-\[
-\mathcal E_1=\tfrac1{p-1}[P_x,M]=\sum_jy_jP_j=G^{-1}P_xG,\qquad
-GP_xG^{-1}=\sum_jy_j^{-1}P_j=\tfrac{1}{p^{-1}-1}\,\mathrm{ad}(M_-).
-\]
-Since $\mathcal E_2=\frac1{p-1}[P_x,\mathcal E_1]$, it follows that
-$G\,\mathcal E_2\,G^{-1}=\frac{p}{(p-1)^2}\,\mathrm{ad}^2(M_-)$. As $G$ commutes with $M$, the theorem is
-equivalent to
-\[
-\bigl[P_x,[\mathrm{ad}^2(M_-),M]\bigr]=0 .
-\]
-Put $S_{ab}=[\mathrm{ad}^a(M_-),\mathrm{ad}^b(M)]$. Then $S_{00}=0$, since $M$ and $M_-$ commute, and
-$\mathrm{ad}(S_{ab})=S_{a+1,b}+S_{a,b+1}$. Applying $\mathrm{ad}^2$ and $[P^{(2)},\cdot\,]$ to $S_{00}=0$, with
-Lemma~\ref{lem:powersum},
-\[
-S_{20}+2S_{11}+S_{02}=0,\qquad S_{02}-S_{20}=0,\qquad\text{so}\quad S_{20}=S_{02}=-S_{11}.
-\]
-Applying $\mathrm{ad}$ to these, $S_{30}+S_{21}=S_{12}+S_{03}=-(S_{21}+S_{12})$, and applying
-$[P^{(3)},\cdot\,]$ to $S_{00}=0$, $S_{30}+S_{03}=0$. Adding the first two,
-$S_{21}+S_{12}=-2(S_{21}+S_{12})$, so $S_{21}+S_{12}=0$ and $\mathrm{ad}(S_{20})=0$, which is the claim.
-\end{proof}
-
-%\begin{remark}
-%Theorem~\ref{thm:serre} was first found numerically. It was checked for $n=2$ in exact arithmetic (script
-%\texttt{serre\_n2.py}), and for $n=2,3,4$ in floating point on elements including $E_{13}E_{32}E_{21}$ and
-%$E_{12}$, with relative error below $10^{-15}$, while $[[\mathcal E_0,\mathcal E_1],\mathcal E_2]$ and the
-%same expression with $\widehat C$ replaced by $\widehat C^{\,2}$ do not vanish (script
-%\texttt{serre\_rank.py}). Lemma~\ref{lem:powersum} was checked numerically for $k=2,3$ and $n=2,3,4$ (script
-%\texttt{serre\_lemma.py}).
-%\end{remark}
-
-\begin{remark}[Skein algebras, and what is new]\label{rem:skein}
-Lemma~\ref{lem:powersum} is the analog of \cite[Remark~4.3]{MoS}, where it is observed that the relation
-$[W_{mz},W_y]=\pm(s^m-s^{-m})\,W_{mz+y}$ for curves on the torus survives removing a disc when the curves $W_z$
-and $W_y$ meet once. According to \cite[Theorem~2.7]{Hu}, the positive part of the skein algebra of the
-punctured torus maps onto the positive part of the elliptic Hall algebra. This suggests, but we have not
-proved, that $M$ and $P_x$ are the two basic loops on a punctured torus, and that $\psi_0$ fills in the
-puncture and thereby introduces $t$. In that language Theorem~\ref{thm:serre} may be known. We have not
-found it stated for operators on $\Uq$, but the search was not exhaustive: only the relevant parts of
-\cite{MoS,Hu} were read.
-\end{remark}
-
-%\section{Numerical evidence}\label{sec:numerics}
-
-%All computations are in floating point with explicit matrices, in the conventions of
-%Section~\ref{sec:ku} unless stated. The elements $C^{(m)}$ and $\Theta_r$ are built from the root
-%vectors, and $\Phi$ is the null space of the intertwining equations. Scripts are in the folder
-%\texttt{scripts}.
-
-% \subsection{Theorem \ref{thm:ku}}
-% Largest error in \eqref{eq:kuP} over $1\le m\le n$, on $(\C^n)^{\otimes r}$ (script
-% \texttt{ku\_conventions.py}):
-% 
-% \begin{center}
-% \begin{tabular}{ccccc}
-% \toprule
-% $n$ & $q$ & $x$ & $r$ & largest error\\
-% \midrule
-% 2 & 0.7 & $(3,1)$ & 3 & $2\times10^{-15}$\\
-% 3 & 0.7 & $(3,2,1)$ & 3 & $1\times10^{-14}$\\
-% 3 & 1.3 & $(0.8,1.1,2.4)$ & 3 & $7\times10^{-15}$\\
-% 4 & 0.6 & $(2.5,1.7,1.2,0.5)$ & 2 & $6\times10^{-14}$\\
-% \bottomrule
-% \end{tabular}
-% \end{center}
-% 
-% The same script confirms that $C^{(n)}$ is central, that
-% $\Theta_r=C^{(r)}-q^{-2}C^{(r-1)}$, and that $C^{(n)}$ acts on $V_\lambda$ by
-% $q^{-2(n-1)}\sum_iq^{2(\lambda_i+n-i)}$.
-% 
-% \subsection{Theorem \ref{thm:chain}, Proposition \ref{prop:start} and Corollary \ref{cor:res}}
-% Script \texttt{ku\_moments.py}; $q=0.7$. The table lists the $a$-th term of \eqref{eq:spectral},
-% computed from the eigen-decomposition of $P_x$ and the starting functional. In every case it agrees
-% with the residue \eqref{eq:res} to all digits shown, and the sum over $a$ agrees with
-% $\psi_N(\widehat C)$ computed directly on $W_N$. Here $n=3$, $x=(3,2,1)$.
-% 
-% \begin{center}
-% \begin{tabular}{ccccc}
-% \toprule
-% $k$ & $N$ & $a=1$ & $a=2$ & $a=3$\\
-% \midrule
-% 1 & 3 & $-0.05150063$ & $-0.02310019$ & $1.45172366$\\
-% 2 & 0 & $0.17896604$ & $-1.30979204$ & $2.42857401$\\
-% 2 & 1 & $0.13332970$ & $-1.08712739$ & $2.22214521$\\
-% 2 & 2 & $0.09933063$ & $-0.90231574$ & $2.03326287$\\
-% \bottomrule
-% \end{tabular}
-% \end{center}
-% 
-% In rank $2$, $x=(3,1)$, the same agreement holds for $k=1,2,3$ and $N=0,1,2,3$. For the starting
-% functional, $n=3$, $k=2$, $x=(3,2,1)$: the values of $\psi_0(\widehat C^{(m)})$ for $m=1,2,3$ are
-% $-1.4369012043$, $66.2511596383$, $1.2977480100$, and formula \eqref{eq:start}
-% gives the same ten digits. Formula \eqref{eq:chain} holds on every level $m$ for $n=2$, $k=2,3$, $N\le3$ and for $n=3$, $k=1,2$, with relative error at most $5\times10^{-13}$, and the identity \eqref{eq:rat} was verified symbolically for $n=5$ (script \texttt{chain\_moments.py}). The equality of \eqref{eq:chaincontour} with \eqref{eq:chain} was checked in exact arithmetic for $n=3,4$, all $m$, $k=1,2,3$ (script \texttt{chain\_contour.py}). The trace function of $V$ divided by the product in \eqref{eq:phi0} is
-% constant to $10^{-14}$ at two test points for $n=2$, $k=2,3$ and $n=3$, $k=2$.
-% 
-% \subsection{Observation \ref{obs:rank3}}
-% For $n=3$, $x=(3,2,1)$, on $(\C^3)^{\otimes4}$: the commutator of $P_x((C^{(3)})^2)$ with $C^{(2)}$
-% has largest entry $0.042$, while its commutators with $C^{(1)}$ and the Cartan vanish, and the images
-% of the other five products commute with $C^{(2)}$ and $C^{(1)}$ to $10^{-14}$.
-% 
-% \subsection{Checks done in the mirrored conventions}
-% The following were computed with the state on the first tensor factor
-% (Appendix~\ref{sec:mirror}); they do not depend on the convention.
-% Formula \eqref{eq:contour} was checked in exact rational arithmetic against repeated application of
-% the Macdonald operator to $e_1^N$: at $t=0$ for $m\le 3$, $n\le 3$, and at $t=p^2$ for $m\le2$,
-% $n=2$. The identity \eqref{eq:dict} was checked for $n=2$, $m\le 2$, $k\le 4$, and the limit
-% $k\to\infty$ for $n=2$ (at $q=0.6$, $N=5$, $x=(2,1)$ the first moment is $0.51760$, $0.53761$,
-% $0.54054$ for $k=2,4,8$, against $0.54059$ at $t=0$). The $R$-matrix was constructed numerically for
-% $n=3$, and the two steps of the proof in Appendix~\ref{sec:mirror} that use it hold to $3\times10^{-15}$.
-% 
-% \subsection{Positivity on the Schur--Weyl dual side}
-% This concerns a different algebra and is included for the record; it was computed for
-% $U_q(\mathfrak{sl}_2)$ with the starting factor on the right. For $n=2$, let $A$ be the centralizer
-% of the diagonal action on $W_N$, with its basis of paths of total spin, and let $g$ be
-% $\nu_1-\nu_2$ for the starting partition. For $q=1$ and $q=0.999,\,0.7,\,0.4$, $k=2,3,4$,
-% $N\le 7$: the functional is positive on the subalgebra generated by the commuting Casimirs of the
-% partial tensor products and the swaps $\sigma_s$ of steps $s$ and $s+1$ for $s\le g$ and
-% $s=g+2,g+4,\dots$, and it is not positive once any other $\sigma_s$ is added. The excluded swaps
-% are those whose $2\times2$ block contains a path of weight $0$.
-
-\section{Status of the claims and open questions}\label{sec:status}
-
-
-
-\subsection*{Proved here}
-Theorem~\ref{thm:ku}, from the coproduct formula \cite[(10)]{Ku} and the explicit form of $C^{(m)}$; Lemma~\ref{lem:markov}; the system \eqref{eq:dualt}; Proposition~\ref{prop:tri}.
-
-\subsection*{Proved modulo quoted facts}
-Proposition~\ref{prop:start}, Theorem~\ref{thm:chain} and Corollary~\ref{cor:res}, modulo
-(EK1)--(EK3). By Lemma~\ref{lem:transport} these are the statements of \cite{EK} as quoted in
-\cite{We}, except for the orientation of the product $\varphi_0^{(m)}$, which is established for
-$m\le3$ numerically and for larger $m$ under the reservation stated in that lemma.
-Proposition~\ref{prop:center}, modulo the Etingof--Kirillov trace formula.
-Proposition~\ref{prop:rank2}, modulo \eqref{eq:phi0}. Formula \eqref{eq:contour}, modulo the formula
-of \cite{BC}. The second proof of the theorem in Appendix~\ref{sec:mirror}, modulo (F1) and (F2). Lemma~\ref{lem:coaction}, Theorem~\ref{thm:spectrum} and
-Corollary~\ref{cor:arbitrary}, modulo the same two facts, the identity
-$(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$ and the numerical form of $R$ in the vector
-representation; the last corollary also uses \eqref{eq:contour} and the Etingof--Kirillov dictionary.
-Lemma~\ref{lem:transfer} and Theorem~\ref{thm:diag}, modulo (F1), the identities
-$(\Delta\otimes\id)(R)=R_{13}R_{23}$, $(\id\otimes\Delta)(R)=R_{13}R_{12}$, and Step~4 of the proof in
-Appendix~\ref{sec:mirror}, which uses (F2). Proposition~\ref{prop:dictionary}, modulo the Macdonald operator
-statement of \cite{EK}. Lemma~\ref{lem:powersum} and Theorem~\ref{thm:serre}, modulo (F1), (F2) and the fusion
-identities.
-
-\subsection*{Numerical only}
-Observations~\ref{obs:exchange}, \ref{obs:rank3}, \ref{obs:spectral}, \ref{obs:diag}, \ref{obs:jordan} (in particular
-the terms $N\cdot\lambda^N$ for the untwisted walk are seen numerically, not proved), formula \eqref{eq:phi0}
-in these conventions, and the Schur--Weyl dual pattern.
-
-\subsection*{The case $k=1$}
-Section~\ref{sec:k1}: Propositions~\ref{prop:k1walk} and~\ref{prop:k1center} are proved by the
-arguments of \cite{Ku}. Theorem~\ref{thm:k1} is proved conditionally on the properties (H1)--(H3)
-of the classical process; that the push-block dynamics with level-dependent rates has these
-properties was not checked against a source.
-
-\subsection*{Closely related literature: generators and relations}
-The paper \cite{We}, read in full, proves that for generic $(q,t)$ the spherical double affine
-Hecke algebra of $GL_n$ is isomorphic to a quantum Hamiltonian reduction of
-$\mathcal D\otimes\mathcal W^\circ$, where $\mathcal D$ is the Varagnolo--Vasserot algebra of quantum
-differential operators on $GL_n$ and $\mathcal W$ a quantum Weyl algebra, through the action on
-Etingof--Kirillov intertwiners. By \cite[Theorem~3.12 and (4.13)]{We}, which go back to \cite{EK},
-inserting the central element attached to $\wedge^r$ of the dual vector representation into an
-intertwiner acts as the Macdonald operator $\mathbf s\,e_r(\mathbf Y^{-1})\,\mathbf s$, and
-multiplying by the character of $\wedge^r$ of the vector representation acts as
-$\mathbf s\,e_r(\mathbf X)\,\mathbf s$. For $r=1$ these correspond to the operators $M$ and $P_x$ of
-Section~\ref{sec:shuffle}: multiplication by the central element $\widehat C$, and one step of the walk.
-So the statement that these two kinds of operators generate the rank $n$ image of the elliptic Hall algebra is
-the theorem of \cite{We} combined with \cite{SV}, and exact finite-rank relations for the operators
-$\sum_ix_i^d\prod_{j\ne i}\frac{tx_i-x_j}{x_i-x_j}T_i$ are in \cite{DFK}. The triangular form of $R$
-is \cite[(3.6)]{We} and the content eigenvalue of $R_{21}R_{12}$ follows from
-\cite[Proposition~3.3 and (3.13)]{We}, in conventions with a different coproduct. Not in \cite{We}:
-the Markov operator, the chain of Casimirs, positivity, contour formulas.
-
-\subsection*{Outcome of the literature check}
-Three assistant agents read \cite{Su}, \cite{BC2}, \cite{DFK} in full and searched for the walk
-with non-tracial state; \cite[pp.~15--26]{Ku} was then read directly.
-\begin{itemize}
-\item \emph{Known:} triangularity of $P$ on the chain Casimirs for the ordinary trace
-(Remark~\ref{rem:known}); the diagonal entries of $(\rho\otimes\id)(R_{21}R_{12})$ as Casimir differences \cite{GI}; the
-restriction of the intertwiner \cite{Su}; the $t=0$ commutator
-$[(D_n)^k,\sum_i x_i]=(1-q^k)\,x_n\,(D_{n-1}-D_n)(D_n)^{k-1}$ \cite[Lemma~6.1]{BC2}, where it is
-said that the commutation relations are for $t=0$ only; the same-rank commutator
-$[p_k,\mathcal D_{1;n}]=(1-q^k)\,\mathcal D_{1;n+k}$ and exact finite-rank quantum toroidal
-relations, including the exchange and cubic relations \cite[Lemma~4.1, Theorem~3.4]{DFK}.
-\item \emph{Not found:} a general diagonal twist in the step state for general $n$, with the
-formula of Theorem~\ref{thm:ku} and the eigenvalues $\lambda_a$; the general-$t$ system
-\eqref{eq:dualt} with lower-rank operators (neither \cite{BC2} nor \cite{DFK} has lower-rank
-operators at $t\ne0$, and \cite{DFV}, read in full, has only $[\mathcal M^a_N,\sum_ix_i]$ written
-through same-rank terms and rank recursions with a variable deleted); any
-statement that residues of nested contour integrals are spectral data of an operator on Casimirs;
-any positivity statement for the Etingof--Kirillov functional.
-\item \emph{Not read:} Biane's 1991 paper itself (only descriptions of it), and the 1992 papers on
-characteristic identities cited in \cite{GI}.
-\end{itemize}
-
-\subsection*{Open}
-\begin{enumerate}
-\item Lemma~\ref{lem:transport}: confirm from \cite{Su} or \cite{EK} that the product formula for
-the trace function of the trivial partition is stated uniformly in the rank, which removes the
-reservation in that lemma.
-\item (H1) and (H2) for the push-block dynamics with level-dependent rates, with a reference.
-\item The cross factor in \eqref{eq:contour} is not derived from the walk. The eigenvalues of $P_x$ give the
-$N$-dependence of every moment, but they identify only sums of residues with the same string lengths
-(Corollary~\ref{cor:arbitrary}). By Theorem~\ref{thm:diag} the eigen-components of $(C_1)^m$
-are $c_\mu=I_W(\varphi_K\circ\pi_\mu)$ for every $n$ and $m$; what is missing is the value of the starting
-functional on them.
-\item The shuffle algebra (Section~\ref{sec:shuffle}): derive the exchange relation \eqref{eq:exchange} under
-$\psi_0$ from the intertwiner, without Macdonald operators; and decide whether the skein algebra of the
-punctured torus acts on $\Uq$ through $M$ and $P_x$ (Remark~\ref{rem:skein}).
-\item Twists where some $\lambda_\mu$ coincide, in particular $x=(1,\dots,1)$: describe the Jordan structure of
-$P$ on the cyclic subspace of $(C_1)^m$ (Observation~\ref{obs:jordan}).
-\item For $n\ge 3$ the cyclic subspace of $\widehat C^{\,2}$ under $P_x$ leaves the Gelfand--Tsetlin
-subalgebra. Either the additional elements have the same eigenvalues or the starting functional
-vanishes on their components; which one holds is not known.
-\item The original question that started these notes, whether $t=q^{2k}$ gives a noncommutative
-process with a Tracy--Widom limit: for $k\ge2$ the functional is not positive beyond
-the center: it is not positive on the centralizer of $U_q(\gl_{n-1})$ (Remark~\ref{rem:restriction}). For $k=1$ the edge behavior of the non-commuting observables has not
-been computed.
-\end{enumerate}
-
-\appendix
 \section{Mirrored conventions and a second proof}\label{sec:mirror}
 
-This appendix records the form in which the theorem was first found, and a proof through the
-universal $R$-matrix. Here the state is applied to the first tensor factor, the chain of subalgebras
+This section records the form in which Theorem~\ref{thm:ku} was first found, and a second proof of it
+through the universal $R$-matrix, along the lines of \cite[Section~6.2]{GI}. Its conventions and the facts
+\textup{(F1)}, \textup{(F2)} are used in the rest of the paper. Here the state is applied to the first tensor factor, the chain of subalgebras
 is on the last indices, and the Casimirs are normalized by their highest weight eigenvalue.
 
 Write $L_i=q^{E_{ii}}$, $E_i=E_{i,i+1}$, $F_i=E_{i+1,i}$, $K_i=L_iL_{i+1}^{-1}$, so that
@@ -1350,9 +546,6 @@ Put $C_{n+1}=0$, $C=C_1$, and let $x^h$ denote the twist. The Markov operator is
 P(a)=\bigl(\Tr_{\C^n}(\,\cdot\;x^h)\otimes\id\bigr)\bigl((\rho\otimes\id)\Delta(a)\bigr)=\sum_{m=1}^nx_m\cdot D_m(a),
 \]
 where $D_m(a)$ is the $(m,m)$ block of $(\rho\otimes\id)\Delta(a)=\sum e_{a'b'}\otimes T_{a'b'}(a)$.
-Under the reversal of the order of the indices and of the tensor factors, $C_m$ corresponds to
-$\widehat C^{(n-m+1)}$ and the theorem below to \eqref{eq:kuhat}.
-
 \begin{theorem}\label{thm:P}
 For $1\le a\le n$,
 \begin{equation}\label{eq:P}
@@ -1364,12 +557,16 @@ P(C_a)=\lambda_a\cdot C_a+(1-p)\sum_{b=a+1}^{n}p^{\,b-a-1}\bigl(x_{b-1}-p\cdot x
 \end{equation}
 \end{theorem}
 
+Under the reversal of the order of the indices and of the tensor factors, $C_m$ corresponds to
+$\widehat C^{(n-m+1)}$ and Theorem~\ref{thm:P} to \eqref{eq:kuhat}.
+
 In particular $P$ preserves the span of $C_1,\dots,C_n$, is triangular there, and has eigenvalues
 $\lambda_1,\dots,\lambda_n$.
 
 The proof uses two facts about the universal $R$-matrix $R$ of $\Uq$ for this coproduct.
 They are standard, but here they are quoted from memory and their conventions were fixed by the
-numerical construction described in the remark at the end of this appendix; see also \cite[(3.6), Proposition~3.3]{We}.
+numerical construction of $R$ for $n=3$ as the solution of $R\,\Delta(u)=\Delta^{\mathrm{op}}(u)\,R$ in
+triangular form; see also \cite[(3.6), Proposition~3.3]{We}.
 
 \begin{itemize}
 \item[(F1)] \emph{Triangular form.} $R$ is the product of a Cartan factor and an element of
@@ -1477,6 +674,889 @@ $R\,\Delta(u)=\Delta^{\mathrm{op}}(u)\,R$ with the triangular form and Cartan no
 (script \texttt{rmatrix.py}); only the orientation in (F1) admits the normalization, and then
 $\sum_{k\ge m}p^{\,n-k}\ell_{kk}=C_m$ and \eqref{eq:block} hold to $3\times10^{-15}$.
 \end{remark}
+
+\section{Moments and the spectral decomposition}\label{sec:moments}
+This section proves Theorems~\ref{thm:chain} and~\ref{thm:moments}.
+
+\subsection{First moments}
+By Theorem~\ref{thm:ku}, $P_x$ is triangular on $\Theta_1,\dots,\Theta_n$ with eigenvalues
+$\lambda_a$. Let $\widehat C=\sum_a Y_a$ be the decomposition into eigen-elements,
+$P_x(Y_a)=\lambda_a\cdot Y_a$, with $Y_a$ in the span of $\Theta_1,\dots,\Theta_a$. By \eqref{eq:dict},
+\begin{equation}\label{eq:spectral}
+\psi_N\bigl(\widehat C\bigr)=\sum_{a=1}^n\psi_0(Y_a)\cdot\Bigl(\frac{\lambda_a}{e_1(x)}\Bigr)^N .
+\end{equation}
+The factor $(\lambda_a/e_1)^N$ in \eqref{eq:res} is therefore explained by Theorem~\ref{thm:ku}
+alone, with no reference to Macdonald operators. Neither $P_x$ nor the $\lambda_a$ depend on $k$; the
+parameter $t$ enters only through the starting functional $\psi_0$.
+
+Theorem~\ref{thm:chain} identifies the coefficients $\psi_0(Y_a)$ with the residue coefficients, for every rank.
+
+\begin{proposition}[Rank 2, derived]\label{prop:rank2}
+Let $n=2$ and assume \eqref{eq:phi0}. Then
+\[
+\psi_N\bigl(\widehat C\bigr)=\frac{t\cdot x_1-x_2}{x_1-x_2}\Bigl(\frac{\lambda_1}{e_1}\Bigr)^N+\frac{t\cdot x_2-x_1}{x_2-x_1}\Bigl(\frac{\lambda_2}{e_1}\Bigr)^N .
+\]
+\end{proposition}
+
+\begin{proof}
+$\psi_0(\widehat C)=1+t$ because $\widehat C$ is a scalar on $V$. Since $\Theta_1=q^{2E_{11}}$
+multiplies a vector of weight $(\mu_1,\mu_2)$ by $p^{\,\mu_1}$, $\psi_0(\Theta_1)$ is the ratio of
+$\varphi_0$ at $(p\cdot x_1,x_2)$ and at $(x_1,x_2)$, which telescopes to
+$(x_2-t\cdot x_1)/(x_2-p\cdot x_1)$. By Corollary~\ref{cor:rank2} the $\lambda_1$-component of
+$\widehat C$ is $\frac{p\cdot x_1-x_2}{x_1-x_2}\cdot\Theta_1$, with
+\[
+\frac{p\cdot x_1-x_2}{x_1-x_2}\cdot\frac{x_2-t\cdot x_1}{x_2-p\cdot x_1}=\frac{t\cdot x_1-x_2}{x_1-x_2},
+\]
+and the $\lambda_2$-component has $\psi_0$ equal to $1+t$ minus this, which is
+$(t\cdot x_2-x_1)/(x_2-x_1)$. Apply \eqref{eq:spectral}.
+\end{proof}
+
+So in rank $2$ the coefficient $(t\cdot x_1-x_2)/(x_1-x_2)$ factors as
+$(p\cdot x_1-x_2)/(x_1-x_2)$, which comes from the eigenvector of $P_x$ and does not involve $k$,
+times $\varphi_0(p\cdot x_1,x_2)/\varphi_0(x_1,x_2)$, which is the only place the intertwiner enters.
+The pole at $x_1=x_2$ is the collision of the two eigenvalues of $P_x$.
+
+\subsection{The starting functional and first moments on the chain}
+The facts \textup{(EK1)--(EK3)} and Lemma~\ref{lem:transport} are in Section~\ref{sec:EK}.
+
+
+
+
+\begin{proposition}[Starting functional on the chain]\label{prop:start}
+Assume \textup{(EK1)--(EK3)}. For $z$ in the center of $U_q(\gl_r)$, acting on the module of highest
+weight $\mu+(k-1)\rho_r$ by $\chi_\mu(z)$, let $D_z$ be an operator in $x_1,\dots,x_r$ with
+$D_zP_\mu=\chi_\mu(z)P_\mu$. Then for all $N$
+\[
+\Psi_N(z)=\varphi_0^{(r)}\cdot D_z\Bigl[\frac{\Psi_N(1)}{\varphi_0^{(r)}}\Bigr].
+\]
+In particular, with $g_r=\varphi_0^{(n)}/\varphi_0^{(r)}=\prod_{i<l,\ l>r}\prod_{s}(x_l-p^{\,s}x_i)$,
+\begin{equation}\label{eq:start}
+\psi_0\bigl(\widehat C^{(r)}\bigr)=\frac{D^{(r)}g_r}{g_r}=\sum_{j=1}^{r}B^{(r)}_j,\qquad
+B^{(r)}_j:=\prod_{\substack{l\le r\\ l\ne j}}\frac{t\cdot x_j-x_l}{x_j-x_l}\ \prod_{l>r}\frac{x_l-t\cdot x_j}{x_l-p\cdot x_j}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+This is the restriction argument of \cite[Proposition~4.2]{Su}, applied along the chain. Decompose
+$W_N$ into the joint isotypic components of $U_q(\gl_n)\supset U_q(\gl_{n-1})\supset\cdots\supset
+U_q(\gl_r)$. Each such component is isotypic for $U_q(\gl_r)$ and is a joint eigenspace of
+$q^{E_{ll}}$ for $l>r$; write it as $L\otimes M$ with $L$ irreducible for $U_q(\gl_r)$ and $M$ a
+multiplicity space, and let $\pi$ be the projection onto it. The projections $\pi$ commute with
+$U_q(\gl_r)$, since they are built from central elements of the larger algebras of the chain. In $U$,
+the vectors of weight zero for $q^{E_{ll}}$, $l>r$, form a copy of $U^{(r)}$ containing $u_0$, and the
+projection $\pi_U$ onto it commutes with $U_q(\gl_r)$. Hence
+$(\pi_U\otimes\pi)\circ(\Phi\otimes 1)\circ\pi$ is a $U_q(\gl_r)$-intertwiner
+$L\otimes M\to U^{(r)}\otimes L\otimes M$. By \textup{(EK1)} it is zero unless the highest weight of $L$
+is $\mu+(k-1)\rho_r$, and then it is $\Phi^{(r)}_\mu\otimes T$ for the intertwiner $\Phi^{(r)}_\mu$ of
+$U_q(\gl_r)$ and some $T\in\End(M)$. Taking $u_0$-components and traces, and using \textup{(EK2)},
+\[
+\Psi_N(z)=\sum_{\pi}\chi_{\mu(\pi)}(z)\cdot c_\pi\cdot P_{\mu(\pi)}(x_1,\dots,x_r)\,\varphi_0^{(r)}\cdot x_{r+1}^{e_{r+1}(\pi)}\cdots x_n^{e_n(\pi)},
+\]
+and $\Psi_N(1)$ is the same sum without the factor $\chi$. Since $D_z$ acts only on
+$x_1,\dots,x_r$ and $D_zP_\mu=\chi_\mu(z)P_\mu$, the first formula follows. For $N=0$ we have
+$\Psi_0(1)=c\cdot\varphi_0^{(n)}$, and $\widehat C^{(r)}$ acts on the module of highest weight
+$\mu+(k-1)\rho_r$ by $\sum_ip^{\,\mu_i}t^{\,r-i}$, so $D_z=D^{(r)}$ by \textup{(EK3)}. The shift
+$x_j\mapsto p\cdot x_j$, $j\le r$, changes only the factors of $g_r$ with $i=j$, by the ratio
+$\prod_{l>r}(x_l-t\cdot x_j)/(x_l-p\cdot x_j)$.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain}]
+Let $G_N(r)=e_1^N\,\psi_N(\widehat C^{(r)})$, $G_N(0)=0$. By Lemma~\ref{lem:markov} and
+\eqref{eq:kuhat},
+\[
+G_{N+1}(r)=e_1\cdot G_N(r)-(1-p)\sum_{b=1}^{r}p^{\,r-b}x_b\cdot\bigl(G_N(b)-G_N(b-1)\bigr).
+\]
+For $N=0$, \eqref{eq:chain} is \eqref{eq:start}. Put $B^{(b)}_j=0$ for $b<j$. Since
+$\lambda_j=e_1-(1-p)\cdot x_j$, the induction step from $N$ to $N+1$ is the identity
+\begin{equation}\label{eq:rat}
+x_j\cdot B^{(r)}_j=\sum_{b=j}^{r}p^{\,r-b}x_b\cdot\bigl(B^{(b)}_j-B^{(b-1)}_j\bigr),\qquad 1\le j\le r\le n .
+\end{equation}
+Denote the right side by $S_r$. Then $S_j=x_j\cdot B^{(j)}_j$ and
+$S_r=x_r\cdot(B^{(r)}_j-B^{(r-1)}_j)+p\cdot S_{r-1}$. If $S_{r-1}=x_j\cdot B^{(r-1)}_j$, then
+$S_r=x_j\cdot B^{(r)}_j$ is equivalent to
+$(x_r-x_j)\cdot B^{(r)}_j=(x_r-p\cdot x_j)\cdot B^{(r-1)}_j$. This holds because passing from
+$B^{(r-1)}_j$ to $B^{(r)}_j$ replaces the factor $(x_r-t\cdot x_j)/(x_r-p\cdot x_j)$ by
+$(t\cdot x_j-x_r)/(x_j-x_r)=(x_r-t\cdot x_j)/(x_r-x_j)$.
+
+For \eqref{eq:chaincontour}: the integrand has simple poles at $z=x_j$, $j\le r$, inside the contour.
+At $z=x_j$ the factor $(t\cdot z-x_j)/((t-1)\cdot z)$ has value $1$, the remaining factors of the
+first product give $\prod_{l\le r,\,l\ne j}(t\cdot x_j-x_l)/(x_j-x_l)$, and the second product gives
+$\prod_{l>r}(x_l-t\cdot x_j)/(x_l-p\cdot x_j)$. So the residue is $B^{(r)}_j\cdot(\lambda_j/e_1)^N$.
+\end{proof}
+
+\begin{corollary}\label{cor:res}
+If the $x_a$ are distinct, then $\psi_0(Y_a)=\prod_{j\ne a}(t\cdot x_a-x_j)/(x_a-x_j)$ in
+\eqref{eq:spectral}: the $a$-th eigen-component of $\psi_N(\widehat C)$ is the residue
+\eqref{eq:res}.
+\end{corollary}
+
+\begin{remark}\label{rem:duality}
+Let $D^{(r)}$ be the first Macdonald operator with parameters $(p,t)$ in the variables
+$x_1,\dots,x_r$, let $D^{(0)}=0$, and let $H_N(r)=D^{(r)}e_1(x)^N$; by \cite{BC}, $H_N(r)/e_1^N$ is the
+first moment of the level $r$ of the Macdonald process built on $x_1,\dots,x_r$. The elementary identity
+$[D^{(r)},e_1]=(p-1)\sum_{b\le r}t^{\,r-b}x_b\cdot(D^{(b)}-D^{(b-1)})$ gives the closed system
+\begin{equation}\label{eq:dualt}
+H_{N+1}(r)=e_1(x)\cdot H_N(r)-(1-p)\sum_{b=1}^{r}t^{\,r-b}\,x_b\cdot\bigl(H_N(b)-H_N(b-1)\bigr).
+\end{equation}
+For $t=0$ it is the duality of $q$-TASEP with the $q$-boson process for one dual particle
+\cite[Lemma~6.1]{BC2}, and for $t=p$ it has the coefficients of \eqref{eq:kuhat}. So Theorem~\ref{thm:ku} is
+the $t=p$ member of this family, not the duality. For $k=1$, $\Psi_N(\widehat C^{(r)})=H_N(r)$; for $k\ge2$
+the two differ, since they satisfy the systems with $t=p$ and $t=p^k$ respectively.
+\end{remark}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:chain} uses the quantum group only through Theorem~\ref{thm:ku},
+Lemma~\ref{lem:markov} and the value of the starting functional; the Macdonald operator is applied
+to $g_r$ once, at $N=0$, and never to $e_1^N$. By Proposition~\ref{prop:start} for general $N$ one
+also has $G_N(r)=D^{(r)}(e_1^N g_r)/g_r$, so \eqref{eq:chain} can be checked independently. For
+$r<n$ and $k\ge2$ the numbers $B^{(r)}_j$ are not the residue coefficients of the level-$r$ Macdonald
+measure; compare Remark~\ref{rem:duality}.
+\end{remark}
+
+\subsection{Arbitrary moments: the spectrum of the Markov operator}\label{sec:arbitrary}
+Already in degree two the walk leaves the Gelfand--Tsetlin subalgebra.
+
+\begin{observation}[Rank 3]\label{obs:rank3}
+For $n=3$, the images under $P_x$ of $C^{(3)}C^{(2)}$, $C^{(3)}C^{(1)}$, $(C^{(2)})^2$,
+$C^{(2)}C^{(1)}$, $(C^{(1)})^2$ commute with $C^{(2)}$ and $C^{(1)}$. But $P_x\bigl((C^{(3)})^2\bigr)$
+does not commute with $C^{(2)}$, although it commutes with the Cartan and with $C^{(1)}$. So it is
+not in the Gelfand--Tsetlin subalgebra.
+\end{observation}
+
+For $a\in\Uq$ let $T(a)=(\id\otimes\rho)\Delta(a)$, an $n\times n$ matrix with entries in $\Uq$, so that
+$T(ab)=T(a)T(b)$ and $P_x(a)=\sum_ix_i\,T(a)_{ii}$. Theorem~\ref{thm:ku} says that the diagonal entries of
+$T(C^{(n)})-C^{(n)}\cdot 1$ are $(p-1)\cdot\Theta_i$. Write $T(C^{(n)})=C^{(n)}\cdot1+(p-1)\cdot\symbf{\Theta}$.
+Since $C^{(n)}$ is central,
+\begin{equation}\label{eq:binom}
+P_x\bigl((C^{(n)})^m\bigr)=\sum_{k=0}^{m}\binom mk(p-1)^k\cdot(C^{(n)})^{m-k}\cdot\tr\bigl(x^E\,\symbf{\Theta}^k\bigr),
+\end{equation}
+where the matrix power is taken in $\Uq$ and $\tr(x^EM)=\sum_ix_iM_{ii}$. Write
+$\chi_x(\nu)=\sum_ax_a\,q^{\nu_a}$ for $\nu\in\Z^n$.
+
+\begin{proposition}[Triangularity]\label{prop:tri}
+Let $e\in U^+_\beta$, $f\in U^-_{-\beta}$ and $\lambda\in\Z^n$, where $U^\pm_{\pm\beta}$ are the weight
+spaces of the subalgebras generated by the $E_{i,i+1}$ and by the $E_{i+1,i}$. Then
+\[
+P_x\bigl(e\,L^\lambda f\bigr)=\chi_x(\lambda-\beta)\cdot e\,L^\lambda f+r,\qquad
+r\in\bigoplus_{0<\gamma\le\beta}U^+_{\beta-\gamma}\,L^{\lambda+\gamma}\,U^-_{-(\beta-\gamma)},
+\]
+and the same holds for $f\,L^\lambda e$. In particular $P_x$ preserves $\lambda+\beta$ and is triangular with
+respect to $\beta$.
+\end{proposition}
+
+\begin{proof}
+\begin{sloppypar}
+From the coproduct on generators, $\Delta(U^+_\beta)\subset\bigoplus_{\gamma}U^+_{\beta-\gamma}K_\gamma\otimes
+U^+_\gamma$ and $\Delta(U^-_{-\beta})\subset\bigoplus_{\gamma'}U^-_{-(\beta-\gamma')}\otimes
+U^-_{-\gamma'}K^{-1}_{\beta-\gamma'}$, where $K_\gamma=L^\gamma$; the components with $\gamma=0$ and
+$\gamma'=0$ are $e\otimes1$ and $f\otimes K_\beta^{-1}$. The trace against the diagonal matrix $x^E$ vanishes
+on elements of nonzero weight, so only the terms with $\gamma=\gamma'$ contribute to $P_x$. For
+$\gamma=0$ the first factor is $e\,L^\lambda f$ and the second is $L^\lambda K_\beta^{-1}$, whose trace
+against $x^E$ is $\chi_x(\lambda-\beta)$. For $\gamma>0$ the first factor lies in
+$U^+_{\beta-\gamma}K_\gamma L^\lambda U^-_{-(\beta-\gamma)}$.
+\end{sloppypar}
+\end{proof}
+
+Proposition~\ref{prop:tri} does not by itself determine which eigenvalues occur for a power of the
+Casimir. For that we use the matrix $\ell=(\rho\otimes\id)(R_{21}R_{12})$ and the conventions of
+Section~\ref{sec:mirror}, where the state is on the first tensor factor and
+$T(a)=(\rho\otimes\id)\Delta(a)$. In these conventions $C_1$ is the Casimir element of all of $\Uq$; it
+corresponds to $\widehat C$ under the reversal described there. We write $(C_1)^m$ for its $m$-th power, which
+should not be confused with the Casimir elements $C^{(m)}$ of the chain. Let $\mathcal O_m\subset\Uq$ be the span of all products
+$\ell_{a_1b_1}\cdots\ell_{a_mb_m}$; it is finite-dimensional.
+
+\begin{lemma}[Coaction]\label{lem:coaction}
+In the conventions of Section~\ref{sec:mirror}, the $(i,j)$ entry of $T(\ell_{ab})$ is
+\begin{multline*}
+\delta_{ij}\,q^{\delta_{ia}+\delta_{ib}}\,\ell_{ab}
++\delta_{ib}\,[j>b]\,q^{\delta_{ia}}(q-q^{-1})\,\ell_{aj}\\
++\delta_{ja}\,[i>a]\,q^{\delta_{bj}}(q-q^{-1})\,\ell_{ib}
++\delta_{ab}\,[i>a]\,[j>a]\,(q-q^{-1})^2\,\ell_{ij}.
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+By $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$, applying $\rho$ in the second slot gives
+$T(\ell)=R^{VV}_{21}\,\ell_{13}\,R^{VV}_{12}$ with
+$R^{VV}=\sum_{u,v}q^{\delta_{uv}}e_{uu}\otimes e_{vv}+(q-q^{-1})\sum_{u>v}e_{uv}\otimes e_{vu}$. The four
+terms come from the diagonal and off-diagonal parts of the two numerical matrices. 
+%The formula was also checked numerically for $n=3$ in all $81$ cases, to $10^{-14}$ (script \texttt{coaction\_check.py}).
+\end{proof}
+
+\begin{theorem}[Spectrum on $\mathcal O_m$]\label{thm:spectrum}
+In the conventions of Section~\ref{sec:mirror}:
+\begin{enumerate}
+\item $P(\mathcal O_m)\subset\mathcal O_m$.
+\item For a product $M=\ell_{a_1b_1}\cdots\ell_{a_mb_m}$ put $S(M)=\sum_r(a_r+b_r)$ and
+$\nu(M)=\sum_r(\varepsilon_{a_r}+\varepsilon_{b_r})$. Then $P(M)-\chi_x(\nu(M))\cdot M$ is a combination of
+products $M'$ of $m$ entries with $S(M')>S(M)$.
+\item Every eigenvalue of $P$ on the weight-zero part of $\mathcal O_m$ is of the form
+$\lambda_\mu=\sum_ax_a\,p^{\,\mu_a}$ with $\mu\in\Z^n_{\ge0}$, $|\mu|=m$.
+\item $(C_1)^m\in\mathcal O_m$. Hence for every linear functional $\psi$ on $\Uq$ and every $m$,
+\[
+\psi\bigl(P^N((C_1)^m)\bigr)=\sum_{|\mu|=m}c_\mu(N)\cdot\lambda_\mu^{\,N},
+\]
+where the $c_\mu$ are polynomials in $N$; they are constants if $P$ is diagonalizable on the cyclic
+subspace of $(C_1)^m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $T$ is multiplicative, $P(M)=\sum_ix_i\sum T(\ell_{a_1b_1})_{i i_1}T(\ell_{a_2b_2})_{i_1i_2}\cdots
+T(\ell_{a_mb_m})_{i_{m-1}i}$, and by Lemma~\ref{lem:coaction} each factor is a combination of entries of
+$\ell$. This gives (1). In Lemma~\ref{lem:coaction} the first term keeps $\ell_{ab}$ and requires $i=j$;
+each of the other three terms replaces $\ell_{ab}$ by an entry whose row index or column index is
+strictly larger and the other one not smaller. So the terms of $P(M)$ in which every factor is of the
+first kind have all intermediate indices equal to $i$ and add up to
+$\sum_ix_i\prod_rq^{\delta_{ia_r}+\delta_{ib_r}}\cdot M=\chi_x(\nu(M))\cdot M$, and every other term has
+larger $S$. This gives (2). Let $F_s$ be the span of the products with $S\ge s$. By (2), $P$ preserves
+each $F_s$ and acts on $F_s/F_{s+1}$ diagonalizably, the classes of the products with $S=s$ being
+eigenvectors or zero; so every eigenvalue of $P$ on $\mathcal O_m$ is some $\chi_x(\nu(M))$. $P$ commutes
+with the adjoint action of the torus, and $\ell_{ab}$ has weight $\pm(\varepsilon_a-\varepsilon_b)$ with a
+fixed sign, so on the weight-zero part only products with $\sum_r\varepsilon_{a_r}=\sum_r\varepsilon_{b_r}$
+occur, for which $\nu(M)=2\mu$ with $\mu=\sum_r\varepsilon_{a_r}$. This gives (3). Finally
+$C=\sum_kp^{\,n-k}\ell_{kk}$ by Step~4 of the proof in Section~\ref{sec:mirror}, which gives (4).
+\end{proof}
+
+\begin{corollary}[Arbitrary moments]\label{cor:arbitrary}
+For every $n$, $m$ and $k$, the $N$-dependence of the moment $\psi_N(\widehat C^{\,m})$ of the
+Etingof--Kirillov functional is a combination of the sequences $N^j(\lambda_\mu/e_1)^N$, $|\mu|=m$. The
+numbers $\lambda_\mu$ are the values of $e_1-(1-p)(z_1+\dots+z_m)$ at the residue points of
+\eqref{eq:contour} that have a string $x_a,p\cdot x_a,\dots,p^{\,\mu_a-1}x_a$ at each $x_a$. If the
+$\lambda_\mu$ are distinct, then, by comparison with \eqref{eq:contour} for all $N$, the coefficient of
+$(\lambda_\mu/e_1)^N$ is the sum of the residues at the points with string lengths $\mu$, and no powers of
+$N$ occur.
+\end{corollary}
+
+\begin{remark}\label{rem:reversal}
+The set $\{\lambda_\mu\}$ is symmetric in the $x_a$, and the two conventions are exchanged by reversing the
+order of the indices and of the tensor factors, so (3) and (4) also hold for the operator $P_x$ and the
+element $C^{(n)}$ of Section~\ref{sec:ku}. The eigenvalues do not depend on $k$ or on the functional. Diagonalizability
+of $P$ on the cyclic subspace of $(C_1)^m$ does not follow from the proof of Theorem~\ref{thm:spectrum}: several
+products $M$ have the same $\mu$, so each $\lambda_\mu$ is a repeated diagonal entry of a triangular matrix. One thing is not proved: residue points with
+the same string lengths share an eigenvalue, so this method identifies only sums of residues; the
+individual residues, and with them the cross factor of \eqref{eq:contour}, are not derived.
+\end{remark}
+
+\subsection{Diagonalizability}\label{sec:diag}
+The conventions are those of Section~\ref{sec:mirror}, with $r_{jk}$, $r'_{kj}$ as in Step~2 of the proof
+there. For a finite-dimensional module $W$ with representation $\rho_W$ put
+\[
+\ell^W=(\rho_W\otimes\id)(R_{21}R_{12})\in\End(W)\otimes\Uq,\qquad
+I_W(\varphi)=(\varphi\otimes\id)(\ell^W)\quad(\varphi\in\End(W)^*),
+\]
+and define $B_W\colon\End(W)\to\End(W)$ by
+\begin{equation}\label{eq:BW}
+B_W(Y)=\sum_{j=1}^{n}x_j\sum_{k\le j}\rho_W(r_{jk})\cdot Y\cdot\rho_W(r'_{kj}).
+\end{equation}
+Let $W[\mu]$ be the weight spaces of $W$ and $\End(W)_0=\bigoplus_\mu\End(W[\mu])$ the commutant of the
+torus. Let $K=\prod_kL_k^{2(n-k)}$, a grouplike element with $\rho(K)=\sum_kp^{\,n-k}e_{kk}$.
+
+\begin{lemma}\label{lem:transfer}
+\begin{enumerate}
+\item $P\bigl(I_W(\varphi)\bigr)=I_W(\varphi\circ B_W)$ for every $W$ and $\varphi$.
+\item For $W=(\C^n)^{\otimes m}$ and $\varphi_K(Y)=\Tr_W\bigl(\rho_W(K)\,Y\bigr)$ we have $(C_1)^m=I_W(\varphi_K)$.
+\item $B_W$ preserves $\End(W)_0$, and for $Y\in\End(W[\mu])$,
+\[
+B_W(Y)-\chi_x(2\mu)\cdot Y\in\bigoplus_{k<j}\End\bigl(W[\mu+\varepsilon_k-\varepsilon_j]\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Apply $\rho_W\otimes\rho\otimes\id$ to $(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$. The
+middle factors give $\ell^W_{13}$. The outer factors are $(\rho_W\otimes\rho)(R_{21})=\sum_{j\ge k}
+\rho_W(r_{jk})\otimes e_{jk}$ and $(\rho_W\otimes\rho)(R_{12})=\sum_{k\le j}\rho_W(r'_{kj})\otimes e_{kj}$, by
+(F1). Taking the trace against $x^h$ in the second slot gives $(\id\otimes P)(\ell^W)=(B_W\otimes\id)(\ell^W)$,
+and applying $\varphi$ gives the claim.
+
+(2) Write $W=\C^n\otimes W'$ with $W'=(\C^n)^{\otimes(m-1)}$. From $(\Delta\otimes\id)(R)=R_{13}R_{23}$ and
+$(\id\otimes\Delta)(R)=R_{13}R_{12}$ we get $\ell^W=R_{32}R_{31}R_{13}R_{23}$, with slots $\C^n$, $W'$, $\Uq$.
+The trace of $R_{31}R_{13}$ against $\rho(K)$ in the first slot is $\sum_kp^{\,n-k}\ell_{kk}=C$, by Step~4 of
+the proof in Section~\ref{sec:mirror}. Since $C$ is central it commutes with the third legs of $R_{32}$ and
+$R_{23}$, so the trace of $\ell^W$ against $\rho(K)$ in the first slot is $(1\otimes C)\cdot\ell^{W'}$.
+Since $K$ is grouplike, $\rho_W(K)=\rho(K)\otimes\rho_{W'}(K)$, so
+$I_W(\varphi_K)=C\cdot I_{W'}(\varphi_K)$, and the claim follows by induction on $m$.
+
+(3) $r'_{kj}$ has weight $\varepsilon_j-\varepsilon_k$ and $r_{jk}$ has weight $\varepsilon_k-\varepsilon_j$.
+For $Y\in\End(W[\mu])$ the term $r_{jk}\,Y\,r'_{kj}$ vanishes off $W[\mu+\varepsilon_k-\varepsilon_j]$ and maps
+this space to itself. For $k=j$ we have $r_{jj}=r'_{jj}=L_j$, and $L_jYL_j=q^{2\mu_j}\cdot Y$.
+\end{proof}
+
+For $W=(\C^n)^{\otimes m}$ the weights are the $\mu\in\Z^n_{\ge0}$ with $|\mu|=m$, and
+$\chi_x(2\mu)=\lambda_\mu$. Write $\mu\prec\mu'$ if $\mu'-\mu$ is a nonzero sum of vectors
+$\varepsilon_k-\varepsilon_j$ with $k<j$.
+
+\begin{theorem}[Diagonalizability]\label{thm:diag}
+Suppose that $\lambda_\mu\ne\lambda_{\mu'}$ whenever $\mu\prec\mu'$, $|\mu|=|\mu'|=m$, $\mu,\mu'\in\Z^n_{\ge0}$.
+This holds in particular when the $\lambda_\mu$ are pairwise distinct, hence for $x$ outside finitely many
+hyperplanes if $p$ is not a root of unity. Then there are elements $c_\mu\in\Uq$ with
+\[
+(C_1)^m=\sum_{|\mu|=m}c_\mu,\qquad P(c_\mu)=\lambda_\mu\cdot c_\mu .
+\]
+Consequently $\psi\bigl(P^N((C_1)^m)\bigr)=\sum_\mu\psi(c_\mu)\cdot\lambda_\mu^{\,N}$ for every linear functional
+$\psi$ on $\Uq$, with no powers of $N$.
+\end{theorem}
+
+In particular, the absence of powers of $N$ in Corollary~\ref{cor:arbitrary} holds without the contour formula,
+for every functional. The condition on $x$ cannot be dropped.
+
+\begin{proof}
+Let $W=(\C^n)^{\otimes m}$, $B=B_W$, and write $B=D+\mathcal N$ on $\End(W)_0$, where $D$ is $\lambda_\mu$ on
+$\End(W[\mu])$ and $\mathcal N$ maps $\End(W[\mu])$ to $\bigoplus_{\mu'\succ\mu}\End(W[\mu'])$, by
+Lemma~\ref{lem:transfer}(3). Fix $\mu$ and $Y\in\End(W[\mu])$. Define $Y_{\mu'}\in\End(W[\mu'])$ for
+$\mu'\succeq\mu$ by $Y_\mu=Y$ and, recursively in the number of steps from $\mu$ to $\mu'$,
+\[
+Y_{\mu'}=\frac{1}{\lambda_\mu-\lambda_{\mu'}}\cdot\Bigl(\mathcal N\sum_{\mu\preceq\mu''\prec\mu'}Y_{\mu''}\Bigr)_{\mu'},
+\]
+where the subscript denotes the component in $\End(W[\mu'])$; the denominators are nonzero by hypothesis.
+Then $\widehat Y=\sum_{\mu'\succeq\mu}Y_{\mu'}$ satisfies $B\widehat Y=\lambda_\mu\cdot\widehat Y$. The map
+$Y\mapsto\widehat Y$ is linear, and $\widehat Y-Y$ has components only at $\mu'\succ\mu$, so
+$\End(W)_0=\bigoplus_\mu\mathcal E_\mu$ with $\mathcal E_\mu=\{\widehat Y:Y\in\End(W[\mu])\}$, and $B$ acts on
+$\mathcal E_\mu$ by $\lambda_\mu$. Let $\pi_\mu$ be the projection of $\End(W)$ onto $\mathcal E_\mu$ that
+kills the other $\mathcal E_{\mu'}$ and the elements of nonzero weight. $B$ commutes with the adjoint
+action of the torus, so $\pi_\mu B=B\pi_\mu=\lambda_\mu\cdot\pi_\mu$. Put
+$c_\mu=I_W(\varphi_K\circ\pi_\mu)$. Since $\varphi_K$ vanishes on elements of nonzero weight,
+$\varphi_K=\sum_\mu\varphi_K\circ\pi_\mu$, so $\sum_\mu c_\mu=(C_1)^m$ by Lemma~\ref{lem:transfer}(2), and
+$P(c_\mu)=I_W(\varphi_K\circ\pi_\mu\circ B)=\lambda_\mu\cdot c_\mu$ by Lemma~\ref{lem:transfer}(1).
+\end{proof}
+
+\begin{remark}\label{rem:diag}
+\begin{enumerate}
+\item The proof does not use Lemma~\ref{lem:coaction} and gives Theorem~\ref{thm:spectrum}(3) and (4) again:
+by Lemma~\ref{lem:transfer}, $B_W$ is triangular on $\End(W)_0$ with diagonal entries $\lambda_\mu$ for any
+$x$. The gain over Theorem~\ref{thm:spectrum} is that here each $\lambda_\mu$ sits in a single graded piece
+$\End(W[\mu])$ and the off-diagonal part changes $\mu$.
+\item In the conventions of Section~\ref{sec:ku} the order $\prec$ is reversed. The hypothesis of pairwise
+distinct $\lambda_\mu$ is the same in both conventions.
+\item The components are explicit: $c_\mu=I_W(\varphi_K\circ\pi_\mu)$, with $\pi_\mu$ given by the recursion in
+the proof. The coefficient of $(\lambda_\mu/e_1)^N$ in Corollary~\ref{cor:arbitrary} is the value of the
+starting functional on $c_\mu$, suitably normalized. This value has not been computed here.
+\end{enumerate}
+\end{remark}
+
+%\begin{observation}[Checks of the proof, and failure at special twists]\label{obs:jordan}
+%\begin{sloppypar}
+%Script \texttt{diag\_proof\_check.py} builds $R$ on $(\C^n)^{\otimes m}\otimes(\C^n)^{\otimes r}$ by fusion from
+%the numerical $R$ of the vector representation. For $(n,m)$ equal to $(2,2)$, $(2,3)$, $(2,4)$, $(3,2)$,
+%$(3,3)$, $(4,2)$, at generic parameters, it checks: the three parts of Lemma~\ref{lem:transfer}, each to relative size $10^{-14}$ or better,
+%and that $\prod_\mu(B_W-\lambda_\mu)$ with simple factors vanishes on $\End(W)_0$, to relative size $10^{-15}$
+%or better.
+%\end{sloppypar}
+
+%The hypothesis of Theorem~\ref{thm:diag} cannot be dropped. For the untwisted walk $x=(1,\dots,1)$, with
+%$q=0.7$ and $(n,m)=(2,2),(2,3),(3,2),(3,3)$, the product of simple factors applied to $\varphi_K$ is not zero
+%(sizes $0.15$ to $0.56$ against $2$ to $21$ for $\varphi_KB^K$), so $P^N(C^m)$ contains terms
+%$N\cdot\lambda^N$. The same was found independently in the conventions of Section~\ref{sec:ku}, from partial
+%traces of $(C^{(n)})^m$: for $x=(1,1)$, $m=2$, the product with simple factors has size $0.63$ and the product
+%with each $\lambda_\mu$ repeated according to the number of $\mu$ has size $7\times10^{-15}$; likewise for
+%$x=(1,1)$, $m=3$ and $x=(1,1,1)$, $m=2$. A coincidence $\lambda_\mu=\lambda_{\mu'}$ with comparable $\mu,\mu'$
+%does not always produce such a term: in the conventions of Section~\ref{sec:ku} with $n=2$, $m=2$, $q=0.7$,
+%the twist $x=(0.49,1)$ does, and $x=(1,0.49)$ does not, although two of the three $\lambda_\mu$ coincide in
+%both cases.
+%\end{observation}
+
+%\begin{observation}[$n=3$, $m=2$]\label{obs:spectral}
+%For $n=3$, $q=0.7$, $x=(3,2,1)$, let $y_k$ be $P_x^k\bigl((C^{(3)})^2\bigr)$ acting on $(\C^3)^{\otimes r}$,
+%computed as a partial twisted trace over $k$ further tensor factors. With $\lambda_\mu=\sum_ax_ap^{\,\mu_a}$
+%for the six $\mu$ with $|\mu|=2$, namely $3.45$, $3.7203$, $3.96$, $4.47$, $4.4802$, $5.2401$, the
+%combination $\prod_\mu(P_x-\lambda_\mu)$ applied to $(C^{(3)})^2$ has largest entry about $5\times10^{-9}$ for
+%$r=1,2,3$, while $y_6$ has entries of size $8\times10^{5}$. The six components obtained by Lagrange
+%interpolation are all nonzero and add up to $(C^{(3)})^2$ to $10^{-7}$; five of them are not diagonal
+%matrices. So all six eigenvalues allowed by Theorem~\ref{thm:spectrum} occur in this case, with a semisimple
+%action, and this is the case where $P_x$ leaves the Gelfand--Tsetlin subalgebra
+%(Observation~\ref{obs:rank3}). Scripts \texttt{spectral\_test.py}, \texttt{spectral\_components.py}.
+%\end{observation}
+
+%\begin{observation}[Simple factors suffice]\label{obs:diag}
+%If $P_x$ had a Jordan block on the cyclic subspace of $(C^{(n)})^m$, the product
+%$\prod_{|\mu|=m}(P_x-\lambda_\mu)$ with each factor taken once would not annihilate $(C^{(n)})^m$. Acting on
+%$(\C^n)^{\otimes r}$, the largest entry of this product applied to $(C^{(n)})^m$, divided by the largest
+%entry of $P_x^K\bigl((C^{(n)})^m\bigr)$ with $K$ the number of factors, is as follows.
+%\begin{center}
+%\begin{tabular}{cccccc}
+%$n$&$m$&$r$&$q$&$x$&ratio\\\hline
+%$2$&$2$&$2$&$0.7$&$(3,1)$&$4\times10^{-16}$\\
+%$2$&$3$&$2$&$0.7$&$(3,1)$&$5\times10^{-16}$\\
+%$2$&$4$&$2$&$0.7$&$(3,1)$&$3\times10^{-16}$\\
+%$2$&$5$&$2$&$0.7$&$(3,1)$&$2\times10^{-15}$\\
+%$2$&$3$&$3$&$1.3$&$(0.8,2.1)$&$8\times10^{-16}$\\
+%$2$&$4$&$1$&$0.5$&$(1.7,1.2)$&$6\times10^{-16}$\\
+%$3$&$2$&$2$&$1.2$&$(0.9,2.2,1.4)$&$1\times10^{-14}$\\
+%$3$&$3$&$1$&$0.7$&$(3,2,1)$&$3\times10^{-13}$
+%\end{tabular}
+%\end{center}
+%So no Jordan block is seen in any of these cases, in agreement with Theorem~\ref{thm:diag}. This tests the image of $(C^{(n)})^m$ in
+%$\End\bigl((\C^n)^{\otimes r}\bigr)$ for the stated $r$ only. Script \texttt{diag\_test.py}.
+%\end{observation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:moments}]
+In the conventions of Section~\ref{sec:mirror}, part (1) is Theorem~\ref{thm:spectrum}(3) and (4), and part (2) is
+Theorem~\ref{thm:diag}, whose hypothesis holds when the $\lambda_\mu$ are pairwise distinct. Reversing the order of
+the indices and of the tensor factors exchanges the two conventions (Remark~\ref{rem:reversal}); it takes $C_1$ to
+$\widehat C$ and the twist $x$ to $(x_n,\dots,x_1)$, and the set $\{\lambda_\mu:|\mu|=m\}$ is symmetric in the
+$x_a$. The elements $c_\mu$ are built from $P_x$ and $\widehat C$ alone, so they do not depend on $k$. The formula
+for $\psi_N$ follows from Lemma~\ref{lem:markov}.
+\end{proof}
+
+\section{The case $k=1$: a state, and the classical process}\label{sec:k1}
+
+For $k=1$ the constructions of \cite{Ku} go through with the twist, and this section records how.
+Only one value of $q$ is used; the version with several values $q_j$ in \cite{Ku} is not considered.
+
+\subsection{The state and the walk}
+For $t\ge0$ let
+\[
+\langle u\rangle_{t,x}=e^{-t\,e_1(x)}\sum_{\lambda}c_\lambda(t)\,\Tr_{V_\lambda}\bigl(u\,x^E\bigr),\qquad
+e^{t\,e_1(y)}=\sum_\lambda c_\lambda(t)\,s_\lambda(y),\quad c_\lambda(t)\ge0 .
+\]
+This is a state on $\Uq$ for real $q$. Indeed $\langle 1\rangle_{t,x}=1$, and
+\[
+\Tr_{V_\lambda}\bigl(uu^*x^E\bigr)=\Tr_{V_\lambda}\bigl(x^{E/2}\,uu^*\,x^{E/2}\bigr)\ge0,
+\]
+because $x^E$ is a positive operator and $V_\lambda$ is a $*$-representation. For $x=(1,\dots,1)$ it is the state of
+\cite[(17)]{Ku}. Let $P^{(x)}_t=(\id\otimes\langle\cdot\rangle_{t,x})\circ\Delta
+=\exp\bigl(t\,(P_x-e_1(x))\bigr)$, and define $\omega$ and the maps $j_k$ as in \cite[Section~4]{Ku},
+with $\langle\cdot\rangle_{t,x}$ in place of $\langle\cdot\rangle_t$.
+
+\begin{proposition}\label{prop:k1walk}
+The statements \textup{(1a), (2a), (3a), (4a), (5a)} of \cite[Theorem~4.2]{Ku} hold for
+$P^{(x)}_t$, $\omega$ and $j_k$. In particular, for $n_1\le\dots\le n_r$ and $X_i\in\Uq$,
+\[
+\omega\bigl(j_{n_1}(X_1)\cdots j_{n_r}(X_r)\bigr)=
+\Bigl\langle X_1\cdot P^{(x)}_{t_{n_2}-t_{n_1}}\bigl(X_2\cdot P^{(x)}_{t_{n_3}-t_{n_2}}(\cdots X_r)\bigr)\Bigr\rangle_{t_{n_1},x}.
+\]
+\end{proposition}
+
+\begin{proof}
+The proofs in \cite{Ku} use the product form of $\omega$, coassociativity, and the fact that the
+trace of $u$ over $V_\lambda\otimes V_\mu$ is $\sum\Tr_{V_\lambda}(u_1)\Tr_{V_\mu}(u_2)$. With the
+twist this becomes
+\[
+\sum\Tr_{V_\lambda}\bigl(u_1x^E\bigr)\Tr_{V_\mu}\bigl(u_2x^E\bigr)=\Tr_{V_\lambda\otimes V_\mu}\bigl(u\,x^E\bigr),
+\]
+which holds because $x^E$ is grouplike. Nothing else changes.
+\end{proof}
+
+\subsection{Observables and the classical process}
+For $u\in U_q(\gl_m)$ and $\mu\in\mathbb{GT}_m$ put
+\[
+O^x_u(\mu)=\frac{\Tr_{V_\mu}\bigl(u\,x_{[m]}^E\bigr)}{s_\mu(x_1,\dots,x_m)},\qquad x_{[m]}=(x_1,\dots,x_m),
+\]
+and for $m\le n$ let
+$\Lambda^x(\lambda,\mu)=s_\mu(x_1,\dots,x_m)\,s_{\lambda/\mu}(x_{m+1},\dots,x_n)/s_\lambda(x)$ for
+$\lambda\in\mathbb{GT}_n$, $\mu\in\mathbb{GT}_m$. Since $u\in U_q(\gl_m)$ commutes with $q^{E_{ll}}$
+for $l>m$, branching gives
+\begin{equation}\label{eq:obsbranch}
+\frac{\Tr_{V_\lambda}(u\,x^E)}{s_\lambda(x)}=\sum_{\mu\in\mathbb{GT}_m}\Lambda^x(\lambda,\mu)\,O^x_u(\mu),
+\end{equation}
+the analog of \cite[(24)]{Ku}. Let $Q^{(n)}_t$ be the kernel on $\mathbb{GT}_n$
+\[
+Q^{(n)}_t(\lambda,\tau)=e^{-t\,e_1(x)}\sum_\mu c_\mu(t)\,c^{\tau}_{\lambda\mu}\,\frac{s_\tau(x)}{s_\lambda(x)},
+\]
+which is stochastic because $s_\lambda(x)\,e^{t\,e_1(x)}=\sum_{\tau}\bigl(\sum_\mu c_\mu(t)c^\tau_{\lambda\mu}\bigr)s_\tau(x)$.
+
+\begin{proposition}\label{prop:k1center}
+\textup{(1)} $\langle u\rangle_{t,x}=\E\bigl[O^x_u(\lambda(t))\bigr]$, where $\lambda(t)$ has the law
+$e^{-t\,e_1(x)}c_\lambda(t)\,s_\lambda(x)$, the Schur measure with specializations $x$ and Plancherel
+of parameter $t$. \textup{(2)} $Q^{(n)}_t\,O^x_u=O^x_{P^{(x)}_tu}$ for $u\in\Uq$. \textup{(3)} For the
+discrete-time walk, $\psi_N(\widehat C^{(r)})$ at $k=1$ is $H_N(r)/e_1^N$ of
+Remark~\ref{rem:duality} with $t=p$, the first moment of the level $r$ of the Schur process.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)} is the definition. For \textup{(2)}, as in \cite[Proposition~5.1]{Ku},
+$\Tr_{V_\lambda\otimes V_\mu}(u\,x^E)=\sum_\tau c^\tau_{\lambda\mu}\Tr_{V_\tau}(u\,x^E)$ gives
+$\langle P^{(x)}_tu\rangle$ in the state attached to $V_\lambda$ equal to
+$\sum_\tau Q^{(n)}_t(\lambda,\tau)O^x_u(\tau)$. \textup{(3)} is Theorem~\ref{thm:chain} at $t=p$,
+where the second product in $B^{(r)}_j$ is $1$.
+\end{proof}
+
+\begin{theorem}[Space-like paths]\label{thm:k1}
+Let $(\lambda^{(1)}(t),\dots,\lambda^{(n)}(t))_{t\ge0}$ be a Markov process on Gelfand--Tsetlin
+patterns with the following properties.
+\begin{itemize}
+\item[(H1)] For each $m$ the level $\lambda^{(m)}$ is Markov in its own filtration and with respect
+to the filtration of the levels $m'\ge m$, with semigroup $Q^{(m)}_t$ \textup{(}defined with
+$x_1,\dots,x_m$\textup{)}.
+\item[(H2)] At each fixed time, for $M\le N$,
+$\mathbb P\bigl(\lambda^{(M)}(t)=\mu\mid\lambda^{(N)}(t)=\lambda\bigr)=\Lambda^x(\lambda,\mu)$, and
+given $\lambda^{(N)}(t)$ the level $\lambda^{(M)}(t)$ is independent of the levels $N'\ge N$ at times
+$\le t$.
+\item[(H3)] $\lambda^{(n)}(0)$ is the empty pattern, so that $\lambda^{(n)}(t)$ has the law in
+Proposition~\ref{prop:k1center}\textup{(1)}.
+\end{itemize}
+Let $N_1\ge\dots\ge N_r$, $t_1\le\dots\le t_r$, $Z_j\in Z(U_q(\gl_{N_j}))$ for $j<r$ and
+$Y\in U_q(\gl_{N_r})$. Then
+\[
+\omega\bigl(j_{t_1}(Z_1)\cdots j_{t_{r-1}}(Z_{r-1})\,j_{t_r}(Y)\bigr)
+=\E\Bigl[O^x_{Z_1}\bigl(\lambda^{(N_1)}(t_1)\bigr)\cdots O^x_{Z_{r-1}}\bigl(\lambda^{(N_{r-1})}(t_{r-1})\bigr)\,O^x_{Y}\bigl(\lambda^{(N_r)}(t_r)\bigr)\Bigr].
+\]
+\end{theorem}
+
+\begin{proof}
+The proof of \cite[Theorem~5.2]{Ku} applies with three substitutions: $\dim\lambda$ is replaced by
+$s_\lambda(x)$, the kernel $\Lambda$ by $\Lambda^x$, and \cite[(21), (22), (24)]{Ku} by (H1), (H2) and
+\eqref{eq:obsbranch}. The left side is rewritten by Proposition~\ref{prop:k1walk}. The induction on
+$r$ uses, for a central $Z_r$ and any $Y'$, that
+$\Tr_{V_\mu}(Z_r\,Y'\,x^E)=\chi_\mu(Z_r)\Tr_{V_\mu}(Y'\,x^E)$, so that
+$O^x_{Z_rY'}=O^x_{Z_r}\cdot O^x_{Y'}$ on $\mathbb{GT}_{N_r}$; then Proposition~\ref{prop:k1center}(2)
+for the level $N_r$ and \eqref{eq:obsbranch} to descend to the level $N_{r+1}$.
+\end{proof}
+
+\begin{remark}
+For $x=(1,\dots,1)$ the process of \cite[Section~5.1]{Ku} satisfies (H1)--(H3). For general $x$ the
+natural candidate is the same push-block dynamics in which the particles of level $m$ jump at rate
+$x_m$, whose fixed-time laws are Schur processes with specialization $x$. That this process
+satisfies (H1) and (H2) is expected from the literature on Schur dynamics but was not checked
+against a source, so Theorem~\ref{thm:k1} is stated conditionally on (H1)--(H3). The order
+$N_1\ge\dots\ge N_r$, $t_1\le\dots\le t_r$ is the space-like condition; along time-like paths the
+observables $j_{t_i}(Z_i)$ do not commute, and Theorem~\ref{thm:ku} is what replaces the
+preservation of the center in the computation of their mixed moments.
+\end{remark}
+
+% \section{Relation to the shuffle algebra}\label{sec:shuffle}
+% 
+% The cross factor of \eqref{eq:contour} is the structure function of the shuffle algebra $\mathcal S$
+% recalled in Section~\ref{sec:shufflebg}. This section records how that algebra meets the walk. The exchange relation \eqref{eq:exchange}, which
+% contains $t$, holds for the walk after the Etingof--Kirillov functional is applied; the cubic relation,
+% which does not contain $t$, holds for operators on $\Uq$ themselves.
+% 
+% \subsection{The walk and the shuffle generators}
+% Let $M$ be multiplication by $\widehat C$ on $\Uq$, and define operators on $\Uq$ by
+% \[
+% \mathcal E_0=M,\qquad \mathcal E_{d+1}=\frac{1}{p-1}\,[P_x,\mathcal E_d].
+% \]
+% They do not depend on $k$. For instance $\mathcal E_1(1)=\sum_{r}p^{\,n-1}\,x_r\,\Theta_r$ by \eqref{eq:kuP}.
+% 
+% \begin{proposition}[Dictionary]\label{prop:dictionary}
+% Assume that central elements act on trace functions by Macdonald operators, as quoted in
+% Section~\ref{sec:EK}. Let $w$ be a word in $M$ and $P_x$, and let $\bar w$ be the word obtained by reversing
+% the order and replacing $M$ by $\mathcal D_0$ and $P_x$ by multiplication by $e_1(x)$. Then
+% $\psi_0\bigl(w(1)\bigr)=\bar w\cdot1$. Consequently
+% \[
+% \psi_0\bigl(\mathcal E_{d_1}\cdots\mathcal E_{d_m}(1)\bigr)=\mathcal D_{d_m}\cdots\mathcal D_{d_1}\cdot1 ,
+% \]
+% which by \eqref{eq:shuffleaction} is the action on $1$ of the shuffle element $z^{d_1}*\cdots*z^{d_m}$. So
+% $\mathcal E_d\mapsto z^d$ preserves the order of products.
+% \end{proposition}
+% 
+% \begin{proof}
+% Let $w=P_x^{N_0}MP_x^{N_1}M\cdots P_x^{N_r}$ and $N=\sum N_i$. As in Lemma~\ref{lem:markov},
+% $\Psi_0(w(1))$ is the trace over $W_N$ of $\Phi_0\otimes1$, times $x^E$, times the action of
+% $\widehat C$ on the first tensor factors $W_{N_0},W_{N_0+N_1},\dots$ of $W_N$. Start with the intertwiner
+% $\Phi$ and read $w$ from the left. Tensoring an intertwiner $W\to U\otimes W$ with the identity of $\C^n$
+% multiplies its trace function by $e_1(x)$. The action of $\widehat C$ on $W$ is a module endomorphism, so
+% composing with it gives again an intertwiner $W\to U\otimes W$, and by the quoted fact its trace function,
+% divided by $\varphi_0$, is the image under $\mathcal D_0$ of the previous one. This proves the first
+% statement. The second follows because, under reversal, $\frac1{p-1}[P_x,\,\cdot\,]$ becomes
+% $\frac1{p-1}[\,\cdot\,,e_1]$, which is \eqref{eq:Dcomm}.
+% \end{proof}
+% 
+% So the elements $\mathcal E_{d_1}\cdots\mathcal E_{d_m}(1)$, which are built from multiplication by $\widehat C$
+% and the step operator $P_x$ alone, correspond under $\psi_0$ to the shuffle elements
+% $z^{d_1}*\cdots*z^{d_m}$, which span $\mathcal S$. The shuffle product is noncommutative because $M$ and $P_x$
+% do not commute. That $\mathcal D_0$ and multiplication by $e_1$ generate the image of $\mathcal S$ is known
+% \cite{We,SV,DFK}.
+% 
+% %\begin{observation}[Where $t$ enters]\label{obs:exchange}
+% %The operators $\mathcal E_d$ do not know $t$, so \eqref{eq:exchange} cannot hold for them, with the order
+% %reversed, at more than special values of $t$. For $n=2$, in exact arithmetic at one choice of $q$ and $x$,
+% %the lowest coefficient of \eqref{eq:exchange} fails for the $\mathcal E_d$ applied to $1$ when $t=p,p^2,p^3$,
+% %and it holds after applying $\psi_0$ for $k=1,2,3$, as Proposition~\ref{prop:dictionary} requires (script
+% %\texttt{shuffle\_dictionary.py}). So the cross factor is a property of the pair $(P_x,\psi_0)$, not of $P_x$
+% %alone.
+% %\end{observation}
+% 
+% \subsection{The cubic relation on $\Uq$}
+% The cubic relation contains neither $p$ nor $t$, and it does hold without a functional.
+% 
+% \begin{theorem}[Cubic relation]\label{thm:serre}
+% For every $n$ and every twist $x$, as operators on $\Uq$,
+% \[
+% \bigl[[\mathcal E_0,\mathcal E_2],\mathcal E_1\bigr]=0 .
+% \]
+% \end{theorem}
+% 
+% The proof is modulo the facts (F1), (F2) of Section~\ref{sec:mirror} and the fusion identities for $R$. It
+% uses the steps with several boxes. Let $\sigma_1,\dots,\sigma_{k-1}$ be the Hecke generators on
+% $(\C^n)^{\otimes k}$, commuting with $\Uq$, with $\sigma_i^2=h\,\sigma_i+1$ and $h=q-q^{-1}$. Put
+% \[
+% P^{(k)}(a)=\bigl(\id\otimes\Tr_{(\C^n)^{\otimes k}}(\,\cdot\;\beta_k\,x^E)\bigr)\Delta(a),\qquad
+% \beta_k=\sum_{i=0}^{k-1}\sigma_1\cdots\sigma_i\,\sigma_{i+1}^{-1}\cdots\sigma_{k-1}^{-1},
+% \]
+% so $P^{(1)}=P_x$. Let $M_-$ be multiplication by the central element $\widehat C_-$ acting on $V_\lambda$ by
+% $\sum_jy_j^{-1}$, where $y_j=p^{\lambda_j+n-j}$; thus $\widehat C$ acts by $\sum_jy_j$. Write
+% $\mathrm{ad}(Z)=[P_x,Z]$ and $[k]=(q^k-q^{-k})/(q-q^{-1})$.
+% 
+% \begin{lemma}\label{lem:powersum}
+% For $k=1,2,3$, with $c_k=[k]^2/h^{k-1}$,
+% \[
+% [P^{(k)},M]=c_k\cdot\mathrm{ad}^k(M),\qquad [P^{(k)},M_-]=(-1)^{k-1}c_k\cdot\mathrm{ad}^k(M_-).
+% \]
+% \end{lemma}
+% 
+% \begin{proof}
+% Fix $a\in\Uq$ and a module $W$, and for $b\in\End(W\otimes(\C^n)^{\otimes k})$ let $\tau(b)$ be the partial
+% trace over $(\C^n)^{\otimes k}$ of $b\cdot a\cdot(1\otimes x^E)$. The $\sigma_i$ commute with $a$ and with
+% $x^E$, so $\tau(\sigma_ib)=\tau(b\,\sigma_i)$. Let $Z_j$ be $\widehat C$ acting on $W\otimes(\C^n)^{\otimes j}$. By
+% \eqref{eq:block}, with the order of the tensor factors reversed, and the fusion identities, $Z_j-Z_{j-1}=(p-1)\,Y_j$ with $Y_{j+1}=\sigma_jY_j\sigma_j$;
+% $\sigma_i$ commutes with $Y_j$ for $j\ne i,i+1$, and $e=Y_1+\dots+Y_k$ commutes with all $\sigma_i$. Put
+% $a_j=\tau(Y_j)$. Since $\mathrm{ad}^k(M)=\sum_j(-1)^{k-j}\binom kjP_x^jMP_x^{k-j}$, the claim for $M$, divided by $p-1$, is
+% \[
+% \tau(\beta_k\,e)=c_k\cdot\bigl(\text{the $(k-1)$-st difference of }a_1,\dots,a_k\bigr).
+% \]
+% 
+% \emph{$k=2$.} From $Y_2=\sigma_1Y_1\sigma_1$, $a_2=\tau(\sigma_1^2Y_1)=h\,\tau(\sigma_1Y_1)+a_1$. Also
+% $\tau(\sigma_1Y_2)=h\,a_2+\tau(\sigma_1^{-1}Y_2)=h\,a_2+\tau(\sigma_1Y_1)$. Hence
+% $\tau(\sigma_1e)=\frac2h(a_2-a_1)+h\,a_2$, and with $\beta_2=2\sigma_1-h$,
+% $\tau(\beta_2e)=\frac{4+h^2}{h}(a_2-a_1)$. Finally $[2]^2=h^2+4$.
+% 
+% \emph{$k=3$.} Put $\delta=a_3-2a_2+a_1$, $b_j=\tau(\sigma_1\sigma_2Y_j)$, $f=\tau(\sigma_1Y_3)$ and
+% $g=\tau(\sigma_2Y_1)$. As above, $\tau(\sigma_iY_i)=\frac1h(a_{i+1}-a_i)$ and
+% $\tau(\sigma_iY_{i+1})=h\,a_{i+1}+\frac1h(a_{i+1}-a_i)$. Moving generators with the cyclic property,
+% \begin{align*}
+% b_1&=\tau(Y_2\sigma_1^{-1}\sigma_2)=b_2-(a_3-a_2),\qquad
+% b_2=\tau(\sigma_1Y_3\sigma_2^{-1})=b_3-h\,f,\\
+% f&=\tau(\sigma_2\sigma_1\sigma_2Y_2)=\tau(\sigma_1\sigma_2\,\sigma_1Y_2)=h\,(b_1+b_2)+g ,
+% \end{align*}
+% where the last step uses $\sigma_1Y_2=h\,Y_2+Y_1\sigma_1$. Since $e$ is central and $\sigma_1$, $\sigma_2$ are
+% conjugate, $\tau(\sigma_1e)=\tau(\sigma_2e)=:s$, and computing both sides gives
+% $f-g=\frac2h\,\delta+h\,(a_3-a_2)$. Therefore $b_1=\delta/h^2$, $b_2=\delta/h^2+(a_3-a_2)$ and
+% $\tau(\sigma_1\sigma_2e)=3\delta/h^2+2(a_3-a_2)+h\,f$. From
+% $\tau(\beta_3e)=3\,\tau(\sigma_1\sigma_2e)-3h\,s+h^2\,\tau(e)$ and
+% $s=\frac2h(a_2-a_1)+h\,a_2+f$,
+% \[
+% \tau(\beta_3e)=\frac{9\,\delta}{h^2}+6\,\delta+h^2\,\delta=\frac{(h^2+3)^2}{h^2}\,\delta,\qquad [3]=h^2+3 .
+% \]
+% 
+% \emph{$M_-$.} Here $Z_j-Z_{j-1}=(p^{-1}-1)\,Y_j^{-1}$ and
+% $Y_{j+1}^{-1}=\sigma_j^{-1}Y_j^{-1}\sigma_j^{-1}$, so the computation applies with $\sigma_i^{-1}$ for
+% $\sigma_i$ and $-h$ for $h$. This replaces $\sigma_1\sigma_2^{-1}$ in $\beta_3$ by $\sigma_1^{-1}\sigma_2$,
+% which has the same value under $\tau(\,\cdot\;e_-)$, $e_-=\sum_jY_j^{-1}$, because
+% $\tau(\sigma_1e_-)=\tau(\sigma_2e_-)$. The result is $c_k$ with $h\to-h$.
+% \end{proof}
+% 
+% \begin{proof}[Proof of Theorem~\ref{thm:serre}]
+% Extend all operators to $\prod_\lambda\End(V_\lambda)$, which contains $\Uq$. Write $P_x=\sum_jP_j$, where $P_j$
+% uses the component $V_{\lambda+\varepsilon_j}\subset V_\lambda\otimes\C^n$. For a function $\zeta(\lambda)$, viewed
+% as a central element, $P_j(\zeta\,a)(\lambda)=\zeta(\lambda+\varepsilon_j)\,P_j(a)(\lambda)$. Let $G$ be
+% multiplication by the central element $g(\lambda)=p^{\sum_j\binom{\lambda_j}2+(n-j)\lambda_j}$, for which
+% $g(\lambda+\varepsilon_j)/g(\lambda)=y_j$. Then
+% \[
+% \mathcal E_1=\tfrac1{p-1}[P_x,M]=\sum_jy_jP_j=G^{-1}P_xG,\qquad
+% GP_xG^{-1}=\sum_jy_j^{-1}P_j=\tfrac{1}{p^{-1}-1}\,\mathrm{ad}(M_-).
+% \]
+% Since $\mathcal E_2=\frac1{p-1}[P_x,\mathcal E_1]$, it follows that
+% $G\,\mathcal E_2\,G^{-1}=\frac{p}{(p-1)^2}\,\mathrm{ad}^2(M_-)$. As $G$ commutes with $M$, the theorem is
+% equivalent to
+% \[
+% \bigl[P_x,[\mathrm{ad}^2(M_-),M]\bigr]=0 .
+% \]
+% Put $S_{ab}=[\mathrm{ad}^a(M_-),\mathrm{ad}^b(M)]$. Then $S_{00}=0$, since $M$ and $M_-$ commute, and
+% $\mathrm{ad}(S_{ab})=S_{a+1,b}+S_{a,b+1}$. Applying $\mathrm{ad}^2$ and $[P^{(2)},\cdot\,]$ to $S_{00}=0$, with
+% Lemma~\ref{lem:powersum},
+% \[
+% S_{20}+2S_{11}+S_{02}=0,\qquad S_{02}-S_{20}=0,\qquad\text{so}\quad S_{20}=S_{02}=-S_{11}.
+% \]
+% Applying $\mathrm{ad}$ to these, $S_{30}+S_{21}=S_{12}+S_{03}=-(S_{21}+S_{12})$, and applying
+% $[P^{(3)},\cdot\,]$ to $S_{00}=0$, $S_{30}+S_{03}=0$. Adding the first two,
+% $S_{21}+S_{12}=-2(S_{21}+S_{12})$, so $S_{21}+S_{12}=0$ and $\mathrm{ad}(S_{20})=0$, which is the claim.
+% \end{proof}
+% 
+% %\begin{remark}
+% %Theorem~\ref{thm:serre} was first found numerically. It was checked for $n=2$ in exact arithmetic (script
+% %\texttt{serre\_n2.py}), and for $n=2,3,4$ in floating point on elements including $E_{13}E_{32}E_{21}$ and
+% %$E_{12}$, with relative error below $10^{-15}$, while $[[\mathcal E_0,\mathcal E_1],\mathcal E_2]$ and the
+% %same expression with $\widehat C$ replaced by $\widehat C^{\,2}$ do not vanish (script
+% %\texttt{serre\_rank.py}). Lemma~\ref{lem:powersum} was checked numerically for $k=2,3$ and $n=2,3,4$ (script
+% %\texttt{serre\_lemma.py}).
+% %\end{remark}
+% 
+% \begin{remark}[Skein algebras, and what is new]\label{rem:skein}
+% Lemma~\ref{lem:powersum} is the analog of \cite[Remark~4.3]{MoS}, where it is observed that the relation
+% $[W_{mz},W_y]=\pm(s^m-s^{-m})\,W_{mz+y}$ for curves on the torus survives removing a disc when the curves $W_z$
+% and $W_y$ meet once. According to \cite[Theorem~2.7]{Hu}, the positive part of the skein algebra of the
+% punctured torus maps onto the positive part of the elliptic Hall algebra. This suggests, but we have not
+% proved, that $M$ and $P_x$ are the two basic loops on a punctured torus, and that $\psi_0$ fills in the
+% puncture and thereby introduces $t$. In that language Theorem~\ref{thm:serre} may be known. We have not
+% found it stated for operators on $\Uq$, but the search was not exhaustive: only the relevant parts of
+% \cite{MoS,Hu} were read.
+% \end{remark}
+% 
+% %\section{Numerical evidence}\label{sec:numerics}
+% 
+% %All computations are in floating point with explicit matrices, in the conventions of
+% %Section~\ref{sec:ku} unless stated. The elements $C^{(m)}$ and $\Theta_r$ are built from the root
+% %vectors, and $\Phi$ is the null space of the intertwining equations. Scripts are in the folder
+% %\texttt{scripts}.
+% 
+% % \subsection{Theorem \ref{thm:ku}}
+% % Largest error in \eqref{eq:kuP} over $1\le m\le n$, on $(\C^n)^{\otimes r}$ (script
+% % \texttt{ku\_conventions.py}):
+% % 
+% % \begin{center}
+% % \begin{tabular}{ccccc}
+% % \toprule
+% % $n$ & $q$ & $x$ & $r$ & largest error\\
+% % \midrule
+% % 2 & 0.7 & $(3,1)$ & 3 & $2\times10^{-15}$\\
+% % 3 & 0.7 & $(3,2,1)$ & 3 & $1\times10^{-14}$\\
+% % 3 & 1.3 & $(0.8,1.1,2.4)$ & 3 & $7\times10^{-15}$\\
+% % 4 & 0.6 & $(2.5,1.7,1.2,0.5)$ & 2 & $6\times10^{-14}$\\
+% % \bottomrule
+% % \end{tabular}
+% % \end{center}
+% % 
+% % The same script confirms that $C^{(n)}$ is central, that
+% % $\Theta_r=C^{(r)}-q^{-2}C^{(r-1)}$, and that $C^{(n)}$ acts on $V_\lambda$ by
+% % $q^{-2(n-1)}\sum_iq^{2(\lambda_i+n-i)}$.
+% % 
+% % \subsection{Theorem \ref{thm:chain}, Proposition \ref{prop:start} and Corollary \ref{cor:res}}
+% % Script \texttt{ku\_moments.py}; $q=0.7$. The table lists the $a$-th term of \eqref{eq:spectral},
+% % computed from the eigen-decomposition of $P_x$ and the starting functional. In every case it agrees
+% % with the residue \eqref{eq:res} to all digits shown, and the sum over $a$ agrees with
+% % $\psi_N(\widehat C)$ computed directly on $W_N$. Here $n=3$, $x=(3,2,1)$.
+% % 
+% % \begin{center}
+% % \begin{tabular}{ccccc}
+% % \toprule
+% % $k$ & $N$ & $a=1$ & $a=2$ & $a=3$\\
+% % \midrule
+% % 1 & 3 & $-0.05150063$ & $-0.02310019$ & $1.45172366$\\
+% % 2 & 0 & $0.17896604$ & $-1.30979204$ & $2.42857401$\\
+% % 2 & 1 & $0.13332970$ & $-1.08712739$ & $2.22214521$\\
+% % 2 & 2 & $0.09933063$ & $-0.90231574$ & $2.03326287$\\
+% % \bottomrule
+% % \end{tabular}
+% % \end{center}
+% % 
+% % In rank $2$, $x=(3,1)$, the same agreement holds for $k=1,2,3$ and $N=0,1,2,3$. For the starting
+% % functional, $n=3$, $k=2$, $x=(3,2,1)$: the values of $\psi_0(\widehat C^{(m)})$ for $m=1,2,3$ are
+% % $-1.4369012043$, $66.2511596383$, $1.2977480100$, and formula \eqref{eq:start}
+% % gives the same ten digits. Formula \eqref{eq:chain} holds on every level $m$ for $n=2$, $k=2,3$, $N\le3$ and for $n=3$, $k=1,2$, with relative error at most $5\times10^{-13}$, and the identity \eqref{eq:rat} was verified symbolically for $n=5$ (script \texttt{chain\_moments.py}). The equality of \eqref{eq:chaincontour} with \eqref{eq:chain} was checked in exact arithmetic for $n=3,4$, all $m$, $k=1,2,3$ (script \texttt{chain\_contour.py}). The trace function of $V$ divided by the product in \eqref{eq:phi0} is
+% % constant to $10^{-14}$ at two test points for $n=2$, $k=2,3$ and $n=3$, $k=2$.
+% % 
+% % \subsection{Observation \ref{obs:rank3}}
+% % For $n=3$, $x=(3,2,1)$, on $(\C^3)^{\otimes4}$: the commutator of $P_x((C^{(3)})^2)$ with $C^{(2)}$
+% % has largest entry $0.042$, while its commutators with $C^{(1)}$ and the Cartan vanish, and the images
+% % of the other five products commute with $C^{(2)}$ and $C^{(1)}$ to $10^{-14}$.
+% % 
+% % \subsection{Checks done in the mirrored conventions}
+% % The following were computed with the state on the first tensor factor
+% % (Section~\ref{sec:mirror}); they do not depend on the convention.
+% % Formula \eqref{eq:contour} was checked in exact rational arithmetic against repeated application of
+% % the Macdonald operator to $e_1^N$: at $t=0$ for $m\le 3$, $n\le 3$, and at $t=p^2$ for $m\le2$,
+% % $n=2$. The identity \eqref{eq:dict} was checked for $n=2$, $m\le 2$, $k\le 4$, and the limit
+% % $k\to\infty$ for $n=2$ (at $q=0.6$, $N=5$, $x=(2,1)$ the first moment is $0.51760$, $0.53761$,
+% % $0.54054$ for $k=2,4,8$, against $0.54059$ at $t=0$). The $R$-matrix was constructed numerically for
+% % $n=3$, and the two steps of the proof in Section~\ref{sec:mirror} that use it hold to $3\times10^{-15}$.
+% % 
+% % \subsection{Positivity on the Schur--Weyl dual side}
+% % This concerns a different algebra and is included for the record; it was computed for
+% % $U_q(\mathfrak{sl}_2)$ with the starting factor on the right. For $n=2$, let $A$ be the centralizer
+% % of the diagonal action on $W_N$, with its basis of paths of total spin, and let $g$ be
+% % $\nu_1-\nu_2$ for the starting partition. For $q=1$ and $q=0.999,\,0.7,\,0.4$, $k=2,3,4$,
+% % $N\le 7$: the functional is positive on the subalgebra generated by the commuting Casimirs of the
+% % partial tensor products and the swaps $\sigma_s$ of steps $s$ and $s+1$ for $s\le g$ and
+% % $s=g+2,g+4,\dots$, and it is not positive once any other $\sigma_s$ is added. The excluded swaps
+% % are those whose $2\times2$ block contains a path of weight $0$.
+% 
+\section{Status of the claims and open questions}\label{sec:status}
+
+
+
+\subsection*{Proved here}
+Theorem~\ref{thm:ku}, from the coproduct formula \cite[(10)]{Ku} and the explicit form of $C^{(m)}$; Lemma~\ref{lem:markov}; the system \eqref{eq:dualt}; Proposition~\ref{prop:tri}.
+
+\subsection*{Proved modulo quoted facts}
+Proposition~\ref{prop:start}, Theorem~\ref{thm:chain} and Corollary~\ref{cor:res}, modulo
+(EK1)--(EK3). By Lemma~\ref{lem:transport} these are the statements of \cite{EK} as quoted in
+\cite{We}, except for the orientation of the product $\varphi_0^{(m)}$, which is established for
+$m\le3$ numerically and for larger $m$ under the reservation stated in that lemma.
+Proposition~\ref{prop:center}, modulo the Etingof--Kirillov trace formula.
+Proposition~\ref{prop:rank2}, modulo \eqref{eq:phi0}. Formula \eqref{eq:contour}, modulo the formula
+of \cite{BC}. The second proof of the theorem in Section~\ref{sec:mirror}, modulo (F1) and (F2). Lemma~\ref{lem:coaction}, Theorem~\ref{thm:spectrum} and
+Corollary~\ref{cor:arbitrary}, modulo the same two facts, the identity
+$(\id\otimes\Delta)(R_{21}R_{12})=R_{21}R_{31}R_{13}R_{12}$ and the numerical form of $R$ in the vector
+representation; the last corollary also uses \eqref{eq:contour} and the Etingof--Kirillov dictionary.
+Lemma~\ref{lem:transfer} and Theorem~\ref{thm:diag}, modulo (F1), the identities
+$(\Delta\otimes\id)(R)=R_{13}R_{23}$, $(\id\otimes\Delta)(R)=R_{13}R_{12}$, and Step~4 of the proof in
+Section~\ref{sec:mirror}, which uses (F2).
+
+\subsection*{Numerical only}
+Observation~\ref{obs:rank3}, formula \eqref{eq:phi0} in these conventions, and the failure of
+diagonalizability for the untwisted walk.
+
+\subsection*{The case $k=1$}
+Section~\ref{sec:k1}: Propositions~\ref{prop:k1walk} and~\ref{prop:k1center} are proved by the
+arguments of \cite{Ku}. Theorem~\ref{thm:k1} is proved conditionally on the properties (H1)--(H3)
+of the classical process; that the push-block dynamics with level-dependent rates has these
+properties was not checked against a source.
+
+\subsection*{Closely related literature: generators and relations}
+The paper \cite{We}, read in full, proves that for generic $(q,t)$ the spherical double affine
+Hecke algebra of $GL_n$ is isomorphic to a quantum Hamiltonian reduction of
+$\mathcal D\otimes\mathcal W^\circ$, where $\mathcal D$ is the Varagnolo--Vasserot algebra of quantum
+differential operators on $GL_n$ and $\mathcal W$ a quantum Weyl algebra, through the action on
+Etingof--Kirillov intertwiners. By \cite[Theorem~3.12 and (4.13)]{We}, which go back to \cite{EK},
+inserting the central element attached to $\wedge^r$ of the dual vector representation into an
+intertwiner acts as the Macdonald operator $\mathbf s\,e_r(\mathbf Y^{-1})\,\mathbf s$, and
+multiplying by the character of $\wedge^r$ of the vector representation acts as
+$\mathbf s\,e_r(\mathbf X)\,\mathbf s$. For $r=1$ these correspond to multiplication by the
+central element $\widehat C$ and to one step of the walk $P_x$.
+So the statement that these two kinds of operators generate the rank $n$ image of the elliptic Hall algebra is
+the theorem of \cite{We} combined with \cite{SV}, and exact finite-rank relations for the operators
+$\sum_ix_i^d\prod_{j\ne i}\frac{tx_i-x_j}{x_i-x_j}T_i$ are in \cite{DFK}. The triangular form of $R$
+is \cite[(3.6)]{We} and the content eigenvalue of $R_{21}R_{12}$ follows from
+\cite[Proposition~3.3 and (3.13)]{We}, in conventions with a different coproduct. Not in \cite{We}:
+the Markov operator, the chain of Casimirs, positivity, contour formulas.
+
+\subsection*{Outcome of the literature check}
+Three assistant agents read \cite{Su}, \cite{BC2}, \cite{DFK} in full and searched for the walk
+with non-tracial state; \cite[pp.~15--26]{Ku} was then read directly.
+\begin{itemize}
+\item \emph{Known:} triangularity of $P$ on the chain Casimirs for the ordinary trace
+(Remark~\ref{rem:known}); the diagonal entries of $(\rho\otimes\id)(R_{21}R_{12})$ as Casimir differences \cite{GI}; the
+restriction of the intertwiner \cite{Su}; the $t=0$ commutator
+$[(D_n)^k,\sum_i x_i]=(1-q^k)\,x_n\,(D_{n-1}-D_n)(D_n)^{k-1}$ \cite[Lemma~6.1]{BC2}, where it is
+said that the commutation relations are for $t=0$ only; the same-rank commutator
+$[p_k,\mathcal D_{1;n}]=(1-q^k)\,\mathcal D_{1;n+k}$ and exact finite-rank quantum toroidal
+relations, including the exchange and cubic relations \cite[Lemma~4.1, Theorem~3.4]{DFK}.
+\item \emph{Not found:} a general diagonal twist in the step state for general $n$, with the
+formula of Theorem~\ref{thm:ku} and the eigenvalues $\lambda_a$; the general-$t$ system
+\eqref{eq:dualt} with lower-rank operators (neither \cite{BC2} nor \cite{DFK} has lower-rank
+operators at $t\ne0$, and \cite{DFV}, read in full, has only $[\mathcal M^a_N,\sum_ix_i]$ written
+through same-rank terms and rank recursions with a variable deleted); any
+statement that residues of nested contour integrals are spectral data of an operator on Casimirs;
+any positivity statement for the Etingof--Kirillov functional.
+\item \emph{Not read:} Biane's 1991 paper itself (only descriptions of it), and the 1992 papers on
+characteristic identities cited in \cite{GI}.
+\end{itemize}
+
+\subsection*{Open}
+\begin{enumerate}
+\item Lemma~\ref{lem:transport}: confirm from \cite{Su} or \cite{EK} that the product formula for
+the trace function of the trivial partition is stated uniformly in the rank, which removes the
+reservation in that lemma.
+\item (H1) and (H2) for the push-block dynamics with level-dependent rates, with a reference.
+\item The cross factor in \eqref{eq:contour} is not derived from the walk. The eigenvalues of $P_x$ give the
+$N$-dependence of every moment, but they identify only sums of residues with the same string lengths
+(Corollary~\ref{cor:arbitrary}). By Theorem~\ref{thm:diag} the eigen-components of $(C_1)^m$
+are $c_\mu=I_W(\varphi_K\circ\pi_\mu)$ for every $n$ and $m$; what is missing is the value of the starting
+functional on them.
+\item Twists where some $\lambda_\mu$ coincide, in particular $x=(1,\dots,1)$: describe the Jordan structure of
+$P$ on the cyclic subspace of $(C_1)^m$.
+\item For $n\ge 3$ the cyclic subspace of $\widehat C^{\,2}$ under $P_x$ leaves the Gelfand--Tsetlin
+subalgebra. Either the additional elements have the same eigenvalues or the starting functional
+vanishes on their components; which one holds is not known.
+\item The original question that started these notes, whether $t=q^{2k}$ gives a noncommutative
+process with a Tracy--Widom limit: for $k\ge2$ the functional is not positive beyond
+the center: it is not positive on the centralizer of $U_q(\gl_{n-1})$ (Remark~\ref{rem:restriction}). For $k=1$ the edge behavior of the non-commuting observables has not
+been computed.
+\end{enumerate}
 
 \begin{thebibliography}{99}
 \bibitem{Bi} P.~Biane, \emph{Quantum random walk on the dual of $SU(n)$}, Probab.\ Theory Related
