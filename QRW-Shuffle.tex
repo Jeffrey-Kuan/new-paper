@@ -168,6 +168,77 @@ $T_i\,e_1=(e_1+(p-1)x_i)\,T_i$,
 
 \subsection{Macdonald Processes}
 
+\subsection{The Etingof--Kirillov functional}\label{sec:EK}
+
+Let $k\ge 1$ be an integer and $t=p^k$. Fix $x=(x_1,\dots,x_n)$ with $x_i>0$ and let
+$x^E=x_1^{E_{11}}\cdots x_n^{E_{nn}}$. We recall the construction of \cite{EK}; see also
+\cite[Section~3.5]{We} and \cite{Su}. The statements quoted here were checked numerically in the
+cases used below. Let $\rho_n=(n-1,\dots,1,0)$, $V=V_{(k-1)\rho_n}$, and
+$U=S^{(k-1)n}\C^n\otimes{\det}^{-(k-1)}$, whose zero weight space is spanned by one vector $u_0$.
+Because the state will be applied to the last tensor factor, we take the intertwiner in the form
+$\Phi\colon V\to U\otimes V$; it is unique up to a scalar, and $\Phi_0\colon V\to V$ denotes its
+component along $u_0$. Numerically, for $n=2$, $k=2,3$ and $n=3$, $k=2$,
+\begin{equation}\label{eq:phi0}
+\Tr_V\bigl(\Phi_0\,x^E\bigr)=\varphi_0(x):=c\cdot\prod_{i<j}\prod_{s=1}^{k-1}\bigl(x_j-p^{\,s}x_i\bigr),
+\end{equation}
+which is the formula of \cite{EK} in these conventions, and central elements act on trace functions
+by Macdonald difference operators with parameters $(p,t)$.
+
+\begin{definition}
+Let $W_N=V\otimes(\C^n)^{\otimes N}$. The Etingof--Kirillov functional after $N$ steps is
+\[
+\Psi_N(a)=\Tr_{W_N}\bigl((\Phi_0\otimes 1)\cdot a\cdot x^E\bigr),\qquad
+\psi_N(a)=\Psi_N(a)/\Psi_N(1),\qquad a\in\Uq .
+\]
+For $k=1$, $V$ is trivial, $\Phi_0=1$, and $\psi_N$ is the state $\Tr_{(\C^n)^{\otimes N}}(a\,x^E)/e_1(x)^N$,
+the discrete-time, twisted version of the state of \cite{Ku}.
+\end{definition}
+
+%\begin{proposition}\label{prop:signed}
+%For every $n\ge 2$, $k\ge 2$ and $q>0$, the operator $\Phi_0$ is not semidefinite. Hence $\Psi_0$ is
+%not a positive functional on $\Uq$, and it is not positive on any $*$-subalgebra containing the
+%Cartan subalgebra.
+%\end{proposition}
+
+%\begin{proof}
+%A partial quantum trace of $\Phi$ over $V$, that is $\Tr_V(\Phi\cdot g)$ with $g$ the appropriate
+%one of $q^{\pm2\rho}$, is an invariant vector of $U$. For $k\ge2$, $U$ is a nontrivial irreducible
+%module, so this vector vanishes; in particular $\Tr_V(\Phi_0\cdot g)=0$. The operator $g$ is positive
+%and commutes with $\Phi_0$, so a semidefinite $\Phi_0$ would be zero. For the Cartan subalgebra: the
+%functional on the projection to a weight space is the corresponding monomial coefficient of
+%$\varphi_0(x)$, and by \eqref{eq:phi0} $\varphi_0$ vanishes at the positive point
+%$x=(1,p,\dots,p^{\,n-1})$, so its coefficients are not all of one sign.
+%\end{proof}
+
+\begin{proposition}\label{prop:center}
+On the center $Z(\Uq)$ the functional $\psi_N$ is positive for every $k\ge1$ whenever
+$\varphi_0(x)\ne0$, for $0<q<1$ and $x_i>0$. It is the expectation with respect to the measure on
+partitions $\nu$ of $N$ with weight proportional to $c_\nu\cdot P_\nu(x;p,t)$, where
+$e_1^N=\sum_\nu c_\nu P_\nu$. Poissonizing in $N$ gives the Macdonald measure with Plancherel
+specialization; for $k=\infty$ this is the $q$-Whittaker measure of continuous-time $q$-TASEP, so
+the $N$-step measure is that of its jump chain.
+\end{proposition}
+
+\begin{proof}[Sketch]
+On an irreducible component a central element is a scalar, so the functional on $z^*z$ is a sum of
+$|\chi(z)|^2$ times the trace function of that component, which is $P_\nu(x)\cdot\varphi_0(x)$ by
+\cite{EK}. After division by $\Psi_N(1)=e_1^N\varphi_0(x)$ the factor $\varphi_0$ cancels,
+$P_\nu(x)>0$, and the $c_\nu$ are sums of products of Pieri coefficients, which are positive for
+$0<p,t<1$.
+\end{proof}
+
+\begin{remark}\label{rem:restriction}
+For $k\ge2$ the functional is not positive on the centralizer of $U_q(\gl_{n-1})$. By
+\cite{Su}, the projection of the intertwiner onto a $U_q(\gl_{n-1})$-isotypic component is a multiple
+$c(\mu,\lambda)$ of the intertwiner of $U_q(\gl_{n-1})$, and the resulting expansion of the trace
+function contains the ratio of the two products $\varphi_0$, whose coefficients change sign. For
+$n=2$ this centralizer is the center together with the Cartan. For $n=3$, $k=2$, $q=1$ and the empty
+partition the values on the four isotypic components are proportional to $x_ax_b$,
+$-x_c(x_a+x_b)$, $x_c^2$, $0$, where $c$ is the index not in the $\gl_2$ (checked numerically in the
+conventions of Appendix~\ref{sec:mirror}).
+\end{remark}
+
+
 
 
 
@@ -179,7 +250,7 @@ Throughout $q>0$, $q\ne1$, $p=q^2$, $n$ is the rank and $N$ the number of steps.
 \subsection{Conventions}
 
 
-Fix $x=(x_1,\dots,x_n)$ with $x_i>0$ and let $x^E=x_1^{E_{11}}\cdots x_n^{E_{nn}}$. The state is
+With $x$ and $x^E$ as in Section~\ref{sec:EK}, the state is
 applied to the second tensor factor, as in \cite{Ku}:
 \[
 P_x=\bigl(\id\otimes\Tr_{\C^n}(\,\cdot\;x^E)\bigr)\circ\Delta .
@@ -188,7 +259,18 @@ Since $x^E$ is grouplike, the continuous-time operators
 $P^{(x)}_t=\exp\bigl(t\,(P_x-e_1(x))\bigr)$ are $(\id\otimes\langle\cdot\rangle_{t,x})\circ\Delta$
 for the state $\langle u\rangle_{t,x}=e^{-t\,e_1(x)}\sum_\lambda c_\lambda(t)\,\Tr_{V_\lambda}(u\,x^E)$,
 where $e^{t\,e_1(y)}=\sum_\lambda c_\lambda(t)\,s_\lambda(y)$. For $x=(1,\dots,1)$ this is the
-operator $P_t$ of \cite{Ku}.
+operator $P_t$ of \cite{Ku}. The walk and the functionals $\Psi_N$ of Section~\ref{sec:EK} are related as follows.
+
+\begin{lemma}[Markov property]\label{lem:markov}
+$\Psi_N(a)=\Psi_{N-1}(P_x(a))$. Consequently $\Psi_N=\Psi_0\circ P_x^N$ and
+$\psi_N(a)=\psi_0(P_x^N(a))/e_1(x)^N$.
+\end{lemma}
+
+\begin{proof}
+On $W_N=W_{N-1}\otimes\C^n$ the element $a$ acts through $\Delta(a)$, the twist is
+$x^E\otimes x^E$, and $\Phi_0\otimes1$ acts on the first factor only. Taking the trace over the last
+factor gives $P_x(a)$ acting on $W_{N-1}$. Also $P_x(1)=e_1(x)$.
+\end{proof}
 
 \begin{theorem}\label{thm:ku}
 For $1\le m\le n$,
@@ -280,86 +362,6 @@ $\Theta_1$ and $Y_2=\Theta_2+\frac{(1-p)\,x_1}{p\,(x_1-x_2)}\cdot\Theta_1$, and
 \]
 \end{corollary}
 
-\section{The Etingof--Kirillov functional}\label{sec:EK}
-
-Let $k\ge 1$ be an integer and $t=p^k$. We recall the construction of \cite{EK}; see also
-\cite[Section~3.5]{We} and \cite{Su}. The statements quoted here were checked numerically in the
-cases used below. Let $\rho_n=(n-1,\dots,1,0)$, $V=V_{(k-1)\rho_n}$, and
-$U=S^{(k-1)n}\C^n\otimes{\det}^{-(k-1)}$, whose zero weight space is spanned by one vector $u_0$.
-Because the state will be applied to the last tensor factor, we take the intertwiner in the form
-$\Phi\colon V\to U\otimes V$; it is unique up to a scalar, and $\Phi_0\colon V\to V$ denotes its
-component along $u_0$. Numerically, for $n=2$, $k=2,3$ and $n=3$, $k=2$,
-\begin{equation}\label{eq:phi0}
-\Tr_V\bigl(\Phi_0\,x^E\bigr)=\varphi_0(x):=c\cdot\prod_{i<j}\prod_{s=1}^{k-1}\bigl(x_j-p^{\,s}x_i\bigr),
-\end{equation}
-which is the formula of \cite{EK} in these conventions, and central elements act on trace functions
-by Macdonald difference operators with parameters $(p,t)$.
-
-\begin{definition}
-Let $W_N=V\otimes(\C^n)^{\otimes N}$. The Etingof--Kirillov functional after $N$ steps is
-\[
-\Psi_N(a)=\Tr_{W_N}\bigl((\Phi_0\otimes 1)\cdot a\cdot x^E\bigr),\qquad
-\psi_N(a)=\Psi_N(a)/\Psi_N(1),\qquad a\in\Uq .
-\]
-For $k=1$, $V$ is trivial, $\Phi_0=1$, and $\psi_N$ is the state $\Tr_{(\C^n)^{\otimes N}}(a\,x^E)/e_1(x)^N$,
-the discrete-time, twisted version of the state of \cite{Ku}.
-\end{definition}
-
-\begin{lemma}[Markov property]\label{lem:markov}
-$\Psi_N(a)=\Psi_{N-1}(P_x(a))$. Consequently $\Psi_N=\Psi_0\circ P_x^N$ and
-$\psi_N(a)=\psi_0(P_x^N(a))/e_1(x)^N$.
-\end{lemma}
-
-\begin{proof}
-On $W_N=W_{N-1}\otimes\C^n$ the element $a$ acts through $\Delta(a)$, the twist is
-$x^E\otimes x^E$, and $\Phi_0\otimes1$ acts on the first factor only. Taking the trace over the last
-factor gives $P_x(a)$ acting on $W_{N-1}$. Also $P_x(1)=e_1(x)$.
-\end{proof}
-
-%\begin{proposition}\label{prop:signed}
-%For every $n\ge 2$, $k\ge 2$ and $q>0$, the operator $\Phi_0$ is not semidefinite. Hence $\Psi_0$ is
-%not a positive functional on $\Uq$, and it is not positive on any $*$-subalgebra containing the
-%Cartan subalgebra.
-%\end{proposition}
-
-%\begin{proof}
-%A partial quantum trace of $\Phi$ over $V$, that is $\Tr_V(\Phi\cdot g)$ with $g$ the appropriate
-%one of $q^{\pm2\rho}$, is an invariant vector of $U$. For $k\ge2$, $U$ is a nontrivial irreducible
-%module, so this vector vanishes; in particular $\Tr_V(\Phi_0\cdot g)=0$. The operator $g$ is positive
-%and commutes with $\Phi_0$, so a semidefinite $\Phi_0$ would be zero. For the Cartan subalgebra: the
-%functional on the projection to a weight space is the corresponding monomial coefficient of
-%$\varphi_0(x)$, and by \eqref{eq:phi0} $\varphi_0$ vanishes at the positive point
-%$x=(1,p,\dots,p^{\,n-1})$, so its coefficients are not all of one sign.
-%\end{proof}
-
-\begin{proposition}\label{prop:center}
-On the center $Z(\Uq)$ the functional $\psi_N$ is positive for every $k\ge1$ whenever
-$\varphi_0(x)\ne0$, for $0<q<1$ and $x_i>0$. It is the expectation with respect to the measure on
-partitions $\nu$ of $N$ with weight proportional to $c_\nu\cdot P_\nu(x;p,t)$, where
-$e_1^N=\sum_\nu c_\nu P_\nu$. Poissonizing in $N$ gives the Macdonald measure with Plancherel
-specialization; for $k=\infty$ this is the $q$-Whittaker measure of continuous-time $q$-TASEP, so
-the $N$-step measure is that of its jump chain.
-\end{proposition}
-
-\begin{proof}[Sketch]
-On an irreducible component a central element is a scalar, so the functional on $z^*z$ is a sum of
-$|\chi(z)|^2$ times the trace function of that component, which is $P_\nu(x)\cdot\varphi_0(x)$ by
-\cite{EK}. After division by $\Psi_N(1)=e_1^N\varphi_0(x)$ the factor $\varphi_0$ cancels,
-$P_\nu(x)>0$, and the $c_\nu$ are sums of products of Pieri coefficients, which are positive for
-$0<p,t<1$.
-\end{proof}
-
-\begin{remark}\label{rem:restriction}
-For $k\ge2$ the functional is not positive on the centralizer of $U_q(\gl_{n-1})$ either. By
-\cite{Su}, the projection of the intertwiner onto a $U_q(\gl_{n-1})$-isotypic component is a multiple
-$c(\mu,\lambda)$ of the intertwiner of $U_q(\gl_{n-1})$, and the resulting expansion of the trace
-function contains the ratio of the two products $\varphi_0$, whose coefficients change sign. For
-$n=2$ this centralizer is the center together with the Cartan. For $n=3$, $k=2$, $q=1$ and the empty
-partition the values on the four isotypic components are proportional to $x_ax_b$,
-$-x_c(x_a+x_b)$, $x_c^2$, $0$, where $c$ is the index not in the $\gl_2$ (checked numerically in the
-conventions of Appendix~\ref{sec:mirror}).
-\end{remark}
-
 \section{The case $k=1$: a state, and the classical process}\label{sec:k1}
 
 For $k=1$ the constructions of \cite{Ku} go through with the twist, and this section records how.
@@ -422,7 +424,7 @@ which is stochastic because $s_\lambda(x)\,e^{t\,e_1(x)}=\sum_{\tau}\bigl(\sum_\
 $e^{-t\,e_1(x)}c_\lambda(t)\,s_\lambda(x)$, the Schur measure with specializations $x$ and Plancherel
 of parameter $t$. \textup{(2)} $Q^{(n)}_t\,O^x_u=O^x_{P^{(x)}_tu}$ for $u\in\Uq$. \textup{(3)} For the
 discrete-time walk, $\psi_N(\widehat C^{(m)})$ at $k=1$ is $H_N(m)/e_1^N$ of
-Section~\ref{sec:duality} with $t=p$, the first moment of the level $m$ of the Schur process.
+Remark~\ref{rem:duality} with $t=p$, the first moment of the level $m$ of the Schur process.
 \end{proposition}
 
 \begin{proof}
@@ -686,35 +688,22 @@ Lemma~\ref{lem:markov} and the value of the starting functional; the Macdonald o
 to $g_m$ once, at $N=0$, and never to $e_1^N$. By Proposition~\ref{prop:start} for general $N$ one
 also has $G_N(m)=D^{(m)}(e_1^N g_m)/g_m$, so \eqref{eq:chain} can be checked independently. For
 $m<n$ and $k\ge2$ the numbers $B^{(m)}_j$ are not the residue coefficients of the level-$m$ Macdonald
-measure; compare Section~\ref{sec:duality}.
+measure; compare Remark~\ref{rem:duality}.
 \end{remark}
 
-\subsection{Relation to duality}\label{sec:duality}
+\begin{remark}\label{rem:duality}
 Let $D^{(m)}$ be the first Macdonald operator with parameters $(p,t)$ in the variables
-$x_1,\dots,x_m$, let $D^{(0)}=0$, and let $H_N(m)=D^{(m)}e_1(x)^N$. By \cite{BC}, $H_N(m)/e_1^N$ is
-the expectation of the first-moment observable over the level of the Macdonald process built on
-$x_1,\dots,x_m$. The elementary identity
+$x_1,\dots,x_m$, let $D^{(0)}=0$, and let $H_N(m)=D^{(m)}e_1(x)^N$; by \cite{BC}, $H_N(m)/e_1^N$ is the
+first moment of the level $m$ of the Macdonald process built on $x_1,\dots,x_m$. The elementary identity
 $[D^{(m)},e_1]=(p-1)\sum_{b\le m}t^{\,m-b}x_b\cdot(D^{(b)}-D^{(b-1)})$ gives the closed system
 \begin{equation}\label{eq:dualt}
-H_{N+1}(m)=e_1(x)\cdot H_N(m)-(1-p)\sum_{b=1}^{m}t^{\,m-b}\,x_b\cdot\bigl(H_N(b)-H_N(b-1)\bigr),
+H_{N+1}(m)=e_1(x)\cdot H_N(m)-(1-p)\sum_{b=1}^{m}t^{\,m-b}\,x_b\cdot\bigl(H_N(b)-H_N(b-1)\bigr).
 \end{equation}
-checked in exact arithmetic for $n\le 4$. Three members of this family matter here.
-\begin{itemize}
-\item $t=0$: the system is two-term,
-$H_{N+1}(m)=\lambda_m\cdot H_N(m)+(1-p)\cdot x_m\cdot H_N(m-1)$. This is the duality of $q$-TASEP
-with the $q$-boson process for one dual particle, for the jump chain; compare
-\cite[Lemma~6.1]{BC2}.
-\item $t=p$: the system has exactly the coefficients of \eqref{eq:kuhat}.
-\item $t=p^k$: the system satisfied by the level moments of the model of Section~\ref{sec:EK}.
-\end{itemize}
-So Theorem~\ref{thm:ku} is not the $q$-TASEP duality. It is the $t=p$ member of the family
-\eqref{eq:dualt}, holding as an identity in $\Uq$ and therefore for every $k$. For $k=1$ the two
-coincide: $\Psi_N(\widehat C^{(m)})=H_N(m)$, the level moments of the Schur process with
-specialization $x$. For $k\ge2$ the quantities $\Psi_N(\widehat C^{(m)})$ and $H_N(m)$ are
-different: both are combinations of $\lambda_j^N$, $j\le m$, and they satisfy the $t=p$ and the
-$t=p^k$ system respectively. The level moment $H_N(m)$ is obtained from the same operator $P_x$ and
-the same element $\widehat C^{(m)}$, paired with the starting functional of the subalgebra
-$U_q(\gl_m)$ in place of that of $\Uq$.
+For $t=0$ it is the duality of $q$-TASEP with the $q$-boson process for one dual particle
+\cite[Lemma~6.1]{BC2}, and for $t=p$ it has the coefficients of \eqref{eq:kuhat}. So Theorem~\ref{thm:ku} is
+the $t=p$ member of this family, not the duality. For $k=1$, $\Psi_N(\widehat C^{(m)})=H_N(m)$; for $k\ge2$
+the two differ, since they satisfy the systems with $t=p$ and $t=p^k$ respectively.
+\end{remark}
 
 \subsection{Arbitrary moments: the spectrum of the Markov operator}\label{sec:arbitrary}
 Already in degree two the walk leaves the Gelfand--Tsetlin subalgebra.
@@ -1252,7 +1241,7 @@ Proposition~\ref{prop:start}, Theorem~\ref{thm:chain} and Corollary~\ref{cor:res
 (EK1)--(EK3). By Lemma~\ref{lem:transport} these are the statements of \cite{EK} as quoted in
 \cite{We}, except for the orientation of the product $\varphi_0^{(m)}$, which is established for
 $m\le3$ numerically and for larger $m$ under the reservation stated in that lemma.
-Propositions~\ref{prop:signed} and~\ref{prop:center}, modulo the Etingof--Kirillov trace formula.
+Proposition~\ref{prop:center}, modulo the Etingof--Kirillov trace formula.
 Proposition~\ref{prop:rank2}, modulo \eqref{eq:phi0}. Formula \eqref{eq:contour}, modulo the formula
 of \cite{BC}. The second proof of the theorem in Appendix~\ref{sec:mirror}, modulo (F1) and (F2). Lemma~\ref{lem:coaction}, Theorem~\ref{thm:spectrum} and
 Corollary~\ref{cor:arbitrary}, modulo the same two facts, the identity
@@ -1335,8 +1324,8 @@ $P$ on the cyclic subspace of $(C_1)^m$ (Observation~\ref{obs:jordan}).
 subalgebra. Either the additional elements have the same eigenvalues or the starting functional
 vanishes on their components; which one holds is not known.
 \item The original question that started these notes, whether $t=q^{2k}$ gives a noncommutative
-process with a Tracy--Widom limit: for $k\ge2$ the answer along this route is negative, by
-Proposition~\ref{prop:signed}. For $k=1$ the edge behavior of the non-commuting observables has not
+process with a Tracy--Widom limit: for $k\ge2$ the functional is not positive beyond
+the center: it is not positive on the centralizer of $U_q(\gl_{n-1})$ (Remark~\ref{rem:restriction}). For $k=1$ the edge behavior of the non-commuting observables has not
 been computed.
 \end{enumerate}
 
