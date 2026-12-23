@@ -389,6 +389,70 @@ inside the integral. The same identity is why the action \eqref{eq:shuffleaction
 product.
 \end{remark}
 
+The relations of the shuffle algebra also have a probabilistic meaning, through time. Let $0<p,t<1$, and let
+$\lambda(s)$, $s\ge0$, be the continuous-time Macdonald growth process: the Markov chain on partitions with at
+most $n$ rows whose transition probability from $\mu$ to $\nu$ in time $s$ is
+\[
+e^{-s\,e_1(x)}\,c_{\nu/\mu}(s)\,\frac{P_\nu(x;p,t)}{P_\mu(x;p,t)},\qquad
+e^{s\,e_1}P_\mu=\sum_\nu c_{\nu/\mu}(s)\,P_\nu .
+\]
+Put $O(\lambda)=\sum_{i=1}^np^{\,\lambda_i}t^{\,n-i}$ and
+$\mathcal B(s)=e^{-s\,e_1}\,\mathcal D_0\,e^{s\,e_1}$, where $e_1$ acts by multiplication. Since
+$\mathcal D_0P_\nu=O(\nu)P_\nu$, for a fixed starting partition $\mu$ and $s_1\ge s_2\ge0$,
+\begin{equation}\label{eq:twotime}
+F(s_1,s_2):=\E_\mu\bigl[O(\lambda(s_1))\,O(\lambda(s_2))\bigr]
+=\frac{\bigl(\mathcal B(s_1)\,\mathcal B(s_2)\,P_\mu\bigr)(x)}{P_\mu(x)} .
+\end{equation}
+By \eqref{eq:Dcomm}, $\frac{d^r}{ds^r}\mathcal B(s)=(p-1)^r\,e^{-s\,e_1}\,\mathcal D_r\,e^{s\,e_1}$. So
+multiplication by $z$ in the shuffle algebra, which takes $z^d$ to $z^{d+1}$, is the time derivative divided by
+$p-1$. The exchange relation becomes a condition on the two-time correlation when the two times coincide.
+
+\begin{proposition}\label{prop:twotime}
+For every $n$, every $x$ with $x_i>0$ and every starting partition $\mu$, at $s_1=s_2$,
+\[
+(\partial_1-t\,\partial_2)(\partial_2-p\,\partial_1)(t\,\partial_1-p\,\partial_2)\,F=0,
+\qquad \partial_i=\partial/\partial s_i,
+\]
+where the derivatives are taken from the side $s_1\ge s_2$.
+\end{proposition}
+
+\begin{proof}
+The right side of \eqref{eq:twotime} is analytic in $(s_1,s_2)$; denote it by $F$ for all $s_1,s_2$. Let
+$g(z,w)=(z-t\,w)(w-p\,z)(t\,z-p\,w)$. The polynomial on the right side of \eqref{eq:exchange} is $-g(w,z)$, so
+\eqref{eq:exchange} says that $g(z,w)\,\mathcal D(z)\mathcal D(w)+g(w,z)\,\mathcal D(w)\mathcal D(z)=0$. By
+\eqref{eq:Dcomm}, $\mathcal B(s)=\sum_{d\ge0}\frac{((p-1)s)^d}{d!}\,\mathcal D_d$, so
+$\partial_1$ and $\partial_2$ act on $\mathcal B(s_1)\mathcal B(s_2)$ in the same way as multiplication by $(p-1)z$
+and $(p-1)w$ acts on $\mathcal D(z)\mathcal D(w)$. Taking the coefficients of $z^{-a}w^{-b}$, $a,b\ge0$, in the exchange relation gives
+\[
+g(\partial_1,\partial_2)\,\mathcal B(s_1)\mathcal B(s_2)+g(\partial_2,\partial_1)\,\mathcal B(s_2)\mathcal B(s_1)=0 .
+\]
+Hence $G(s_1,s_2)=\bigl(g(\partial_1,\partial_2)F\bigr)(s_1,s_2)$ satisfies $G(s_1,s_2)=-G(s_2,s_1)$, and
+$G(s,s)=0$.
+\end{proof}
+
+\begin{remark}\label{rem:twotime}
+Neither $n$, $x$ nor $\mu$ appears in the condition. The same proof applies to two neighboring times in
+$\E_\mu[O(\lambda(s_1))\cdots O(\lambda(s_m))]$, $s_1\ge\dots\ge s_m$. For $t=0$ the observable is
+$p^{\,\lambda_n}$, and the condition follows from $\partial_2F=p\,\partial_1F$, which only says that each jump of
+$\lambda_n$ multiplies the observable by $p$. In that case the vanishing of nested contour integrals that expresses
+the same antisymmetry is used in \cite[proof of Lemma~6.1]{BC2} to derive the evolution equations of $q$-TASEP.
+The input for general $t$ is the exchange relation \cite[Theorem~3.4]{DFK}; the proposition is an
+interpretation of that relation.
+\end{remark}
+
+The correlation $F$ is also a quantity of the quantum random walk. For $t=p^k$ and the empty starting partition,
+inserting $\widehat C$ at two times of the walk and applying the starting functional gives
+\begin{equation}\label{eq:walktwotime}
+\psi_0\Bigl(P^{(x)}_{s_2}\bigl(\widehat C\cdot P^{(x)}_{s_1-s_2}(\widehat C)\bigr)\Bigr)=F(s_1,s_2),\qquad s_1\ge s_2\ge0 .
+\end{equation}
+Indeed, as in Lemma~\ref{lem:markov}, the coefficient of each power of $s_2$ and $s_1-s_2$ on the left is a trace over
+$V\otimes(\C^n)^{\otimes N_1}$ in which $\widehat C$ acts once on the first factors $V\otimes(\C^n)^{\otimes N_2}$ and once on
+the whole space. Each tensor factor $\C^n$ multiplies the trace function of an intertwiner by $e_1$, and each $\widehat C$
+acts on it by $\mathcal D_0$ after division by $\varphi_0$, so the left side is
+$e^{-s_1e_1}\mathcal D_0\,e^{(s_1-s_2)e_1}\mathcal D_0\,e^{s_2e_1}\cdot1=\mathcal B(s_1)\mathcal B(s_2)\cdot1$. The operator $P_x$ and the
+element $\widehat C$ do not depend on $t$, so in this picture the shuffle product enters through $\psi_0$.
+
+
 \section{Main Theorems}\label{sec:ku}
 
 

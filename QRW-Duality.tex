@@ -1,0 +1,954 @@
+% A tagged, accessible PDF, set up as in main.tex.
+% The first line switches tagging on. It must come before \documentclass.
+  \DocumentMetadata{lang=en, pdfversion=2.0, pdfstandard=UA-2, testphase=latest, tagging-setup={math/setup=mathml-SE}, xmp/wtpdf={reuse=false, accessibility=false}}
+
+% In the folder "styles" of this repository: heading levels, math commands
+% that say what the notation means (\xmabs, \xmunits, ...), blanks, tables.
+\RequirePackage{TailorSwiftBot_Dec_2026}
+
+\documentclass{ximera}
+  \hypersetup{pdftitle={Notes: a pairing between U_q(gl_n) and symmetric polynomials, and Markov dualities for Macdonald growth}, pdfauthor={Jeffrey Kuan}, pdfcreator={Tailor Swift Bot}, pdfproducer={Tailor Swift Bot}}
+   \pdfvariable suppressoptionalinfo=1
+\usepackage{amsmath,amsthm}
+% The Ximera class already defines these environments; here they are only
+% numbered within sections, as in main.tex.
+  \numberwithin{theorem}{section}
+  \numberwithin{proposition}{section}
+  \numberwithin{lemma}{section}
+  \numberwithin{corollary}{section}
+  \numberwithin{conjecture}{section}
+  \numberwithin{definition}{section}
+  \numberwithin{observation}{section}
+  \numberwithin{remark}{section}
+% The Ximera class labels list items (a), (b), ...; the text refers to
+% items as (1), (2), ..., so keep numbers.
+\renewcommand{\theenumi}{\textup{(\arabic{enumi})}}
+\renewcommand{\labelenumi}{\theenumi}
+\usepackage{fullpage}
+\usepackage{booktabs}
+% The first row of every table holds the column headers.
+\tagpdfsetup{table/header-rows={1}}
+\usepackage{unicode-math}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Heros}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Uq}{U_q(\gl_n)}
+
+\title{Notes: a pairing between $U_q(\mathfrak{gl}_n)$ and symmetric polynomials, and Markov dualities for Macdonald growth}
+\author{Jeffrey Kuan \\ THE Ohio State University}
+
+
+\date{Working notes, 20 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Working notes to accompany \texttt{QRW-Shuffle.tex}. They record a pairing between $\Uq$ and symmetric polynomials
+under which a step of the twisted quantum random walk is dual to multiplication by $e_1$, and the Markov dualities
+for the Macdonald growth process that follow from it. Each statement says whether it is proved, proved from quoted
+facts, or only checked numerically.
+\end{abstract}
+
+\arXmaketitle
+
+\section{Setting}
+Notation is that of \texttt{QRW-Shuffle.tex}: $q>0$, $q\ne1$, $p=q^2$, $k\ge1$ an integer, $t=p^k$,
+$x=(x_1,\dots,x_n)$ with $x_i>0$, $P_x=(\id\otimes\Tr_{\C^n}(\,\cdot\;x^E))\circ\Delta$, and $\widehat C$ is the
+Casimir element acting on $V_{\nu+(k-1)\rho_n}$ by $\sum_ip^{\,\nu_i}t^{\,n-i}$. We use the facts
+\textup{(EK1)--(EK3)} of Etingof and Kirillov as stated there: for each partition $\nu$ with at most $n$ rows there
+is, up to a scalar, one intertwiner $\Phi^\nu\colon V_{\nu+(k-1)\rho_n}\to U\otimes V_{\nu+(k-1)\rho_n}$; the trace of
+its $u_0$-component $\Phi^\nu_0$ against $x^E$ is a multiple of $P_\nu(x;p,t)\,\varphi_0(x)$; and the first
+Macdonald operator $\mathcal D_0$ multiplies $P_\nu$ by $\sum_ip^{\,\nu_i}t^{\,n-i}$.
+
+\section{The pairing}
+Normalize $\Phi^\nu$ so that $\Tr(\Phi^\nu_0\,x^E)=P_\nu(x)\,\varphi_0(x)$. For $a\in\Uq$ put
+\[
+\langle a,P_\nu\rangle=\Tr_{V_{\nu+(k-1)\rho_n}}\bigl(\Phi^\nu_0\,a\,x^E\bigr),
+\]
+and extend $\langle a,f\rangle$ linearly to symmetric polynomials $f$ in $n$ variables. The pairing depends on $k$
+and on $x$. For $\nu=\emptyset$ it is the functional $\Psi_0$.
+
+\begin{proposition}\label{prop:pairing}
+For every $a\in\Uq$ and every symmetric polynomial $f$,
+\[
+\langle\widehat C\,a,f\rangle=\langle a,\mathcal D_0f\rangle,\qquad
+\langle P_x(a),f\rangle=\langle a,e_1f\rangle .
+\]
+\end{proposition}
+
+\begin{proof}
+It suffices to take $f=P_\nu$. The element $\widehat C$ is central and acts on $V_{\nu+(k-1)\rho_n}$ by the
+eigenvalue of $\mathcal D_0$ on $P_\nu$, which gives the first identity. For the second, write
+$V=V_{\nu+(k-1)\rho_n}$. As in the Markov property of $\Psi_N$, $\langle P_x(a),P_\nu\rangle$ is the trace of
+$(\Phi^\nu_0\otimes1)\cdot a\cdot x^E$ over $V\otimes\C^n$. This module is the direct sum of the modules $V_\kappa$,
+$\kappa=\nu+(k-1)\rho_n+\varepsilon_i$, each with multiplicity one, and $a$ preserves each summand. Let $\pi_\kappa$ be
+the projections. Then $(1\otimes\pi_\kappa)(\Phi^\nu\otimes1)\pi_\kappa$ is an intertwiner
+$V_\kappa\to U\otimes V_\kappa$, so by \textup{(EK1)} it is zero unless $\kappa=\mu+(k-1)\rho_n$ for a partition
+$\mu=\nu+\varepsilon_i$, and then it equals $c_\mu\Phi^\mu$ for a scalar $c_\mu$. Hence
+\[
+\langle P_x(a),P_\nu\rangle=\sum_\mu c_\mu\,\langle a,P_\mu\rangle\qquad\text{for every }a .
+\]
+For $a=1$ the left side is $e_1(x)P_\nu(x)\varphi_0(x)$, since the trace over $V\otimes\C^n$ factors. This holds
+for every $x$, and the $P_\mu$ are linearly independent, so the $c_\mu$ are the coefficients of the Pieri formula
+$e_1P_\nu=\sum_\mu c_\mu P_\mu$. Therefore the right side is $\langle a,e_1P_\nu\rangle$.
+\end{proof}
+
+Status: proved from \textup{(EK1)--(EK3)}. Checked numerically for $n=2$, $k=2,3$, $\nu=(1,0),(2,0),(2,1)$ and four
+elements $a$, three of them not central, with relative error at most $4\times10^{-14}$ (script
+\texttt{pairing\_nonempty.py}).
+
+\begin{remark}\label{rem:shufflepairing}
+Let $M$ be multiplication by $\widehat C$, and $\mathcal E_0=M$, $\mathcal E_{d+1}=[P_x,\mathcal E_d]/(p-1)$. By the
+proposition and $[\mathcal D_d,e_1]=(p-1)\mathcal D_{d+1}$,
+\[
+\langle\mathcal E_{d_1}\cdots\mathcal E_{d_m}(a),f\rangle=\langle a,\mathcal D_{d_m}\cdots\mathcal D_{d_1}f\rangle .
+\]
+So every relation of the shuffle algebra with parameters $(p,t)$ holds for the operators $\mathcal E_d$ inside the
+pairing, with the order of products reversed. The operators $\mathcal E_d$ do not depend on $k$; the pairing does.
+\end{remark}
+
+\section{Duality with one particle}
+Let $\nu(s)$, $s\ge0$, be the continuous-time Macdonald growth process with parameters $(p,t)$ and specialization
+$x$: the generator is $(L^{\mathrm{gr}}F)(\nu)=\sum_\mu c_\mu\frac{P_\mu(x)}{P_\nu(x)}\bigl(F(\mu)-F(\nu)\bigr)$, with
+$c_\mu$ the Pieri coefficients above. Let $Y(s)$ be the following process on $\{1,\dots,n\}$ with killing, for
+$0<p<1$: at site $m$ it waits an exponential time of rate $(1-p)x_m$ and then jumps down by $j\ge1$ with probability
+$(1-p)p^{\,j-1}$; if it would land below $1$ it is killed. With $\Theta_m$ the elements of
+\texttt{QRW-Shuffle.tex}, put
+\[
+D(m,\nu)=x_m\,p^{\,m}\,\frac{\langle\Theta_m,P_\nu\rangle}{\langle1,P_\nu\rangle}.
+\]
+
+\begin{theorem}\label{thm:oneparticle}
+Let $0<p<1$ and $t=p^k$. For all $m$, $\nu$ and $s\ge0$,
+\[
+\E_\nu\bigl[D(m,\nu(s))\bigr]=\E_m\bigl[D(Y(s),\nu);\ Y\text{ alive at time }s\bigr].
+\]
+\end{theorem}
+
+\begin{proof}
+By the main theorem of \texttt{QRW-Shuffle.tex},
+$P_x(\Theta_m)=\lambda_m\Theta_m+(q-q^{-1})^2\sum_{r<m}x_r\Theta_r$ with $\lambda_m=e_1-(1-p)x_m$. For
+$b_m=x_mp^{\,m}\Theta_m$ this reads
+\[
+(P_x-e_1)\,b_m=-(1-p)x_m\,b_m+\sum_{r<m}(1-p)x_m\cdot(1-p)p^{\,m-r-1}\,b_r ,
+\]
+because $(q-q^{-1})^2=(1-p)^2/p$. The sum of the off-diagonal coefficients is $(1-p)x_m(1-p^{\,m-1})$, so this is
+the generator $L^Y$ of $Y$, the missing mass $(1-p)x_m\,p^{\,m-1}$ being the killing rate. On the other side, by
+Proposition~\ref{prop:pairing} with $f=P_\nu$ and the Pieri formula,
+$\langle(P_x-e_1)a,P_\nu\rangle/\langle1,P_\nu\rangle=L^{\mathrm{gr}}\bigl[\langle a,P_{\,\cdot}\rangle/\langle1,P_{\,\cdot}\rangle\bigr](\nu)$.
+Hence $L^{\mathrm{gr}}D(m,\cdot)(\nu)=L^YD(\cdot,\nu)(m)$, and the statement follows because the state space of $Y$
+is finite.
+\end{proof}
+
+Status: proved from Proposition~\ref{prop:pairing} and the main theorem. Checked in exact arithmetic for $n=2$,
+pointwise in $\nu$, including a value of $t$ that is not a power of $p$ (script \texttt{markov\_duality.py}); the
+extension of the statement to general $t$ is not written.
+
+\begin{remark}\label{rem:known}
+For $m=n$, $\sum_mp^{\,n-m}\Theta_m$ is the Casimir, so the observable $\sum_ip^{\,\nu_i}t^{\,n-i}$ is a combination of
+the functions $D(m,\cdot)$. The dual process does not involve $t$. One should not overstate the theorem: for every
+point $y$ the function $\nu\mapsto P_\nu(y)/P_\nu(x)$ is an eigenfunction of $L^{\mathrm{gr}}$ with eigenvalue
+$e_1(y)-e_1(x)$, again by the Pieri formula, and the $D(m,\cdot)$ are triangular combinations of these functions
+at the points $y=(x_1,\dots,p\,x_j,\dots,x_n)$, $j\le m$. The content of the theorem is that one such combination
+has nonnegative rates and comes from the chain of Casimir elements. It is equivalent to the closed system for
+first moments.
+\end{remark}
+
+\section{Several particles}
+In this section the conventions are those of the section of \texttt{QRW-Shuffle.tex} on mirrored conventions: the
+state is on the first tensor factor, $P$ is the Markov operator, $C_m$ are the Casimir elements of the subalgebras
+on the indices $m,\dots,n$, and $(\rho\otimes\id)(R_{12})=\sum_{j\ge k}e_{jk}\otimes r_{jk}$,
+$(\rho\otimes\id)(R_{21})=\sum_{k\le j}e_{kj}\otimes r'_{kj}$, with $r_{kk}=r'_{kk}=L_k$. For a module $W$,
+\[
+\ell^W=(\rho_W\otimes\id)(R_{21}R_{12}),\qquad I_W(\varphi)=(\varphi\otimes\id)(\ell^W),\qquad
+P\,I_W(\varphi)=I_W(\varphi\circ B_W),
+\]
+where $B_W(Y)=\sum_jx_j\sum_{k\le j}\rho_W(r_{jk})\,Y\,\rho_W(r'_{kj})$ on $\End(W)$. The pairing is defined as before,
+with the intertwiners of these conventions, and the proof of Proposition~\ref{prop:pairing} applies without change.
+Besides \textup{(F1)} and \textup{(F2)} of \texttt{QRW-Shuffle.tex} we use two more standard facts.
+\begin{itemize}
+\item[(F3)] For $k\le j$ let $U_{[k,j]}\subset\Uq$ be the Hopf subalgebra generated by $E_i,F_i$ ($k\le i<j$) and
+$L_i^{\pm1}$ ($k\le i\le j$), a copy of $U_q(\gl_{j-k+1})$. The elements $r_{j'k'}$, $r'_{k'j'}$ with
+$k\le k'\le j'\le j$ are the same for $\Uq$ and for $U_{[k,j]}$.
+\item[(F4)] Let $K=\prod_aL_a^{2(n-a)}$. For a partition $\lambda$, the element
+$(\Tr_{V_\lambda}(\rho_{V_\lambda}(K)\,\cdot\,)\otimes\id)(\ell^{V_\lambda})$ is central and acts on $V_\kappa$ by the Schur
+function $s_\lambda$ evaluated at the numbers $p^{\,\kappa_i+n-i}$.
+\end{itemize}
+\emph{Sources for \textup{(F1)--(F4)}}, checked on 21 December 2026 in the TeX sources of the papers.
+\begin{itemize}
+\item (F1) is \cite[(3.6)]{We}, the factorization $\mathcal R=q^{\sum_i\epsilon_i\otimes\epsilon_i}(1\otimes1+\mathcal R^*)$ with
+$\mathcal R^*$ in a completion of $\mathcal U^+\otimes\mathcal U^-$, attributed there to Drinfeld. The coproduct of
+\cite{We} is the opposite of the one used here, which exchanges the two tensor factors; the Cartan factor acts in
+$\rho\otimes\id$ by $\sum_ae_{aa}\otimes L_a$.
+\item (F2) follows from two statements of \cite[Section~3.3]{We}, namely (3.13) and Proposition~3.3 there, both
+attributed to Drinfeld: the ribbon element
+$\nu$ satisfies $\Delta(\nu)=\mathcal R_{21}\mathcal R\,(\nu\otimes\nu)$ and acts on $V_\lambda$ by $q^{\langle\lambda,\lambda+2\rho\rangle}$. On the
+component $V_{\mu+\varepsilon_i}$ of $\C^n\otimes V_\mu$ this gives the exponent
+$\langle\mu+\varepsilon_i,\mu+\varepsilon_i+2\rho\rangle-\langle\mu,\mu+2\rho\rangle-\langle\varepsilon_1,\varepsilon_1+2\rho\rangle=2(\mu_i-i+1)$.
+\item (F3): by \cite[Section~3.3]{BK}, the part of the quasi $R$-matrix of weight $\mu$ is the canonical element of
+the pairing between $U^-_{-\mu}$ and $U^+_\mu$, and for a subset $X$ of the simple roots the quasi $R$-matrix factorizes
+as a product of the one of the subalgebra of $X$ and of factors belonging to the other positive roots
+\cite[Section~9.1]{BK}. For $\mu$ in the root lattice of $X$ the spaces $U^\mp_{\mp\mu}$ lie in the subalgebra, so the
+parts of weight $\mu$ agree. The Cartan factors agree in the vector representation.
+\item (F4) is the statement of Etingof and Kirillov quoted as a theorem in \cite[Section~3.5.3]{We}: inserting the
+central element built from $V_\pi^*$ multiplies the intertwiner $\Phi^k_\lambda$ by
+$q^{|\pi|(n-1)}\,\mathrm{ch}_{V_\pi}(q^{-2(\lambda+k\delta)})$, $\delta=(n-1,\dots,0)$. For $V_\pi$ in place of its dual the variables are
+inverted. The normalization for the element used here, with $K=\prod_aL_a^{2(n-a)}$ and no extra power of $q$, was
+fixed numerically (script \texttt{sector\_proof\_checks.py}), not from the source.
+\end{itemize}
+The numbers refer to the arXiv versions; the numbers (3.6), (3.13) and Proposition~3.3 of \cite{We} are the ones
+already used in \texttt{QRW-Shuffle.tex}, and the section numbers were counted in the sources.
+
+\subsection{Sectors}
+Take $W=(\C^n)^{\otimes m}$. The Hecke algebra $H_m$ acts on $W$ and commutes with $\Uq$, so
+$B_W(hYh')=h\,B_W(Y)\,h'$ for $h,h'\in H_m$. For a primitive idempotent $e\in H_m$ of shape $\lambda\vdash m$,
+$eW\cong V_\lambda$, and $B_W$ restricted to $\End(eW)$ is $B_{V_\lambda}$. So the weight-zero part of the span of
+products of $m$ entries of $\ell$ is the sum over $\lambda\vdash m$ of the spaces $I_{V_\lambda}(\End(V_\lambda)_0^*)$, each
+preserved by $P$. For $\lambda=(m)$ and $\lambda=(1^m)$ all weight spaces of $V_\lambda$ are one-dimensional. Then
+$\End(V_\lambda)_0$ has the basis of projections $E_\mu$ onto the weight spaces, and the weights $\mu$ are the
+configurations of $m$ particles on the sites $1,\dots,n$: any number of particles per site for $(m)$, at most one
+per site for $(1^m)$.
+
+For $a\le b$ let $C^{[a,b]}$ be the Casimir element of $U_{[a,b]}$, acting on a highest weight vector of weight
+$(\nu_a,\dots,\nu_b)$ by $\sum_{i=a}^bp^{\,\nu_i+b-i}$, and $C^{[a,b]}=0$ for $a>b$. Put
+$\ell^{[k,j]}_{kk}=p^{\,k-j}\bigl(C^{[k,j]}-C^{[k+1,j]}\bigr)$.
+
+\begin{lemma}\label{lem:intervals}
+For $k<j$,\quad $r'_{kj}\,r_{jk}=\ell^{[k,j]}_{kk}-\ell^{[k,j-1]}_{kk}$.
+\end{lemma}
+
+\begin{proof}
+Apply Steps~2, 4 and~5 of the second proof of the main theorem in \texttt{QRW-Shuffle.tex} to the algebra
+$U_{[k,j]}$, whose rank is $j-k+1$ and whose last index is $j$. They give
+$L_k^2+\sum_{k<j'\le j}r'_{kj'}r_{j'k}=p^{\,k-j}(C^{[k,j]}-C^{[k+1,j]})$, where the elements $r$, $r'$ are those of
+$U_{[k,j]}$; by (F3) they are those of $\Uq$. Subtract the same identity for $U_{[k,j-1]}$.
+\end{proof}
+
+\begin{proposition}\label{prop:rates}
+Let $d=(p-1)^2/p$, $[i]=(p^i-1)/(p-1)$ and $\lambda_\mu=\sum_ax_a\,p^{\,\mu_a}$. For $\lambda=(m)$ or $(1^m)$ and every
+weight $\mu$ of $V_\lambda$,
+\[
+B_{V_\lambda}(E_\mu)=\lambda_\mu\,E_\mu+\sum_{k<j}c_{kj}(\mu)\,x_j\,E_{\mu+\varepsilon_k-\varepsilon_j},
+\]
+where, with $A=\sum_{k<l<j}\mu_l$,
+\[
+c_{kj}(\mu)=d\,[\mu_j]\,[\mu_k+1]\,p^{\,A}\quad\text{for }\lambda=(m),\qquad
+c_{kj}(\mu)=d\,p^{-A}\ \text{ if }\mu_j=1,\ \mu_k=0,\ \text{ and }0\text{ otherwise, for }\lambda=(1^m).
+\]
+\end{proposition}
+
+\begin{proof}
+The element $r_{jk}$ has weight $\varepsilon_k-\varepsilon_j$ and the weight spaces are one-dimensional, so
+$r_{jk}E_\mu r'_{kj}$ is a multiple of $E_{\mu+\varepsilon_k-\varepsilon_j}$, and taking traces the multiple is the
+eigenvalue of $r'_{kj}r_{jk}$ on the weight vector $v_\mu$. For $k=j$ this is $p^{\,\mu_j}$, which gives $\lambda_\mu$.
+For $k<j$ we use Lemma~\ref{lem:intervals}. The vector $v_\mu$ lies in an irreducible $U_{[a,b]}$-submodule: for
+$\lambda=(m)$ it is the symmetric power of degree $s=\mu_a+\dots+\mu_b$ of $\C^{b-a+1}$, and for $\lambda=(1^m)$ the
+exterior power of that degree. With $r=b-a$, $C^{[a,b]}$ therefore acts on $v_\mu$ by
+\[
+p^{\,s+r}+[r]\quad\text{for }(m),\qquad [r+1]+p^{\,r+1}-p^{\,r+1-s}\quad\text{for }(1^m).
+\]
+Insert this into Lemma~\ref{lem:intervals} for the four intervals $[k,j]$, $[k+1,j]$, $[k,j-1]$, $[k+1,j-1]$,
+whose degrees are $\mu_k+A+\mu_j$, $A+\mu_j$, $\mu_k+A$, $A$. For $(m)$ the result is
+\[
+p^{\,A-1}\bigl(p^{\,\mu_k+1}-1\bigr)\bigl(p^{\,\mu_j}-1\bigr)=d\,[\mu_j]\,[\mu_k+1]\,p^{\,A},
+\]
+and for $(1^m)$ it is $p^{-A}\bigl(1-p^{\,1-\mu_k}\bigr)\bigl(p^{-\mu_j}-1\bigr)$, which is $d\,p^{-A}$ for $\mu_j=1$,
+$\mu_k=0$ and vanishes otherwise.
+\end{proof}
+
+Status: proved modulo (F1)--(F3). The formulas were first found numerically and agree with the numerical
+operator $B_W$ for $(m)$ with $(n,m)=(3,2),(4,2),(3,3),(4,3)$ and for $(1^m)$ with $(n,m)=(3,2),(4,2)$, at
+$q=0.7$ and $q=1.4$ (scripts \texttt{dual\_gt\_basis.py}, \texttt{dual\_rates\_verify.py}).
+
+\subsection{The dual processes}
+Let $\varphi_\mu(Y)=\Tr(E_\mu Y)$ and $\ell^\lambda_\mu=I_{V_\lambda}(\varphi_\mu)$, the diagonal entry of $\ell^{V_\lambda}$ at
+the weight $\mu$. By Proposition~\ref{prop:rates} and $P\,I(\varphi)=I(\varphi\circ B)$,
+\[
+P\bigl(\ell^\lambda_\mu\bigr)=\lambda_\mu\,\ell^\lambda_\mu+\sum_{k<j}c_{kj}(\mu-\varepsilon_k+\varepsilon_j)\,x_j\,\ell^\lambda_{\mu-\varepsilon_k+\varepsilon_j} .
+\]
+Put $b_\mu=\prod_a(x_a\,p^{-a})^{\mu_a}\cdot\ell^\lambda_\mu$. Then, for $\lambda=(m)$,
+\begin{equation}\label{eq:bosongen}
+(P-e_1)\,b_\mu=-\sum_ax_a\bigl(1-p^{\,\mu_a}\bigr)b_\mu
++\sum_{k<j}x_k\bigl(1-p^{\,\mu_k}\bigr)\cdot\bigl(1-p^{\,\mu_j+1}\bigr)\prod_{k<l<j}p^{\,\mu_l+1}\cdot b_{\mu-\varepsilon_k+\varepsilon_j},
+\end{equation}
+and for $\lambda=(1^m)$ the coefficient of $b_{\mu-\varepsilon_k+\varepsilon_j}$ is $x_k(1-p)\cdot(1-p)\,p^{\,g}$ when
+$\mu_k=1$, $\mu_j=0$, where $g$ is the number of empty sites strictly between $k$ and $j$.
+
+For $0<p<1$ these are generators of Markov processes with killing.
+\begin{itemize}
+\item \emph{Shape $(m)$.} Site $k$ releases a particle at rate $x_k(1-p^{\,\mu_k})$. The particle visits the
+sites $k+1,k+2,\dots$ in turn. At site $l$ it stops with probability $1-p^{\,\mu_l+1}$ and continues with
+probability $p^{\,\mu_l+1}$. If it continues past site $n$, the process is killed.
+\item \emph{Shape $(1^m)$.} Each particle jumps at rate $(1-p)x_k$. It visits the empty sites above $k$ in turn,
+stops at each with probability $1-p$, and passes over occupied sites. If it continues past the last empty site,
+the process is killed.
+\end{itemize}
+Indeed, in \eqref{eq:bosongen} the coefficients for fixed $k$ sum to
+$x_k(1-p^{\,\mu_k})\bigl(1-\prod_{l>k}p^{\,\mu_l+1}\bigr)$, and similarly in the other case. For $m=1$ both are the
+process of Theorem~\ref{thm:oneparticle}, with the order of the sites reversed. Denote these processes by
+$Y^\lambda(s)$ and put
+\[
+D_\lambda(\mu,\nu)=\frac{\langle b_\mu,P_\nu\rangle}{\langle1,P_\nu\rangle}.
+\]
+
+\begin{theorem}\label{thm:sectors}
+Let $0<p<1$, $t=p^k$, and $\lambda=(m)$ or $(1^m)$. For all $\mu$, $\nu$ and $s\ge0$,
+\[
+\E_\nu\bigl[D_\lambda(\mu,\nu(s))\bigr]=\E_\mu\bigl[D_\lambda(Y^\lambda(s),\nu);\ Y^\lambda\text{ alive at time }s\bigr],
+\]
+where $\nu(s)$ is the Macdonald growth process. Moreover
+\[
+p^{\,nm}\sum_\mu x^{-\mu}\,D_{(m)}(\mu,\nu)=h_m\bigl(p^{\,\nu_i}t^{\,n-i}\bigr),\qquad
+p^{\,nm}\sum_\mu x^{-\mu}\,D_{(1^m)}(\mu,\nu)=e_m\bigl(p^{\,\nu_i}t^{\,n-i}\bigr),
+\]
+with $x^{-\mu}=\prod_ax_a^{-\mu_a}$ and the sums over the configurations of the respective kind.
+\end{theorem}
+
+\begin{proof}
+The first statement follows from \eqref{eq:bosongen}, its analog for $(1^m)$ and Proposition~\ref{prop:pairing},
+as in the proof of Theorem~\ref{thm:oneparticle}. For the second, $K$ acts on $v_\mu$ by $p^{\sum_a(n-a)\mu_a}$, so
+the central element of (F4) is $\sum_\mu p^{\sum_a(n-a)\mu_a}\ell^\lambda_\mu=p^{\,nm}\sum_\mu x^{-\mu}b_\mu$. It acts on
+$V_{\nu+(k-1)\rho_n}$ by $s_\lambda$ at the numbers $p^{\,\nu_i+k(n-i)}=p^{\,\nu_i}t^{\,n-i}$, and $s_{(m)}=h_m$,
+$s_{(1^m)}=e_m$.
+\end{proof}
+
+Status: proved modulo (F1)--(F4) and (EK1)--(EK3). The first statement was tested end to end: the duality
+functions were computed from intertwiners and the $R$-matrix, the generator of the growth process from the Pieri
+coefficients and Macdonald polynomials, and the two sides of
+$L^{\mathrm{gr}}D_\lambda(\mu,\cdot)(\nu)=L^{Y}D_\lambda(\cdot,\nu)(\mu)$ were compared for $m=2$: for $n=3$, $t=p$, both shapes,
+all configurations and $\nu=\emptyset,(1),(2),(1,1)$; and for $n=2$, shape $(2)$, $t=p^2$ and $t=p^3$. The relative
+error is at most $10^{-12}$ (script \texttt{duality\_end\_to\_end.py}). The identities for $h_m$ and $e_m$ rest on (F4),
+checked for $n=3$, $m=2$.
+
+\begin{remark}\label{rem:open}
+\begin{enumerate}
+\item The functions $D_\lambda(\mu,\nu)$ are not known in closed form, except for $m=1$, where they follow from the
+formula for the starting functional on the chain in \texttt{QRW-Shuffle.tex}. Their averages over the growth
+process started from the empty partition have a conjectural contour integral formula for $\lambda=(1^m)$, given in the last section.
+\item For other shapes the weight spaces are not one-dimensional and the states are pairs of weight vectors.
+In the sector $(2,1)$ for $n=3$, in the Gelfand--Tsetlin basis, no choice of signs makes all coefficients
+nonnegative (numerical). The $m$-th moment of $\sum_ip^{\,\nu_i}t^{\,n-i}$ involves all shapes $\lambda\vdash m$, so for
+$m\ge3$ it is not covered by Theorem~\ref{thm:sectors}; for $m=2$ it is $h_2+e_2$ up to the terms above.
+\item The statements are for $t=p^k$. Both sides should be rational in $t$, which would give general $t$; this is
+not written.
+\item As in Remark~\ref{rem:known}, the functions $D_\lambda(\mu,\cdot)$ are combinations of the eigenfunctions
+$\nu\mapsto P_\nu(y)/P_\nu(x)$. What the theorem adds is the positivity of the rates and the identification of the
+observables $h_m$ and $e_m$.
+\end{enumerate}
+\end{remark}
+
+\section{Comparison with the literature}
+This section records a comparison made on 20 December 2026. The papers were read only in the parts quoted.
+
+\subsection{Stochastic vertex models and Macdonald measures}
+The closest known result is \cite[Theorem~4.2]{Bo}. It equates $\E\,e_\ell(q^{\lambda_i}t^{\,n-i})$ for a Macdonald
+measure with parameters $(q,t)$ with an expectation of the height function $h$ of a stochastic higher spin six
+vertex model with quantization parameter $Q=t$:
+\[
+\E_{\mathrm{MM}}\,e_\ell\bigl(q^{\lambda_1}t^{\,n-1},\dots,q^{\lambda_n}\bigr)
+=(-1)^\ell\,\E_{\mathrm{6v}}\prod_{i=1}^{\ell}\frac{Q^{h}-Q^{\,i-1}}{1-Q^{\,i}} .
+\]
+The proof there compares two contour integral formulas, and the author writes that the algebraic nature of the
+identity is not understood and asks for a conceptual proof.
+
+In the present setting (variables $x_1,\dots,x_n$, Plancherel time $s$, $q=p$) the vertex model of \cite{Bo} can be
+read column by column, and it becomes the following process, by a direct limit of the weights
+\cite[(2.1)]{Bo} with $s_x=-q^{1/2}$: particles on the sites $1,\dots,n$, at most one per site, all sites occupied
+at time $0$; each particle jumps up at rate $(1-p)x_k$, passes over occupied sites, stops at each empty site
+with probability $1-t$, and leaves the system past site $n$; $h$ is the number of particles left. So
+\begin{equation}\label{eq:borodin}
+\E_\emptyset\Bigl[e_\ell\bigl(p^{\,\nu_i(s)}t^{\,n-i}\bigr)\Bigr]
+=(-1)^\ell\,\E_{\mathrm{full}}\prod_{i=1}^{\ell}\frac{t^{\,h(s)}-t^{\,i-1}}{1-t^{\,i}} .
+\end{equation}
+This form was checked numerically for $n=3$, $\ell=1,2,3$ and three values of $t$, to $10^{-15}$ (script
+\texttt{borodin\_comparison.py}); the limit itself is not written out here.
+
+The process in \eqref{eq:borodin} is the process of shape $(1^m)$ of Theorem~\ref{thm:sectors} with the probability
+$1-p$ of stopping replaced by $1-t$. For $t=p$, the Schur case, they are the same process. The differences are:
+\begin{itemize}
+\item In \eqref{eq:borodin} the dual process depends on $t$ and the observable $t^{\,h}$ is explicit; it holds for
+all $t$, for the empty starting partition and the full starting configuration.
+\item In Theorem~\ref{thm:sectors} the dual process does not depend on $t$, the starting partition and
+configuration are arbitrary, and $t=p^k$ enters through the duality function, which is not explicit.
+\item For $t\ne p$ the two statements are different: with the stopping probability $1-p$ in place of $1-t$,
+\eqref{eq:borodin} fails (same script).
+\end{itemize}
+The process of shape $(m)$ is of the same family. By \cite[(2.1)]{Bo}, in the limit of small $u_y$ a vertex with $g$
+vertical paths emits a path at rate proportional to $1-Q^{\,g}$, and a path arriving from the left passes with
+probability $Q^{\,g}s_x^2$ and stops with probability $1-Q^{\,g}s_x^2$. With $Q=p$ and $s_x^2=p$ this is the
+process of shape $(m)$. So both dual processes are continuous-time stochastic vertex models, of the kind studied
+in \cite{BP}.
+
+Not found in \cite{Bo}: a version for $h_m$; a duality for arbitrary starting states; a derivation from $\Uq$.
+The two papers that continue \cite{Bo} were read in the TeX source, in the parts on their scope. Both leave the
+general Macdonald case open. Borodin--Bufetov--Wheeler (arXiv:1611.09486) extend the match to several points, for
+Hall--Littlewood processes only, that is $q=0$; their method is the algebraic Bethe ansatz for the algebra of
+$t$-bosons. Bufetov--Mucciconi--Petrov (arXiv:1905.06815) build Yang--Baxter fields for spin $q$-Whittaker and spin
+Hall--Littlewood functions, that is $t=0$ or $q=0$ with a spin parameter, and remark that for Macdonald functions
+the Pieri rules are nonlocal, so that fields with scalar Markovian marginals seem unlikely. Neither paper states
+a duality of Markov processes for general $(q,t)$ or a conceptual proof of \cite[Theorem~4.2]{Bo} in that
+generality. Papers citing \cite{Bo} after 2019 were not searched.
+
+How \eqref{eq:borodin} follows from Theorem~\ref{thm:sectors} is the subject of the next section.
+
+A second search (20 December 2026) gave the following.
+\begin{itemize}
+\item The process of shape $(1^m)$ is the Hall--Littlewood PushTASEP of Ghosal (arXiv:1701.07308) on a finite
+set of sites, with a rate $x_k$ at each site: there a particle jumps $j$ steps with probability
+$(1-b)b^{\,j-1}$ and, on reaching the next particle, activates it. Passing over an occupied site is the same thing
+for indistinguishable particles. That paper obtains the process as a limit of the stochastic six vertex model.
+\item Known dualities for the stochastic six vertex model use the duality function of Sch\"utz for ASEP (Lin,
+\emph{Markov duality for stochastic six vertex model}, Electron.\ Commun.\ Probab.\ 2019; Corwin--Ghosal--Shen--Tsai,
+arXiv:1803.08120). The duality function found in the last section of these notes, a product of factors $1-t^{\,d}$ over sites,
+was not found there; these
+papers were not read, only their abstracts and search summaries.
+\item A search for papers citing \cite{Bo} found applications (Orr--Petrov, arXiv:1610.10080) and the
+Hall--Littlewood and spin extensions above, and no proof of \cite[Theorem~4.2]{Bo} for general $(q,t)$ other than
+the original one. The search was by keywords and is not a complete list of citations.
+\end{itemize}
+
+\subsection{Dualities of \texorpdfstring{$q$}{q}-TASEP type}
+In the dual of the $q$-PushASEP in \cite[Section~2.7]{CP}, a particle jumps from $j$ to $i<j$ at rate
+$a_i^{-1}(q^{-y_j}-1)\,q^{-y_i-\dots-y_{j-1}}$, and the duality carries an exponential weight \cite[(2.8)]{CP}. This is
+for a one-dimensional system related to the case $t=0$, with duality function $\prod_iq^{(x_i+i)y_i}$. The
+process of shape $(m)$ has the same form of long jumps with a different dependence on the occupation numbers. The
+$q$-TASEP duality of Borodin--Corwin--Sasamoto is also at $t=0$, with nearest-neighbor jumps; in the vertex
+model language it is the case $s_x=0$. No duality for the Macdonald growth process at general $t$ was found in
+searches. The searches were not exhaustive.
+
+\section{The identity of Borodin in the Plancherel case}
+This section derives \eqref{eq:borodin} from Theorem~\ref{thm:sectors}. The conventions are those of the section on several particles. Fix
+$t\in(0,1)$, $\ell\le n$, and a rate $r>0$. Consider particles on the sites $1,\dots,n$, at most one per site:
+each particle jumps up at rate $r\,x_k$, passes over occupied sites and stops at each empty site with
+probability $1-t$. Let $K_\ell$ be this process with $\ell$ particles, killed when a particle leaves past site $n$,
+and let $O$ be the process in which a particle leaving past site $n$ disappears. Their generators are $L^K$ and
+$L^O$.
+
+\emph{Step 1: the parameter $p$ only changes the time scale.} The operator
+$t^{\ell(\ell-1)/2}\sum_{|I|=\ell}\prod_{i\in I,\,j\notin I}\frac{t\,x_i-x_j}{x_i-x_j}\prod_{i\in I}T_i$ multiplies $P_\nu(x;p,t)$ by
+$e_\ell(p^{\,\nu_i}t^{\,n-i})$ \cite[Chapter~VI]{Mac}. Applied to $e^{s\,e_1}$ it gives
+\begin{equation}\label{eq:step1}
+\E_\emptyset\Bigl[e_\ell\bigl(p^{\,\nu_i(s)}t^{\,n-i}\bigr)\Bigr]
+=t^{\ell(\ell-1)/2}\sum_{|I|=\ell}\ \prod_{i\in I,\,j\notin I}\frac{t\,x_i-x_j}{x_i-x_j}\cdot e^{-(1-p)s\sum_{i\in I}x_i}.
+\end{equation}
+The right side depends on $p$ only through $(1-p)s$. So it is enough to treat the Schur case $p=t$, with the
+time $s'$ given by $(1-t)s'=(1-p)s$.
+
+\emph{Step 2: the duality.} Apply Theorem~\ref{thm:sectors} with the quantum group whose parameter is $q=t^{1/2}$,
+so that the parameter called $p$ there equals $t$, with $k=1$ and $\lambda=(1^\ell)$. For $k=1$ the pairing is the
+twisted trace, and $D_\lambda(S,\emptyset)=\gamma(S):=\prod_{a\in S}x_a\,t^{-a}$. The dual process is $K_\ell$ with $r=1-t$.
+With the second statement of the theorem, for the Schur growth process with parameter $t$,
+\begin{equation}\label{eq:step2}
+\E_\emptyset\Bigl[e_\ell\bigl(t^{\,\nu_i(s')+n-i}\bigr)\Bigr]
+=\sum_{|S|=\ell}x^{-S}\ \E^{K}_S\Bigl[\prod_{a\in Y(s')}x_a\,t^{\,n-a};\ Y\text{ alive at time }s'\Bigr],
+\qquad x^{-S}=\prod_{a\in S}x_a^{-1}.
+\end{equation}
+This is already an expression of the left side of \eqref{eq:borodin} through a stochastic vertex model, with
+$\ell$ particles in place of the height function.
+
+\emph{Step 3: from $\ell$ particles to the height function.} For a configuration $\eta$, a set $S$ of sites and a
+site $j$ let
+\[
+d(j)=\#\{a\in\eta:a<j\}-\#\{a\in S:a<j\},\qquad w(\eta,S)=\prod_{j\in S\setminus\eta}\bigl(1-t^{\,d(j)}\bigr),
+\qquad \Lambda(\eta,S)=x^{-S}\,w(\eta,S).
+\]
+If $d(j)<0$ for some $j\in S\setminus\eta$, then $d(j')=0$ for a lower $j'\in S\setminus\eta$, because $d$ starts at $0$ and
+decreases only after a site of $S\setminus\eta$; so $w(\eta,S)=0$ in that case. Equivalently, $w(\eta,S)$ is a sum over
+matchings: going through $j\in S$ upwards, $j$ is matched to itself if $j\in\eta$, and otherwise to a particle $a<j$ of
+$\eta$ not yet matched, with weight $(1-t)\,t^{\,c}$, where $c$ is the number of unmatched particles strictly between $a$
+and $j$.
+
+\begin{lemma}\label{lem:vertex}
+\textup{(1)} $L^O\Lambda=\Lambda L^K$. \textup{(2)} $\Lambda(\mathrm{full},S)=x^{-S}$. \textup{(3)}
+$\sum_{|S|=\ell}\Lambda(\eta,S)\prod_{a\in S}x_a\,t^{\,n-a}=t^{\ell(\ell-1)/2}\binom{|\eta|}{\ell}_t$, the $t$-binomial coefficient.
+\end{lemma}
+
+\begin{proof}
+(2) holds because $S\setminus\eta$ is empty.
+
+(1) Write $\eta^{i\to j}$ for $\eta$ with the particle moved from $i$ to $j$, $\eta\setminus i$ for $\eta$ with it removed, and
+$e_A(k,j)$ for the number of sites strictly between $k$ and $j$ that are not in $A$. In $(L^O\Lambda)(\eta,S)$ the particle
+at $i\in\eta$ has rate $r\,x_i$. In $(\Lambda L^K)(\eta,S)$ the configurations $S'$ that jump into $S$ are $S^{j\to k}$ with
+$j\in S$, $k<j$, $k\notin S$, with rate $r\,x_k(1-t)\,t^{\,e_S(k,j)}$, and $x^{-S'}x_k=x^{-S}x_j$. Multiplying by $x^S/r$, both
+sides are linear in $x_1,\dots,x_n$, and the coefficients of $x_i$ are
+\[
+A_i-w(\eta,S)\ \text{ if }i\in\eta,\qquad B_i-w(\eta,S)\ \text{ if }i\in S,
+\]
+and $0$ otherwise, where
+\[
+A_i=\sum_{j>i,\ j\notin\eta}(1-t)\,t^{\,e_\eta(i,j)}\,w(\eta^{i\to j},S)+t^{\,e_\eta(i,n+1)}\,w(\eta\setminus i,S),\qquad
+B_i=\sum_{k<i,\ k\notin S}(1-t)\,t^{\,e_S(k,i)}\,w(\eta,S^{i\to k}).
+\]
+We show that $A_i=w(\eta,S)$ for $i\in\eta\setminus S$, that $B_i=w(\eta,S)$ for $i\in S\setminus\eta$, and that
+$A_i=B_i=(1-t^{\,d(i)})\,w(\eta,S)$ for $i\in\eta\cap S$. This gives (1).
+
+\emph{The sum $B_i$.} Moving the element $i$ of $S$ down to $k$ lowers $d(m)$ by one for $k<m\le i$ and changes nothing
+else. For $m<i$ put
+\[
+R(m)=\sum_{k\le m,\ k\notin S}(1-t)\,t^{\,e_S(k,i)}\,u(k)\prod_{j\in S\setminus\eta,\ k<j<i}\bigl(1-t^{\,d(j)-1}\bigr)\prod_{j\in S\setminus\eta,\ j<k}\bigl(1-t^{\,d(j)}\bigr),
+\]
+with $u(k)=1-t^{\,d(k)}$ if $k\notin\eta$ and $u(k)=1$ if $k\in\eta$; this is the part of $B_i$ with $k\le m$, without the
+factors of the sites of $S\setminus\eta$ above $i$, and without the factor of the site $i$ itself, which is absent after
+the move. We claim
+\[
+R(m)=t^{\,e_S(m,i)}\bigl(1-t^{\,d(m+1)}\bigr)\prod_{j\in S\setminus\eta,\ m<j<i}\bigl(1-t^{\,d(j)-1}\bigr)\prod_{j\in S\setminus\eta,\ j\le m}\bigl(1-t^{\,d(j)}\bigr).
+\]
+For $m=0$ both sides vanish, since $d(1)=0$. For the step from $m-1$ to $m$ there are four cases for the site $m$.
+If $m\notin\eta$, $m\notin S$: $d(m+1)=d(m)$, the new term has $u(m)=1-t^{\,d(m)}$, and $(1-t)+t=1$. If $m\in\eta$,
+$m\notin S$: $d(m+1)=d(m)+1$, the new term has $u(m)=1$, and $(1-t)+t(1-t^{\,d(m)})=1-t^{\,d(m+1)}$. If $m\in S$ there is no
+new term; for $m\in\eta$ nothing changes, and for $m\notin\eta$ we have $d(m+1)=d(m)-1$ and the two sides differ by
+exchanging the factors $(1-t^{\,d(m)})(1-t^{\,d(m)-1})$. Taking $m=i-1$ gives
+$B_i=(1-t^{\,d(i)})\prod_{j\in S\setminus\eta,\ j\ne i}(1-t^{\,d(j)})$, which is $w(\eta,S)$ if $i\notin\eta$ and
+$(1-t^{\,d(i)})\,w(\eta,S)$ if $i\in\eta$.
+
+\emph{The sum $A_i$.} Moving the particle of $\eta$ from $i$ up to $j$ lowers $d(m)$ by one for $i<m\le j$, and removing it
+lowers $d(m)$ for all $m>i$. For $m>i$ let $R'(m)$ be the part of $A_i$ with $j\ge m$, including the last term, without
+the factors of the sites of $S\setminus\eta$ below $i$ and of the site $i$. We claim
+\[
+R'(m)=t^{\,e_\eta(i,m)}\prod_{j\in S\setminus\eta,\ i<j<m}\bigl(1-t^{\,d(j)-1}\bigr)\prod_{j\in S\setminus\eta,\ j\ge m}\bigl(1-t^{\,d(j)}\bigr).
+\]
+For $m=n+1$ this is the last term of $A_i$. For the step from $m+1$ to $m$: if $m\in\eta$ there is no new term and
+nothing changes. If $m\notin\eta$, $m\notin S$, the new term and $R'(m+1)$ have the same product, with coefficients
+$(1-t)$ and $t$. If $m\in S\setminus\eta$, the site $m$ is occupied after the move, so the new term has no factor for it,
+while $R'(m+1)$ has the factor $1-t^{\,d(m)-1}$, and $(1-t)+t(1-t^{\,d(m)-1})=1-t^{\,d(m)}$. Taking $m=i+1$ gives
+$A_i=w(\eta,S)$ for $i\notin S$. For $i\in S$ the site $i$ is in $S\setminus\eta$ after the move, with the factor
+$1-t^{\,d(i)}$, so $A_i=(1-t^{\,d(i)})\,w(\eta,S)$.
+
+(3) The left side is $\Sigma(\eta)=\sum_{|S|=\ell}w(\eta,S)\prod_{a\in S}t^{\,n-a}$. First, $\Sigma(\eta)$ does not change when a
+particle of $\eta$ is moved between adjacent sites $m$, $m+1$. Indeed, fix $S$ outside these two sites, and put
+$d=d(m)$, $\tau=t^{\,n-m-1}$. The contributions of the four choices of $S\cap\{m,m+1\}$, namely $\emptyset$, $\{m\}$,
+$\{m+1\}$, $\{m,m+1\}$, are
+\[
+1,\quad t\tau,\quad \tau\bigl(1-t^{\,d+1}\bigr),\quad t\tau^2\bigl(1-t^{\,d}\bigr)\qquad\text{if }m\in\eta,\ m+1\notin\eta,
+\]
+\[
+1,\quad t\tau\bigl(1-t^{\,d}\bigr),\quad \tau,\quad t\tau^2\bigl(1-t^{\,d}\bigr)\qquad\text{if }m\notin\eta,\ m+1\in\eta,
+\]
+and the value of $d(m+2)$ is $d+1$, $d$, $d$, $d-1$ in both cases. The sums of the contributions with the same
+number of elements and the same $d(m+2)$ agree. So $\Sigma(\eta)$ depends only on $h=|\eta|$, and we may take
+$\eta=\{n-h+1,\dots,n\}$. Then $w(\eta,S)=1$ if $S\subset\eta$, and $w(\eta,S)=0$ otherwise, because the lowest site of $S$
+outside $\eta$ has $d=0$. Hence $\Sigma(\eta)=e_\ell(1,t,\dots,t^{\,h-1})=t^{\ell(\ell-1)/2}\binom h\ell_t$.
+\end{proof}
+
+Status of the lemma: proved. It was also checked numerically for $n=3,4,5$ and all $\ell$, to $10^{-15}$, and the
+product formula for $w$ agrees with the sum over matchings for $n\le6$ (script \texttt{borodin\_from\_duality.py}).
+
+Given the lemma, the right side of \eqref{eq:step2} is
+$\bigl(\Lambda\,e^{s'L^K}g\bigr)(\mathrm{full})=\bigl(e^{s'L^O}\Lambda g\bigr)(\mathrm{full})$ with
+$g(S)=\prod_{a\in S}x_a\,t^{\,n-a}$, which by (3) is
+$\E^O_{\mathrm{full}}\bigl[t^{\ell(\ell-1)/2}\binom{h(s')}{\ell}_t\bigr]$. Since
+$(-1)^\ell\prod_{i=1}^{\ell}\frac{t^{\,h}-t^{\,i-1}}{1-t^{\,i}}=t^{\ell(\ell-1)/2}\binom h\ell_t$, and $O$ at time $s'$ with $r=1-t$ is
+the process of \eqref{eq:borodin} at time $s$, this is \eqref{eq:borodin}.
+
+\begin{remark}\label{rem:borodinscope}
+\begin{enumerate}
+\item This covers only the case of \cite[Theorem~4.2]{Bo} in which the second specialization is Plancherel. The
+theorem there allows general specializations, which correspond to vertex models in discrete time with
+inhomogeneous columns.
+\item Step 1 uses the same explicit operators as \cite{Bo}. What the argument adds is Step 2: the vertex model
+appears as the dual of the Schur growth process, through the quantum group with $q^2=t$. In \eqref{eq:borodin}
+the Macdonald parameter $q$ of \cite{Bo} is a spectator, and the quantization parameter of the vertex model is
+the parameter of that quantum group.
+\item Step 2 uses the theorem only for $k=1$, where the facts \textup{(EK1)--(EK3)} are not needed.
+\item Lemma~\ref{lem:vertex}(1) is a duality between the process $O$ and the process $K_\ell$ with the direction
+of the jumps reversed, with duality function $w(\eta,S)$. It is proved here by a direct computation. Whether it
+also comes from $\Uq$, as a change of basis in the sum of the sectors $(1^\ell)$, $\ell=0,\dots,n$, was not examined.
+\item The whole derivation is proved modulo the quoted facts \textup{(F1)--(F4)}, which enter through Step 2.
+\end{enumerate}
+\end{remark}
+
+\section{A contour integral in the sector of shape \texorpdfstring{$(1^m)$}{(1^m)}}
+The conventions are those of the section on several particles. For asymptotics one needs the duality functions
+averaged over the growth process started from the empty partition,
+\[
+u(S;s)=\E_\emptyset\bigl[D_{(1^m)}(S,\nu(s))\bigr]=\E_S\bigl[D_{(1^m)}(Y(s),\emptyset);\ Y\text{ alive at time }s\bigr],
+\]
+for a set $S=\{s_1<\dots<s_m\}$ of sites. For a site $a$ put
+\[
+g_a(z)=\prod_{l<a}\frac{x_l-t\,z}{x_l-p\,z}\cdot\frac{t\,z-x_a}{(z-x_a)(p\,z-x_a)}\cdot\prod_{l>a}\frac{t\,z-x_l}{z-x_l}.
+\]
+
+\begin{conjecture}\label{conj:contour}
+For $t=p^k$,
+\begin{multline*}
+u(S;s)=p^{-nm}\,t^{\,m(m-1)/2}\Bigl(\frac{1-p}{1-t}\Bigr)^m x^S\\
+\times\frac{1}{(2\pi i)^m}\oint\!\cdots\!\oint\ \prod_{A<B}\frac{(z_A-z_B)(p\,z_B-z_A)}{(t\,z_A-z_B)(t\,z_B-z_A)}\
+\prod_{i=1}^m g_{s_i}(z_i)\,e^{-(1-p)s\,z_i}\,dz_i,
+\end{multline*}
+where $x^S=\prod_{a\in S}x_a$ and every contour encloses $x_1,\dots,x_n$ and no other pole of the integrand. Such
+contours exist when the $x_a$ are close to each other; in general the right side is the sum of the residues at
+the points where the $z_i$ are distinct elements of $\{x_1,\dots,x_n\}$.
+\end{conjecture}
+
+Status: not proved. Checked numerically against $u(S;s)$ computed from intertwiners and the dual process, for
+$n=3$, $m=2$, $t=p$ and $t=p^2$, at three values of $s$, with relative error at most $10^{-13}$ (script
+\texttt{contour\_general\_t.py}); and for $t=p$ with $(n,m)=(2,1),(3,1),(4,1),(4,2),(5,2),(4,3),(5,3)$ (script
+\texttt{contour\_search.py}). For $m=1$ it agrees with the contour formula for first moments on the chain in
+\texttt{QRW-Shuffle.tex}. The sign of $g_a$, that is $p\,z-x_a$ and not $x_a-p\,z$ in the denominator, was fixed by the
+cases $m=1$ and $m=3$ of the sums in the next subsection; the direct check for $t\ne p$ has $m=2$, where the sign
+does not matter.
+
+How the formula was found. For $t=p$ the form with the cross factor $(z_A-z_B)/(p\,z_A-z_B)$ was found by trial.
+For general $t$, write $D_{(1^m)}(S,\nu)=\sum_IC_{SI}\,P_\nu(p^Ix)/P_\nu(x)$, where $p^Ix$ is $x$ with $x_a$ replaced by
+$p\,x_a$ for $a\in I$; this form was checked for $n=2$ in the sector $(2)$ and is assumed here. The matrix $C$ is the
+matrix of eigenvectors of the dual generator, which does not depend on $t$, times constants $c_I$. The identity for
+$e_m$ in Theorem~\ref{thm:sectors} and the coefficients
+$t^{\,m(m-1)/2}\prod_{i\in I,\,j\notin I}\frac{t\,x_i-x_j}{x_i-x_j}$ of the Macdonald operator fix the $c_I$, so the
+dependence on $t$ is through the ratio of these coefficients at $t$ and at $p$. Writing that ratio as a function of
+$z_1,\dots,z_m$ evaluated at $z=x_I$ turns the formula for $t=p$ into the one above. A proof along these lines needs
+the assumed form of $D$ and a proof of the case $t=p$.
+
+\begin{remark}\label{rem:contourform}
+The integrand is the symmetric kernel $\prod_{A\ne B}\frac{z_A-z_B}{t\,z_A-z_B}$ of the formula for
+$\E\,e_m(p^{\,\nu_i}t^{\,n-i})$ in \cite{Bo}, times the ordering factor $\prod_{A<B}\frac{p\,z_B-z_A}{z_B-z_A}$ and the
+site-dependent functions $g_{s_i}$. Summing $p^{\,nm}x^{-S}u(S;s)$ over $S$ must give that formula; this was not
+verified separately. The analogous formula in the sector of shape $(m)$ was not looked for.
+\end{remark}
+
+\subsection{Sums over sites and Fredholm determinants}
+Write $J(S)$ for the integral in Conjecture~\ref{conj:contour}, without the factor in front. The statements of
+this subsection about $J$ are identities between integrals and do not depend on the conjecture.
+
+For a single $S$ the integrand is not symmetric in the $z_i$, because of the factor
+$\prod_{A<B}\frac{p\,z_B-z_A}{z_B-z_A}$ and of the functions $g_{s_i}$. Summed over the sets $S$ contained in
+$\{a,\dots,n\}$ it becomes symmetric. Put
+\[
+\phi_a(z)=\prod_{l<a}\frac{x_l-t\,z}{x_l-p\,z}\ \prod_{l\ge a}\frac{t\,z-x_l}{z-x_l}\ e^{-(1-p)s\,z}.
+\]
+\begin{observation}\label{obs:sums}
+For $1\le a\le n$ and $m\le n-a+1$,
+\[
+\sum_{S\subset\{a,\dots,n\},\ |S|=m}J(S)=\Bigl(\frac{1-t}{1-p}\Bigr)^m t^{-m(m-1)/2}\cdot
+\frac{1}{m!\,(2\pi i)^m}\oint\!\cdots\!\oint\det\Bigl[\frac{1}{t\,z_i-z_j}\Bigr]_{i,j=1}^m\prod_{i=1}^m\phi_a(z_i)\,dz_i ,
+\]
+with contours around $x_a,\dots,x_n$ as before. Equivalently the left side is
+$\bigl(\frac{1-t}{1-p}\bigr)^m\sum_{I}\prod_{i\in I}\prod_{l<a}\frac{x_l-t\,x_i}{x_l-p\,x_i}\prod_{i\in I,\,j\notin I}\frac{t\,x_i-x_j}{x_i-x_j}\,e^{-(1-p)s\sum_{i\in I}x_i}$,
+where $I$ and $j$ range in $\{a,\dots,n\}$.
+\end{observation}
+
+Status: numerical; checked for $m=1,2,3$, $n\le4$, all $a$, and for $t=p^2$ and a value of $t$ that is not a power of
+$p$, with relative error at most $10^{-12}$ (script \texttt{contour\_sums.py}). The equivalence of the two right
+sides is the standard evaluation of the integral by residues, as in \cite[Proposition~3.3]{Bo}. The identity
+behind the observation is that the symmetrization over $z$ of
+$\prod_{A<B}\frac{p\,z_B-z_A}{z_B-z_A}\prod_i\psi_{s_i}(z_i)$, summed over $s_1<\dots<s_m$, is constant, where
+$\psi_s(z)=\frac{1}{p\,z-x_s}\prod_{a\le l<s}\frac{x_l-z}{x_l-p\,z}$ is $g_s$ divided by the common factor. The functions
+$\psi_s$ do not involve $t$. They are of the type of the rational functions of \cite{BP}, where identities of this
+kind are proved; the precise match was not made.
+
+Consequently, with $U^{(a)}_m=p^{\,nm}\sum_{S\subset\{a,\dots,n\},\,|S|=m}x^{-S}\,u(S;s)$ and Conjecture~\ref{conj:contour},
+\begin{equation}\label{eq:fredholm}
+\sum_{m\ge0}(-\zeta)^m\,U^{(a)}_m=\det\bigl(1-\zeta K_a\bigr),\qquad K_a(z,w)=\frac{\phi_a(z)}{t\,z-w},
+\end{equation}
+a Fredholm determinant on a contour around $x_a,\dots,x_n$, with respect to $dz/2\pi i$. The expansion of the
+determinant was checked numerically for $n=5$ and all $a$ (same script).
+
+What these quantities are.
+\begin{itemize}
+\item $U^{(a)}_m$ is the average over the growth process, started from the empty partition, of the pairing with
+the central element of $U_{[a,n]}$ of the type of $e_m$: the sum of the $\ell^{(1^m)}_S$ over $S\subset\{a,\dots,n\}$ with the
+weights of $K$.
+\item For $a=1$, \eqref{eq:fredholm} is $\E_\emptyset\prod_i\bigl(1-\zeta\,p^{\,\nu_i(s)}t^{\,n-i}\bigr)=\det(1-\zeta K_1)$. This
+follows from \cite[Proposition~3.3]{Bo} and does not need the conjecture.
+\item For $t=p$ and $a>1$ these are observables of the lower levels of the Schur process, and determinantal
+formulas for them are known.
+\item For $t=p^k$, $k\ge2$, and $a>1$ the formula is new as far as we know, but the functional is not positive on
+these elements, so it is not the expectation of an observable.
+\end{itemize}
+So Fredholm determinants appear exactly where the integrand is symmetric, and there they are known or not
+probabilistic. For a single $S$ no determinantal form was found. The formula of Conjecture~\ref{conj:contour}
+has the form of an expansion in the functions $\psi_s$, for which \cite{BP} has orthogonality relations; whether
+these give a useful generating function over $S$ was not examined.
+
+\subsection{Weighted sums}
+The sums of Observation~\ref{obs:sums} are not the only ones with a symmetric integrand. Let $\tau$ be the map that
+sends a function $F$ of one variable to the vector $\bigl(\prod_{i\in I}F(x_i)\bigr)_I$, indexed by the sets $I$ of $m$
+sites. Evaluating $J(S)$ by residues gives $J(S)=\sum_IC_{S,I}\,e^{-(1-p)s\sum_{i\in I}x_i}$ with an invertible matrix
+$C$ (invertibility was seen in the cases computed). So for every $F$ there are weights $W_F(S)$ with
+\[
+\sum_{|S|=m}W_F(S)\,J(S)=\Bigl(\frac{1-t}{1-p}\Bigr)^m t^{-m(m-1)/2}\cdot
+\frac{1}{m!\,(2\pi i)^m}\oint\!\cdots\!\oint\det\Bigl[\frac{1}{t\,z_i-z_j}\Bigr]\prod_{i=1}^m\phi_1(z_i)\,F(z_i)\,dz_i ,
+\]
+and the vectors $\tau(F)$ span all functions of $I$. The question is for which $F$ the weights are explicit.
+
+\begin{observation}\label{obs:weights}
+For $F(z)=z/(z-v)$, with $v$ outside the contours,
+\[
+W_F(S)=W_v(S):=\prod_{a\in S}\frac{x_a}{x_a-v}\ \prod_{l\notin S}\frac{x_l-p^{\,k_l(S)}\,v}{x_l-v},\qquad
+k_l(S)=\#\{a\in S:a>l\}.
+\]
+\end{observation}
+
+Status: found from exact computations and verified in exact rational arithmetic, by residues, for
+$(n,m)=(3,1),(3,2),(4,2),(4,3),(5,2),(5,3)$ at two choices of $(p,t,v)$ (script \texttt{weights\_exact.py}). Not
+proved. For $v=0$ the weights are $1$. For $m=1$ the statement follows from
+$\frac{1}{p\,z-x_s}=\frac{x_s-v}{(1-p)\,x_s\,(v-z)}\bigl(1-\frac{x_s-p\,v}{x_s-v}\cdot\frac{x_s-z}{x_s-p\,z}\bigr)$ and a telescoping
+sum.
+
+Since the weights $W_v$ have the same form for every $m$, with Conjecture~\ref{conj:contour} one gets a
+generating function in two parameters:
+\begin{equation}\label{eq:fredholmv}
+\sum_{S\subset\{1,\dots,n\}}(-\zeta)^{|S|}\,W_v(S)\,p^{\,n|S|}\,x^{-S}\,u(S;s)=\det\bigl(1-\zeta K_v\bigr),\qquad
+K_v(z,w)=\frac{\phi_1(z)}{t\,z-w}\cdot\frac{z}{z-v}.
+\end{equation}
+
+Two limitations.
+\begin{itemize}
+\item For fixed $m$ the vectors $W_v$, $v\in\C$, span a space of dimension $n-m+1$ only (computed for
+$(n,m)=(4,2),(5,2),(5,3)$; in general because $\prod_{i\in I}(x_i-v)^{-1}$ has $n-m+1$ independent partial fractions).
+This is also the number of the sums of Observation~\ref{obs:sums}, and the two families presumably span the same
+space. So \eqref{eq:fredholmv} does not determine the individual $u(S;s)$ for $m\ge2$.
+\item To reach all $S$ one needs $F(z)=\prod_{j=1}^rz/(z-v_j)$ with several parameters. The corresponding weights
+are not products; they should be the functions of several variables dual to the $\psi_s$ in the Cauchy identities
+of \cite{BP}. This was not worked out.
+\end{itemize}
+On the side of the growth process, the left side of \eqref{eq:fredholmv} at $v\ne0$ is the average of
+$\nu\mapsto(\mathcal G_vP_\nu)(x)/P_\nu(x)$ for the operators
+$\mathcal G_v=\sum_m(-\zeta)^mt^{\,m(m-1)/2}\sum_{|I|=m}\prod_{i\in I}\frac{x_i}{x_i-v}\prod_{i\in I,\,j\notin I}\frac{t\,x_i-x_j}{x_i-x_j}\prod_{i\in I}T_i$.
+For $m=1$ the coefficient of $v^d$ is the operator $\mathcal D_{-d}$, a generator of the shuffle algebra with a
+negative index. These operators are not diagonal on Macdonald polynomials for $v\ne0$, and whether the function
+of $\nu$ has a probabilistic meaning was not examined.
+
+\section{Asymptotics: what is in the literature}
+Search of 20 December 2026; the statements quoted were read in the TeX sources.
+\begin{itemize}
+\item \cite[Section~5]{Bo}: a notion of asymptotic equivalence of sequences of random variables, and three
+results. For any distributions on partitions with at most $n$ rows, $\ell(\lambda)-n$ is asymptotically equivalent
+to the function $x\mapsto\E\prod_{j\ge0}\frac{1+q^{\lambda_{n-j}}t^{\,j+x}}{1+t^{\,j+x}}$. For Macdonald measures without
+$\beta$-parameters the length $\ell(\lambda)$ is asymptotically the same for all $(q,t)$, and with $\beta$-parameters
+there is a rule relating $q$ and $q^{1/k}$. And the height function of a matching vertex model is asymptotically
+equivalent to $n-\ell(\lambda)$. Section~6 there proves limit shapes and GUE Tracy--Widom fluctuations for two
+homogeneous vertex models, through Schur measures.
+\item Ghosal (arXiv:1701.07308): limit shape, Tracy--Widom fluctuations and a KPZ equation limit for the
+homogeneous Hall--Littlewood PushTASEP with step Bernoulli initial data.
+\item Petrov (arXiv:1910.08994): the PushTASEP with jump rates depending on the site, from the step initial
+configuration, is matched with Schur processes, and limit shapes and Tracy--Widom fluctuations follow. This is
+the case of zero Hall--Littlewood parameter. A remark there says that the Hall--Littlewood deformation had been
+studied in the homogeneous case only.
+\end{itemize}
+Not found: asymptotics for the Hall--Littlewood PushTASEP with site-dependent rates, which is the process $O$ of
+these notes started from the full configuration; an asymptotic statement for the Macdonald growth process in
+Plancherel time with general $x_1,\dots,x_n$; and the determinants \eqref{eq:fredholm}, \eqref{eq:fredholmv} in this
+form. The first should follow from \eqref{eq:borodin}, the equivalences of \cite[Section~5]{Bo} and the analysis
+of Schur processes in Petrov's paper. In \eqref{eq:borodin} with $p=t$ the Schur growth process does not depend
+on $t$, and the process $O$ has rates $(1-t)x_k$. So for the process $O$ with rates $x_k$ and parameter $t$, the
+number of particles left at time $\tau$ would be asymptotically equivalent to $n-\ell(\nu)$ for the Schur measure with
+variables $x$ and Plancherel parameter $\tau/(1-t)$. For $t=0$ this is Petrov's setting. So the expected effect of
+the Hall--Littlewood parameter is the change of time $\tau\mapsto\tau/(1-t)$, up to terms that stay bounded.
+
+Status: not proved; the hypotheses of \cite[Section~5]{Bo} were not checked for the Plancherel case. A simulation
+supports the change of time ($n=150$, $250$ runs, constant rates and rates increasing along the sites; script
+\texttt{hl\_time\_change.py}): the mean number of particles that have left by time $\tau$ with $t=1/2$ is $34.2$ and
+$55.4$ for $\tau=1.5$ and $4$, against $35.6$ and $56.9$ for $t=0$ at time $2\tau$, and $24.9$ and $41.0$ for $t=0$ at time
+$\tau$; the standard deviations are between $2.3$ and $2.6$ in all cases. The difference of about $1.4$ did not grow
+visibly, but the simulation cannot distinguish a bounded shift from a slowly growing one. Heuristically, a
+particle below $E$ holes leaves with probability $t^{E}$ in place of $0$, which multiplies the rate of leaving by
+$1/(1-t)$ when the holes are many. Papers after 2019 were searched by keywords only.
+
+\section{Time-like correlations and the dual particle}
+This section uses the conventions of \texttt{QRW-Shuffle.tex} and of the section on duality with one particle,
+and the case $k=1$, where $\langle\,\cdot\,\rangle_{s,x}$ is a state, $P^{(x)}_s=\exp(s(P_x-e_1))$, and $\omega$ and the maps
+$j_s$ are as in the section on $k=1$ there. Recall $b_m=x_m\,p^{\,m}\,\Theta_m$ and the process $Y$ on $\{1,\dots,n\}$.
+
+\begin{proposition}\label{prop:timelike}
+Let $0<p<1$. For every $X\in\Uq$, every $m$ and $s_1\le s_2$,
+\[
+\omega\bigl(j_{s_1}(X)\,j_{s_2}(b_m)\bigr)=\E_m\Bigl[\bigl\langle X\,b_{Y(s_2-s_1)}\bigr\rangle_{s_1,x};\ Y\text{ alive at time }s_2-s_1\Bigr].
+\]
+\end{proposition}
+
+\begin{proof}
+By the statement on products at two times in the section on $k=1$ of \texttt{QRW-Shuffle.tex}, the left side is
+$\langle X\cdot P^{(x)}_{s_2-s_1}(b_m)\rangle_{s_1,x}$. In the proof of Theorem~\ref{thm:oneparticle} it is shown that
+$P_x-e_1$ acts on $b_1,\dots,b_n$ by the generator of $Y$, so $P^{(x)}_s(b_m)=\sum_r\mathbb{P}_m(Y(s)=r)\,b_r$.
+\end{proof}
+
+Status: proved, given the main theorem and the properties of $\omega$ quoted from \cite{Ku}. The element $X$ is
+arbitrary. If $X$ is in the subalgebra generated by the Casimir elements of the chain, the right side is an
+expectation over the Schur process at the fixed time $s_1$, because the $b_r$ are in that subalgebra too. So
+the two-point functions along time-like pairs, where the observables do not commute, are averages over the dual
+particle of quantities at a single time. This is the mechanism of \cite[Theorem~6.4]{Ku}, where the role of the
+dual particle is played by the coefficients of \cite[Proposition~6.3]{Ku}.
+
+\subsection{The scaling limit of the dual particle}
+Take $x_l=a(l/L)$ with $a$ smooth and positive, $q=e^{h/L}$ with $h<0$, levels $m=\eta L$ and times $s=\sigma L$. The
+particle $Y$ jumps at rate $(1-p)x_m\approx2|h|\,a(\eta)/L$ and its jumps are geometric with parameter $p=e^{2h/L}$. So
+$Y(\sigma L)/L$ converges to the following process $\mathcal Y$ on $[0,\eta]$: at $y$ it jumps at rate $2|h|\,a(y)$, down by a
+distance that is exponential with parameter $2|h|$, and it is killed when it jumps below $0$. (The convergence is
+stated without proof; it is the convergence of a jump process with finitely many jumps.)
+
+Write $C(y)$ for the limit of $C^{(yL)}$ and $\theta(y)=C'(y)+2h\,C(y)$ for the limit of $L\,\Theta_{yL}$, so that
+$C(\eta)=\int_0^\eta e^{-2h(\eta-y)}\theta(y)\,dy$. Then Proposition~\ref{prop:timelike} becomes, for the limit $P_\sigma$ of
+$P^{(x)}_{\sigma L}$,
+\begin{equation}\label{eq:thetaflow}
+\bigl(P_\sigma\,\tilde\theta\bigr)(\eta)=\E_\eta\bigl[\tilde\theta(\mathcal Y_\sigma);\ \mathcal Y\text{ alive at time }\sigma\bigr],\qquad
+\tilde\theta(y)=a(y)\,e^{2hy}\,\theta(y).
+\end{equation}
+In words: along the time direction, the increments of the Casimir elements between neighboring levels, with the
+weight $a(y)e^{2hy}$, are transported by the semigroup of $\mathcal Y$.
+
+\begin{observation}\label{obs:kernel}
+Let $\mathcal K_\sigma(\eta,y)$ be the kernel in the limit of the twisted form of \cite[Proposition~6.3]{Ku}, that is
+$P_\sigma C(\eta)=e^{2h\sigma a(\eta)}C(\eta)+\int_0^\eta\mathcal K_\sigma(\eta,y)\,C(y)\,dy$ with
+\[
+\mathcal K_\sigma(\eta,y)=\frac{1}{2\pi i}\oint e^{\sigma\zeta}\,\frac{2h\,(2h\,a(y)-a'(y))}{(\zeta-2h\,a(y))^2}\,
+\exp\Bigl(4h^2\int_y^\eta\frac{a(u)}{\zeta-2h\,a(u)}\,du\Bigr)d\zeta .
+\]
+Then this formula for $P_\sigma C$ agrees with the one obtained from \eqref{eq:thetaflow}.
+\end{observation}
+
+Status: numerical. For $h=-0.7$, $\sigma=0.9$, $\eta=1$, a test function $C$, and the profiles $a\equiv1$ and
+$a(u)=1+0.8u+0.3\sin3u$, the two sides are $1.245223$ and $1.245221$, respectively $0.997995$ and $0.997992$, the
+second value in each pair being extrapolated in the grid size (script \texttt{timelike\_dual\_particle.py}). The
+kernel $\mathcal K$ was derived in the handoff notes and checked against the finite system; it is not written out in
+these notes.
+
+\begin{remark}\label{rem:bessel}
+For $a\equiv1$ the kernel of \cite[Theorem~6.4]{Ku} contains the Bessel function $I_1$. In the present picture it is
+the density of a sum of a Poisson number of exponential random variables: the distance travelled by $\mathcal Y$ in
+time $\sigma$ has density $e^{-\mu\sigma-\mu u}\sqrt{\mu^2\sigma/u}\;I_1\bigl(2\mu\sqrt{\sigma u}\bigr)$ at $u>0$, with $\mu=2|h|$ (checked
+numerically). For a general profile the kernel is the transition density of a jump process with a rate that
+depends on the level.
+\end{remark}
+
+Consequently, if the fluctuations at a fixed time converge to a Gaussian field, then for $\tau_1\le\tau_2$ the
+covariance of any observable at time $\tau_1$ with $\tilde\theta(\eta,\tau_2)$ is
+$\E_\eta\bigl[\mathrm{Cov}(\,\cdot\,,\tilde\theta(\mathcal Y_{\tau_2-\tau_1},\tau_1));\ \mathcal Y\text{ alive}\bigr]$. This is a restatement of the
+target theorem of the handoff notes; its two missing inputs, the central limit theorem at a fixed time for the
+Schur process with rates depending on the level and the interchange of limit and series, are unchanged.
+
+\subsection{Several particles}
+For the elements $b_\mu$ and the processes $Y^\lambda$ of Theorem~\ref{thm:sectors}, in the conventions of that section,
+the argument of Proposition~\ref{prop:timelike} gives, for every $X\in\Uq$ and $s_1\le s_2$,
+\begin{equation}\label{eq:timelikemany}
+\omega\bigl(j_{s_1}(X)\,j_{s_2}(b_\mu)\bigr)=\E_\mu\Bigl[\bigl\langle X\,b_{Y^\lambda(s_2-s_1)}\bigr\rangle_{s_1,x};\ Y^\lambda\text{ alive}\Bigr].
+\end{equation}
+Status: proved modulo (F1)--(F3), like Theorem~\ref{thm:sectors}.
+
+\emph{The quantities at a fixed time are classical.} Let $X$ be in the subalgebra generated by the Casimir
+elements of the chain. Then $X$ and $x^E$ are diagonal in the Gelfand--Tsetlin basis of every $V_\nu$, so
+\[
+\Tr_{V_\nu}\bigl(X\,b_\mu\,x^E\bigr)=\sum_TX(T)\,x^{\mathrm{wt}(T)}\,d_\mu(T),\qquad d_\mu(T)=\langle T|\,b_\mu\,|T\rangle ,
+\]
+the sum being over the Gelfand--Tsetlin patterns $T$ of shape $\nu$. Hence $\langle X\,b_\mu\rangle_{s,x}$ is the expectation
+of $X(T)\,d_\mu(T)$ over the Schur process at time $s$, whether or not $b_\mu$ commutes with the chain. With
+\eqref{eq:timelikemany}, the two-point functions along time-like pairs are averages over the dual process of
+expectations of the functions $d_\mu$ over the Schur process at one time.
+
+\begin{observation}\label{obs:gtdiag}
+Let $n=3$, $m=2$. Write $e_1[a]$, $e_2[a]$ for the Casimir elements of degree one and two of the subalgebra on the
+indices $a,\dots,3$.
+\begin{enumerate}
+\item The elements $b_\mu$ with $\mu=(0,0,2),(0,1,1),(0,2,0),(2,0,0)$ in the sector $(2)$, and $\mu=(0,1,1)$ in the sector
+$(1,1)$, are diagonal in the Gelfand--Tsetlin basis. Each is a homogeneous polynomial of degree two in these Casimir
+elements; for instance, up to the factor between $b_\mu$ and $\ell^\lambda_\mu$,
+\[
+\ell^{(1,1)}_{(0,1,1)}=p^{-1}e_2[2],\qquad
+\ell^{(2)}_{(0,1,1)}=p^{-2}\bigl(-e_2[2]+(1+p)\,e_1[2]\,e_1[3]-(1+p)\,e_1[3]^2\bigr),\qquad \ell^{(2)}_{(0,0,2)}=e_1[3]^2 .
+\]
+\item The elements with $\mu=(1,0,1)$ and $\mu=(1,1,0)$, in both sectors, are not diagonal in the Gelfand--Tsetlin
+basis, and their diagonal parts $d_\mu(T)$ are not polynomials of degree two in the same Casimir elements.
+\end{enumerate}
+\end{observation}
+
+Status: numerical, on $(\C^3)^{\otimes4}$ at $q=0.8$, over the $39$ Gelfand--Tsetlin labels that occur there; the
+coefficients displayed were identified from their numerical values (script \texttt{gt\_diagonal.py}). No formula
+for $d_\mu(T)$ in the second case is known. It is a sum over the components $V_\kappa$ of $V_\lambda\otimes V_\nu$ of the scalar by
+which $R_{21}R_{12}$ acts, times the squared norm of the projection of $v_\mu\otimes T$, so it is a rational function of the
+entries of $T$ built from Clebsch--Gordan coefficients.
+
+\emph{The scaling limit.} Take $q=e^{h/L}$ with $h<0$, a number of particles that does not grow, levels of order $L$ and
+times of order $L$. Then the particles of $Y^\lambda$ become independent copies of the process $\mathcal Y$: a site
+releases a particle at rate $x_k(1-p^{\,\mu_k})\approx2|h|a\,\mu_k/L$, and the probability $1-p^{\,\mu_l+1}$ of stopping at an
+occupied site differs from that at an empty site only on the finitely many occupied sites. Numerically, for two
+particles in the sector $(2)$ with constant rates, the total variation distance between the joint law and the
+product law at time $0.9L$ is $0.0049$, $0.0025$, $0.0013$ for $L=20,40,80$ (script \texttt{dual\_decoupling.py}).
+
+So in the scaling in which the fluctuations are Gaussian, the dual process with several particles carries no
+information beyond the single particle. This is the form that Wick's formula takes on the dual side: mixed
+moments along time-like paths factor into products of the two-point functions of
+Proposition~\ref{prop:timelike}. It is consistent with \cite[Theorem~6.4]{Ku}, where the limit is a Gaussian field;
+it was not derived here from \eqref{eq:timelikemany}, which would need the limits of the functions $d_\mu$.
+
+What remains open, and where an interaction between the dual particles can matter:
+\begin{enumerate}
+\item fixed $q$, where the jumps of the dual particles stay of order one and the stopping probabilities
+$1-p^{\,\mu_l+1}$ are not small; this is the regime of the limits at the edge;
+\item a number of particles of order $L$ with $q=e^{h/L}$, which corresponds to multiplicative functionals such as
+$\prod_i(1-\zeta\,p^{\,\nu_i}p^{\,n-i})$;
+\item formulas for the functions $d_\mu(T)$ when $b_\mu$ is not diagonal.
+\end{enumerate}
+
+\subsection{Does the noncommutativity of a time-like pair survive?}
+A test at $q=1$, with the untwisted trace state on $(\C^n)^{\otimes N_2}$. Let $N_1<N_2$, $M=N_2-N_1$, $m<n$, and
+\[
+A=\sum_{a<b\le N_1}P^{(m)}_{ab},\qquad B=\sum_{a<b\le N_2}P_{ab},
+\]
+where $P_{ab}$ exchanges the tensor factors $a$ and $b$, and $P^{(m)}_{ab}$ does so on basis vectors whose entries at
+$a$ and $b$ are both at most $m$ and vanishes on the others. Up to a linear term and constants, $A$ is the quadratic
+Casimir element of $\gl_m$ at time $N_1$ and $B$ that of $\gl_n$ at time $N_2$; they act by the sums of contents of the
+corresponding diagrams. This is a time-like pair, and $A$ and $B$ do not commute. Put
+$\Delta=\omega(A^2B^2)-\omega(ABAB)=-\tfrac12\,\omega([A,B]^2)$ and $\kappa^2=2\Delta/(\mathrm{var}A\cdot\mathrm{var}B)$.
+
+\begin{proposition}\label{prop:commutator}
+Let $(k_1,\dots,k_n)$ be multinomial with $N_1$ trials and equal probabilities, $K=k_1+\dots+k_m$. Then
+\[
+\Delta=\frac Mn\ \E\Bigl[(N_1-K)\Bigl(\sum_{i\le m}k_i^2+(m-1)K\Bigr)\Bigr],\qquad
+\mathrm{var}\,B=\binom{N_2}{2}\Bigl(1-\frac1{n^2}\Bigr),
+\]
+\[
+\mathrm{var}\,A=\binom{N_1}{2}\frac{m^2}{n^2}+N_1(N_1-1)(N_1-2)\frac m{n^3}
++\Bigl[\binom{N_1}{2}\binom{N_1-2}{2}-\binom{N_1}{2}^2\Bigr]\frac{m^2}{n^4}.
+\]
+In particular $\Delta\approx M N_1^3\,m(n-m)/n^4$ and $\mathrm{var}\,A\approx N_1^3\,m(n-m)/n^4$ for large $N_1$, so
+\[
+\kappa^2\approx\frac{4M}{N_2^2\,(1-n^{-2})}.
+\]
+\end{proposition}
+
+\begin{proof}[Sketch]
+Write $B=B_1+B_2+X$ with $B_1$, $B_2$ the sums inside the first $N_1$ and the last $M$ factors and
+$X=\sum_{i,j}E^{(1)}_{ij}E^{(2)}_{ji}$, where $E^{(1)}$, $E^{(2)}$ are the actions of $\gl_n$ on the two blocks. $A$
+commutes with $B_1$ and $B_2$, so $[A,B]=\sum_{i,j}[A,E^{(1)}_{ij}]\,E^{(2)}_{ji}$. The trace of $E_{ij}E_{lk}$ over the
+second block is $M\,n^{M-1}\delta_{il}\delta_{jk}$ plus a term that pairs $i=j$ with $k=l$, and $A$ commutes with the
+$E^{(1)}_{ii}$. Hence $\Delta=\frac{M}{2n}\,n^{-N_1}\sum_{i\ne j}\|[A,E^{(1)}_{ij}]\|^2$. The commutator vanishes unless
+exactly one of $i,j$ is at most $m$, and for $i\le m<j$ its squared norm on a word with letter counts $k$ is
+$k_j\bigl(k_i^2+\sum_{l\le m,\,l\ne i}k_l\bigr)$. The variances are sums over pairs of transpositions.
+\end{proof}
+
+Status: derived by hand; the three formulas agree with brute force on words in five cases, among them
+$(n,m,N_1,N_2)=(3,2,4,6)$ and $(4,2,3,5)$ (script \texttt{timelike\_commutator.py}). With $N_1=N_2/2$ the exact value of
+$N_2\,\kappa^2$ is between $2.0$ and $2.25$ for $n=3,10,100$ and $N_2$ from $20$ to $5000$.
+
+So for these observables the commutator is negligible relative to the fluctuations: $\kappa^2$ is of order
+$M/N_2^2$, for every rank, and also when the rank grows with $N_2$. This agrees with the tests of 5 December for
+pairs at one time. Three limitations: the observables are sums of contents, which are not observables of the
+edge; $q=1$; and $\kappa^2$ measures the commutator only through one fourth moment. The time-like correlation
+itself is not small: the test says that in the limit a time-like pair behaves like a commuting pair, not that
+it behaves like the pair of the classical dynamics.
+
+\begin{thebibliography}{9}
+\bibitem{Bo} A.~Borodin, \emph{Stochastic higher spin six vertex model and Macdonald measures},
+arXiv:1608.01553.
+\bibitem{BP} A.~Borodin and L.~Petrov, \emph{Higher spin six vertex model and symmetric rational functions},
+arXiv:1601.05770.
+\bibitem{Ku} J.~Kuan, \emph{A $(2+1)$-dimensional Gaussian field as fluctuations of quantum random walks on
+quantum groups}, arXiv:1601.04402.
+\bibitem{Mac} I.~G.~Macdonald, \emph{Symmetric functions and Hall polynomials}, second edition, Oxford
+University Press, 1995.
+\bibitem{CP} I.~Corwin and L.~Petrov, \emph{The $q$-PushASEP: a new integrable model for traffic in $1+1$
+dimension}, arXiv:1308.3124.
+\bibitem{We} J.~J.~Wen, \emph{Quantum Harish-Chandra isomorphism for the double affine Hecke algebra of $GL_n$},
+arXiv:2309.00823.
+\bibitem{BK} M.~Balagovi\'c and S.~Kolb, \emph{Universal K-matrix for quantum symmetric pairs}, arXiv:1507.06276.
+\end{thebibliography}
+
+\end{document}
