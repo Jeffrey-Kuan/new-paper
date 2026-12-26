@@ -1,7 +1,8 @@
-# New paper
+# The multi-time hard-edge Pearcey kernel with inliers
 
-A private place for one paper and the files that belong to it. Only people
-invited to this repository can see it. Nothing here is published. The paper is `main.tex`, at the top of the
+The source of the paper [arXiv:2612.04633](https://arxiv.org/abs/2612.04633)
+and the files that belong to it. This repository is public: anyone can read
+it, and only people invited to it can change it. The paper is `main.tex`, at the top of the
 repository. Documents
 are compiled in a Codespace, which is VS Code in the browser with TeX Live
 already installed, or on request by GitHub itself (see "Compiling one
@@ -54,8 +55,7 @@ it never clash.
 To compile without committing anything: on the Actions tab choose Build PDF
 > Run workflow, type the path of the document, which is
 `main.tex`, and run it. When the run has a green check mark, open
-it and download `pdf` under Artifacts. The download is as private as the
-repository. To recompile every document and refresh all the PDFs, choose
+it and download `pdf` under Artifacts. To recompile every document and refresh all the PDFs, choose
 Build on commit > Run workflow instead.
 
 Style files (`.sty`) that several documents share go in the folder `styles`
