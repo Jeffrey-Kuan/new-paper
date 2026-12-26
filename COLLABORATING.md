@@ -10,8 +10,9 @@ minutes the first time; most of that is waiting.
 
 ## How it works, in short
 
-- The documents live in a private **repository** (a project folder) on
-  GitHub. Only people who have been invited can see it.
+- The documents live in a public **repository** (a project folder) on
+  GitHub. Anyone can read it; only people who have been invited can change
+  it.
 - You edit in a **Codespace**: an editor in your browser, running on a
   computer at GitHub that already has LaTeX on it. Each of us has our own
   Codespace, with our own copy of the files.
@@ -39,9 +40,8 @@ Once you have been invited, GitHub sends you an email with the subject
 You are now looking at the repository:
 https://github.com/Jeffrey-Kuan/new-paper
 
-Before you accept, that address shows a "404 - page not found" message.
-That is how GitHub hides private repositories; it does not mean the link
-is wrong.
+Before you accept, you can already read that page, but you cannot change
+anything in it.
 
 ## Step 3. Open the editor (a Codespace)
 
@@ -142,4 +142,5 @@ method and allowed spending.
 2. Click **Add people**, type their GitHub username, and send the
    invitation.
 
-Everyone invited can see and change every document in this repository.
+Everyone invited can change every document in this repository. Anyone can
+read them.
